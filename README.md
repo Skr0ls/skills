@@ -1,11 +1,50 @@
 # Generic agent skills
 
-A personal collection of portable coding skills that work across languages and frameworks.
-Each directory under [skills/](skills/) contains one independently usable skill.
+A collection of portable skills for coding agents.
 
-## Set up the authoring tools
+| Skill | Use it to |
+| --- | --- |
+| [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
+| [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
+| [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 
-Use Python 3.10+ and run these commands from the repository root.
+## Try context-handoff
+
+Give the agent working on your task access to the [context-handoff directory](skills/context-handoff/). Ask it to preserve anything a fresh session would struggle to recover.
+
+> Prepare a brief handoff for a new chat. Keep the failed approaches, the reason we rejected retries, and which tests still need to run.
+
+The agent saves a Markdown file under `.ai/handoffs/` in the target project and replies with its absolute path. Reusing a topic creates a numbered file. Ask for chat-only output to skip the write.
+
+In the next chat, supply that path and ask the agent to read the handoff, check the current files, and continue. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
+
+The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
+
+## Try grill-me
+
+Give your agent access to the [grill-me directory](skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
+
+> Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
+
+The agent checks the existing flow, asks about one decision at a time, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+
+## Try readme-writer
+
+Open the project you want to document in your coding agent. Give the agent the contents of [SKILL.md](skills/readme-writer/SKILL.md) or point it to that file if it can read this checkout. The skill itself needs no Python setup.
+
+**Preview a full README**
+
+> Draft a README for this project. Show the shortest way to try it from a fresh checkout and how to tell it worked. Return Markdown and leave the files untouched.
+
+**Edit one section in place**
+
+> Update only the setup section of README.md. Check the commands against the current project and tell me which ones you ran.
+
+In both cases, the agent should check commands against the project, distinguish what it ran from what it inspected, and flag missing information outside the README. Use this skill when you want a draft or an edit. Audit-only requests fall outside its scope.
+
+## Add a skill
+
+Each directory under [skills/](skills/) holds one task. To create and validate a skill, use Python 3.10+ and run the following from the repository root in a POSIX shell.
 
 ```sh
 python3 -m venv .venv
@@ -13,40 +52,27 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Only the repository validator needs PyYAML. Each skill declares any tools it needs in its own instructions.
-
-## Create a skill
+Choose a kebab-case name. This example starts a separate skill for README audits.
 
 ```sh
 python scripts/new_skill.py readme-audit
 ```
 
-This example creates `skills/readme-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md).
-The command refuses to overwrite an existing directory. Replace every `[TODO ...]` before validation.
-Add optional resources only when needed. See [AGENTS.md](AGENTS.md) for authoring rules.
+The generator creates `skills/readme-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md) and refuses to overwrite an existing directory. Replace every `[TODO: ...]` marker. Describe when the skill applies, what it may change, and how to verify its output.
 
-For example, a README audit could use this description.
+Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
-> Check README instructions against the current repository when asked to find stale setup steps or broken paths. Skip requests to rewrite the README.
-
-Try both “Which setup commands in this README are stale?” and “Rewrite the introduction.”
-Only the first should trigger this example. Check that the audit reports evidence and leaves files untouched.
-
-## Check the collection
+### Check your work
 
 ```sh
 python scripts/validate_skills.py
 python -m unittest discover
 ```
 
-The validator checks directory layout, YAML metadata, naming, unfinished placeholders and a nonempty body.
-An empty collection is valid. A failed check exits with a nonzero status.
-Check trigger quality and task results separately with realistic requests.
+The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The unit tests exercise the authoring tools and handoff helpers.
+
+Test the skill itself with two similar requests. For the audit example, “Which setup commands are stale?” should produce findings without edits. “Rewrite the setup section” belongs to `readme-writer`.
 
 ## Archived .NET prototypes
 
-Commit `64f7d40` preserves the CQRS command and query generators, tests, examples and a backlog.
-The original idea was to generate one request and its handler in one file using local project conventions.
-Inspect the backlog with `git show 64f7d40:SKILL_IDEAS.md`.
-Before reuse, constrain output paths, handle ambiguous projects and duplicate parameter names,
-and review duplicated code and project-specific examples.
+Commit `64f7d40` preserves the CQRS generators, examples, and tests. View the backlog with `git show 64f7d40:SKILL_IDEAS.md`. Before reuse, address output paths that can escape the project, ambiguous project selection, and duplicate parameter names.
