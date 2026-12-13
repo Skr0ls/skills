@@ -5,6 +5,7 @@ A collection of portable skills for coding agents.
 | Skill | Use it to |
 | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
+| [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create or patch AGENTS.md with rules you choose for future agents. |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
@@ -22,6 +23,14 @@ Give your agent the [adr-writer directory](skills/adr-writer/) and the source of
 > Create an ADR in this project. We agreed to move CSV exports to background jobs because they can exceed the gateway timeout. The gateway policy prevents increasing it. PDF exports stay synchronous. We haven't picked a queue yet.
 
 The agent follows the project's Architecture Decision Record (ADR) format and links related decisions. It leaves the queue choice open. Ask for a draft to preview the Markdown in chat without writing files.
+
+## Try agents-md-writer
+
+Give your agent the [agents-md-writer directory](skills/agents-md-writer/) and describe what future agents should do, when, and any exceptions.
+
+> Update the catalog's AGENTS.md. When changing JSON schemas in `catalog/schema/`, also run the schema check. Documentation-only changes are exempt from that extra check.
+
+If you supply no rule, the agent asks what future agents should do differently. It checks paths and command definitions, then edits only the relevant instructions. An equivalent rule stays untouched. Ask for a draft to preview the wording or request an independent critique to check for ambiguity. The skill leaves hooks and CI unchanged.
 
 ## Try change-impact-analysis
 
