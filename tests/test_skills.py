@@ -99,21 +99,26 @@ class SkillToolTests(unittest.TestCase):
         self.assertIn("vendor", self.validate(False))
 
     def test_rejects_incomplete_or_invalid_documents(self) -> None:
-        self.folder.mkdir()
-        for document in (
-            "",
-            "plain text",
-            "---\nname: readme-audit\n",
-            SAMPLE.replace("readme-audit", "another-skill"),
-            SAMPLE.replace("Find stale", "x" * 1025),
-            SAMPLE.replace("description:", "name: readme-audit\ndescription:"),
-            SAMPLE.replace("description:", "vendor: true\ndescription:"),
-            SAMPLE.replace("description: >-", "description: ["),
-            "---\nname: readme-audit\n---\nBody",
-            "---\nname: readme-audit\ndescription: ' '\n---\nBody",
-            "---\nname: readme-audit\ndescription: [one, two]\n---\nBody",
-            "---\nname: readme-audit\ndescription: Audit docs\n---\n",
-        ):
-            with self.subTest(document=document):
-                self.entry.write_text(document, encoding="utf-8")
-                self.assertIn(self.folder.name, self.validate(False))
+        documents = {
+            "empty": "",
+            "plain-text": "plain text",
+            "unclosed-frontmatter": "---\nname: readme-audit\n",
+            "wrong-name": SAMPLE.replace("readme-audit", "another-skill"),
+            "long-description": SAMPLE.replace("Find stale", "x" * 1025),
+            "duplicate-key": SAMPLE.replace("description:", "name: readme-audit\ndescription:"),
+            "extra-key": SAMPLE.replace("description:", "vendor: true\ndescription:"),
+            "invalid-yaml": SAMPLE.replace("description: >-", "description: ["),
+            "missing-description": "---\nname: readme-audit\n---\nBody",
+            "blank-description": "---\nname: readme-audit\ndescription: ' '\n---\nBody",
+            "list-description": "---\nname: readme-audit\ndescription: [one, two]\n---\nBody",
+            "missing-body": "---\nname: readme-audit\ndescription: Audit docs\n---\n",
+        }
+        for name, document in documents.items():
+            folder = self.skills / name
+            folder.mkdir()
+            (folder / "SKILL.md").write_text(document.replace("readme-audit", name), encoding="utf-8")
+
+        errors = self.validate(False)
+        for name in documents:
+            with self.subTest(name=name):
+                self.assertIn(f"skills/{name}:", errors)
