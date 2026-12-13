@@ -16,11 +16,10 @@ Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent withou
 
 The order below reflects current interest. Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
 
-### First candidates after handoff
+### Next candidates
 
 | Skill | Result |
 | --- | --- |
-| `overengineering-audit` | Identify complexity with no current requirement and show the simplest viable alternative and its trade-offs. |
 | `implementation-verification` | Match each requested outcome to evidence, failures, or an explicit verification gap. |
 | `commit-split` | Propose cohesive, independently reviewable commits from a mixed working tree. Preserve unrelated work. |
 

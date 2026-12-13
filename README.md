@@ -6,6 +6,7 @@ A collection of portable skills for coding agents.
 | --- | --- |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
+| [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 
 ## Try context-handoff
@@ -31,6 +32,14 @@ Give your agent access to the [grill-me directory](skills/grill-me/) so it can r
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
 The agent checks the existing flow, asks about one decision at a time, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+
+## Try overengineering-audit
+
+Give your agent the [overengineering-audit directory](skills/overengineering-audit/) and specify the change or component to inspect. The default scope is the current working tree changes, including relevant new files.
+
+> Audit the handoff helpers for overengineering. Could we simplify how they save files while keeping existing notes safe when two sessions write at once?
+
+The audit leaves files untouched. Each finding explains a concrete cost, a simpler alternative, its trade-offs, and how to verify that required behavior survives. Questions that could change the verdict appear separately. An audit can return zero findings.
 
 ## Try readme-writer
 
