@@ -16,14 +16,6 @@ Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent withou
 
 Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
 
-### Next skills in priority order
-
-| Priority | Skill | Result |
-| --- | --- | --- |
-| Medium | `code-review` | Prioritize concrete defects in a change by impact, with locations and reproduction conditions. |
-
-### Other candidates
-
 | Skill | Result |
 | --- | --- |
 | `dependency-audit` | Find unused or overlapping dependencies and explain removal risks. |
@@ -41,7 +33,7 @@ Before building `refactoring-safety`, try [change-impact-analysis](README.md#try
 | `task-decomposition` | When OpenSpec or built-in planning repeatedly misses dependencies or independently verifiable steps. |
 | `assumption-check` | When [grill-me](README.md#try-grill-me) misses unsupported claims that matter to a plan. |
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](README.md#try-commit-split). |
-| `convention-check` | After trying project convention checks as part of `code-review`. |
+| `convention-check` | When [code-review](README.md#try-code-review) repeatedly misses explicit project conventions. |
 | `pr-description`, `changelog-writer`, `release-notes` | After the engineering quality work, revisit PR summaries, grouped change history, and user-facing upgrade guidance. |
 
 ## Collection tooling
