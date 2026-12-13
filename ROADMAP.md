@@ -16,10 +16,6 @@ Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent withou
 
 Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
 
-| Skill | Result |
-| --- | --- |
-| `readme-audit` | Report stale README claims and broken instructions without editing the document. |
-
 ### Check for overlap before adding a skill
 
 Before building `refactoring-safety`, try [change-impact-analysis](README.md#try-change-impact-analysis) and [test-gap-analysis](README.md#try-test-gap-analysis) on a refactor of legacy code with sparse tests. Add a separate skill only if the two reports miss important checks for observable behavior, side effects, or undocumented contracts.
