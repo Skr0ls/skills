@@ -1,55 +1,15 @@
 ---
 name: skill-name
-description: Use this skill to <do one exact task>. Do not use it for <boundaries>.
+description: >-
+  [TODO: Write the action and result, when to use the skill, and a nearby request to exclude.]
 ---
-
-# Purpose
-
-<One sentence: what single task this skill performs.>
-
-# Use when
-
-- <Trigger 1>
-- <Trigger 2>
-
-# Do not use when
-
-- <Boundary 1>
-- <Boundary 2>
-
-# Inputs
-
-Required:
-
-- <Input 1>
-- <Input 2>
-
-Optional:
-
-- <Optional input 1>
-
-# Output
-
-- <Exact artifact/result this skill produces>
-- May change: `<allowed files or paths>`
-- Must not change: `<forbidden files or paths>`
 
 # Workflow
 
-1. Inspect relevant files.
-2. Use referenced tooling/templates if available.
-3. Make the smallest correct change.
-4. Report changed files and assumptions.
+1. [TODO: Identify the minimum inputs and explain how to handle missing information.]
+2. [TODO: Describe the task-specific steps and permitted changes.]
+3. [TODO: Verify the result against an observable condition.]
 
-# Rules
+# Output
 
-- Do exactly one task.
-- Follow existing project conventions.
-- Do not invent architecture.
-- Do not modify unrelated files.
-
-# Tooling
-
-- Scripts: `<scripts/... or none>`
-- Assets: `<assets/... or none>`
-- References: `<references/... or none>`
+[TODO: Specify exactly what to return or create and what must remain unchanged.]

@@ -1,263 +1,44 @@
-# Agent Skills
+# Generic agent skills
 
-Portable Agent Skills for AI coding agents.
+A personal collection of portable coding skills that work across languages and frameworks.
+Each directory under [skills/](skills/) contains one independently usable skill.
 
-This repository stores small, reusable, tool-assisted skills for coding agents such as Codex, Claude Code, and other Agent Skills-compatible runtimes.
+## Set up the authoring tools
 
-The main principle is:
+Use Python 3.10+ and run these commands from the repository root.
 
-> Rich tooling, small prompt.
-
-A skill should do exactly one task. Deterministic work belongs in scripts, long explanations belong in references, templates belong in assets, and the main `SKILL.md` should stay small and focused.
-
-## Goals
-
-- Keep skills portable across different AI coding agents.
-- Avoid large "do everything" prompts.
-- Prefer atomic, composable skills.
-- Make repeated coding workflows more reliable with scripts and templates.
-- Keep project-specific conventions explicit and reusable.
-
-## Repository layout
-
-```txt
-.
-├── AGENTS.md
-├── README.md
-├── SKILL_TEMPLATE.md
-├── skills/
-│   └── <skill-name>/
-│       ├── SKILL.md
-│       ├── scripts/
-│       ├── references/
-│       └── assets/
-├── adapters/
-│   ├── codex/
-│   └── claude-code/
-└── scripts/
-    ├── validate_skill.py
-    ├── list_skills.py
-    ├── sync_codex_skills.py
-    └── sync_claude_skills.py
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-## Skill structure
+Only the repository validator needs PyYAML. Each skill declares any tools it needs in its own instructions.
 
-Each skill lives in its own directory:
+## Create a skill
 
-```txt
-skills/<skill-name>/
-  SKILL.md          # required
-  scripts/          # optional deterministic helpers
-  references/       # optional long docs, conventions, examples
-  assets/           # optional templates, snippets, static files
+```sh
+python scripts/new_skill.py readme-audit
 ```
 
-`SKILL.md` is the main entry point. It should contain the trigger contract, expected inputs, output contract, workflow, rules, and links to optional tooling.
+This example creates `skills/readme-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md).
+The command refuses to overwrite an existing directory. Replace every `[TODO ...]` before validation.
+Add optional resources only when needed. See [AGENTS.md](AGENTS.md) for authoring rules.
 
-## Minimal skill example
+For example, a README audit could use this description.
 
-```md
----
-name: dotnet-cqrs-command-handler
-description: Generate exactly one .NET CQRS command handler for an existing command. Do not use for queries, endpoints, validators, tests, or full feature generation.
----
+> Check README instructions against the current repository when asked to find stale setup steps or broken paths. Skip requests to rewrite the README.
 
-# Purpose
+Try both “Which setup commands in this README are stale?” and “Rewrite the introduction.”
+Only the first should trigger this example. Check that the audit reports evidence and leaves files untouched.
 
-Generate one CQRS command handler that follows the existing project conventions.
+## Check the collection
 
-# Use when
-
-- A command contract already exists.
-- The user asks to create or update one command handler.
-
-# Do not use when
-
-- The user asks to generate a full feature slice.
-- The task is about queries, endpoints, validators, or tests.
-
-# Inputs
-
-Required:
-
-- Command name.
-- Return type.
-- Target feature folder.
-- DbContext abstraction, if persistence is needed.
-
-Optional:
-
-- Current user requirements.
-- TimeProvider usage.
-- Expected ErrorOr errors.
-
-# Output
-
-- Create or update exactly one command handler file.
-- Do not create endpoints, validators, tests, commands, or entities.
-
-# Workflow
-
-1. Inspect the existing feature folder.
-2. Match the project handler style.
-3. Generate the smallest correct handler.
-4. Use cancellation tokens in async calls.
-5. Report what changed.
-
-# Rules
-
-- Do not wrap normal flow in useless try/catch.
-- Do not start manual transactions unless required.
-- Use existing project abstractions.
-- Preserve the module boundaries.
+```sh
+python scripts/validate_skills.py
+python -m unittest discover
 ```
 
-## Naming conventions
-
-Use kebab-case.
-
-Good names:
-
-```txt
-dotnet-cqrs-command-handler
-dotnet-cqrs-query-handler
-dotnet-ef-entity-configuration
-dotnet-feature-consistency-check
-sql-query-plan-check
-markdown-docs-polish
-```
-
-Bad names:
-
-```txt
-backend-helper
-make-feature
-full-vsa-generator
-code-cleanup
-best-practices
-```
-
-A skill name should answer:
-
-> What exact task does this skill perform?
-
-## Skill categories
-
-### Generator skills
-
-Create one concrete artifact.
-
-Examples:
-
-- command handler;
-- query handler;
-- endpoint mapping;
-- validator;
-- test skeleton;
-- EF configuration.
-
-### Checker skills
-
-Inspect existing files and report issues.
-
-Examples:
-
-- feature consistency check;
-- module boundary check;
-- handler style check;
-- error code consistency check.
-
-### Refactoring skills
-
-Apply one bounded transformation.
-
-Examples:
-
-- replace service call with mediator call;
-- move inline validation to validator;
-- extract EF configuration.
-
-### Orchestrator skills
-
-Choose and sequence smaller skills.
-
-Orchestrators may classify the request, pick relevant atomic skills, and explain the order.
-
-Orchestrators must not generate a full feature slice by themselves.
-
-## Adding a new skill
-
-1. Pick the smallest useful task.
-2. Choose a precise kebab-case name.
-3. Create a folder in `skills/<skill-name>/`.
-4. Add `SKILL.md`.
-5. Add scripts, references, or assets only when they improve reliability.
-6. Keep the canonical skill portable.
-7. Run validation scripts if available.
-
-Example:
-
-```bash
-mkdir -p skills/dotnet-cqrs-command-handler/{scripts,references,assets}
-touch skills/dotnet-cqrs-command-handler/SKILL.md
-```
-
-## Portability policy
-
-Canonical skills should be runtime-agnostic.
-
-Do not put Codex-only or Claude-only behavior directly into `skills/<skill-name>/SKILL.md` unless there is no portable alternative.
-
-Runtime-specific configuration belongs in:
-
-```txt
-adapters/codex/
-adapters/claude-code/
-```
-
-## Validation
-
-Validation scripts may be added under `scripts/`.
-
-Expected checks:
-
-- every skill has `SKILL.md`;
-- every skill has `name` and `description`;
-- skill names use kebab-case;
-- descriptions are not empty;
-- no obvious broad skill names like `full-feature`, `backend-helper`, or `best-practices`;
-- optional folders use expected names: `scripts/`, `references/`, `assets/`.
-
-Example:
-
-```bash
-python scripts/validate_skill.py
-```
-
-## Agent instructions
-
-Agents working in this repository must follow [`AGENTS.md`](./AGENTS.md).
-
-In short:
-
-- one task per skill;
-- portable by default;
-- clear trigger contract;
-- tooling over long instructions;
-- no large architectural decisions;
-- safe in unknown repositories.
-
-## Status
-
-This repository is a work-in-progress personal skills library.
-
-Initial focus:
-
-- .NET CQRS skills;
-- feature-slice helpers;
-- checker skills;
-- small code-generation templates;
-- portable skill authoring conventions.
-
-## License
+The validator checks directory layout, YAML metadata, naming, unfinished placeholders and a nonempty body.
+An empty collection is valid. A failed check exits with a nonzero status.
+Check trigger quality and task results separately with realistic requests.

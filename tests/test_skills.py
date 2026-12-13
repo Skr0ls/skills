@@ -1,0 +1,119 @@
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SAMPLE = """---
+name: readme-audit
+description: >-
+  Find stale README commands when asked to audit setup instructions.
+  Skip requests to rewrite the README.
+---
+
+# Workflow
+
+Compare documented commands with the project scripts without executing them.
+
+# Output
+
+Report each stale command with the README line and supporting evidence.
+"""
+
+
+class SkillToolTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.skills = self.root / "skills"
+        self.skills.mkdir()
+        self.folder = self.skills / "readme-audit"
+        self.entry = self.folder / "SKILL.md"
+        shutil.copy(ROOT / "SKILL_TEMPLATE.md", self.root)
+        shutil.copytree(
+            ROOT / "scripts", self.root / "scripts", ignore=shutil.ignore_patterns("__pycache__")
+        )
+
+    def cli(self, script: str, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [sys.executable, self.root / "scripts" / script, *args],
+            cwd=self.root, capture_output=True, text=True, check=False,
+        )
+
+    def validate(self, success: bool) -> str:
+        result = self.cli("validate_skills.py")
+        self.assertEqual(result.returncode, 0 if success else 1, result.stderr)
+        self.assertNotIn("Traceback", result.stderr)
+        return result.stderr
+
+    def test_empty_collection(self) -> None:
+        (self.skills / ".gitkeep").touch()
+        self.validate(True)
+
+    def test_create_complete_and_revalidate(self) -> None:
+        result = self.cli("new_skill.py", self.folder.name)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(list(self.folder.iterdir()), [self.entry])
+        self.assertIn("placeholder", self.validate(False))
+        self.entry.write_text(SAMPLE, encoding="utf-8")
+        for resource in ("assets", "references", "scripts"):
+            (self.folder / resource).mkdir()
+        self.validate(True)
+
+    def test_refuses_overwrite(self) -> None:
+        self.folder.mkdir()
+        self.entry.write_text(SAMPLE, encoding="utf-8")
+        result = self.cli("new_skill.py", self.folder.name)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.entry.read_text(encoding="utf-8"), SAMPLE)
+
+    def test_rejects_bad_names_before_writing(self) -> None:
+        invalid = ("../escape", str(self.root / "escape"), "bad--name", "MixedCase", "skill-name", "x" * 65)
+        for name in invalid:
+            with self.subTest(name=name):
+                self.assertNotEqual(self.cli("new_skill.py", name).returncode, 0)
+        self.assertFalse((self.root / "escape").exists())
+        self.assertEqual(list(self.skills.iterdir()), [])
+
+    def test_rejects_symlinked_collection(self) -> None:
+        self.skills.rmdir()
+        self.skills.symlink_to(self.root, target_is_directory=True)
+        self.assertNotEqual(self.cli("new_skill.py", self.folder.name).returncode, 0)
+        self.assertFalse((self.root / self.folder.name).exists())
+        self.validate(False)
+
+    def test_reports_multiple_invalid_folders(self) -> None:
+        self.folder.mkdir()
+        (self.skills / "Bad_Name").mkdir()
+        errors = self.validate(False)
+        self.assertIn(self.folder.name, errors)
+        self.assertIn("Bad_Name", errors)
+
+    def test_rejects_unexpected_resource(self) -> None:
+        self.folder.mkdir()
+        self.entry.write_text(SAMPLE, encoding="utf-8")
+        (self.folder / "vendor").mkdir()
+        self.assertIn("vendor", self.validate(False))
+
+    def test_rejects_incomplete_or_invalid_documents(self) -> None:
+        self.folder.mkdir()
+        for document in (
+            "",
+            "plain text",
+            "---\nname: readme-audit\n",
+            SAMPLE.replace("readme-audit", "another-skill"),
+            SAMPLE.replace("Find stale", "x" * 1025),
+            SAMPLE.replace("description:", "name: readme-audit\ndescription:"),
+            SAMPLE.replace("description:", "vendor: true\ndescription:"),
+            SAMPLE.replace("description: >-", "description: ["),
+            "---\nname: readme-audit\n---\nBody",
+            "---\nname: readme-audit\ndescription: ' '\n---\nBody",
+            "---\nname: readme-audit\ndescription: [one, two]\n---\nBody",
+            "---\nname: readme-audit\ndescription: Audit docs\n---\n",
+        ):
+            with self.subTest(document=document):
+                self.entry.write_text(document, encoding="utf-8")
+                self.assertIn(self.folder.name, self.validate(False))
