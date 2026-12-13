@@ -33,7 +33,7 @@ Before building `refactoring-safety`, try [change-impact-analysis](README.md#try
 
 ## Collection tooling
 
-- Add behavioral checks for positive and negative triggers, output quality, and unintended file changes. Compare revisions using the same scenarios.
+- Extend the project-local [skill-test](.agents/skills/skill-test/SKILL.md) scenarios when a real failure merits a regression check. The first pair covers README audits and drafts.
 - Detect overlapping skill descriptions and surface ambiguous requests for review.
 - Explore selective installation and synchronization for Codex and Claude Code with previews and protection for local edits.
 
