@@ -21,6 +21,7 @@ The order below reflects current interest. Each candidate needs a real example, 
 | Skill | Result |
 | --- | --- |
 | `implementation-verification` | Match each requested outcome to evidence, failures, or an explicit verification gap. |
+| `adr-writer` | Turn one accepted architectural decision into a project-native record of its context, alternatives, rationale, and consequences. |
 
 ### Context and project guidance
 
@@ -37,7 +38,6 @@ The order below reflects current interest. Each candidate needs a real example, 
 | `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
 | `change-impact-analysis` | Identify affected callers, contracts, data, and checks for a proposed change. |
 | `task-decomposition` | Break agreed work into independently verifiable steps with dependencies. |
-| `adr-writer` | Record one accepted architectural decision, alternatives, and consequences. |
 | `assumption-check` | Identify unsupported claims in a proposal and the evidence needed to settle them. |
 
 ### Engineering quality
