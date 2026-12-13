@@ -20,7 +20,6 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 
 | Priority | Skill | Result |
 | --- | --- | --- |
-| High | `agents-md-writer` | Write concise project instructions from verified commands, boundaries, and conventions. Flag stale or redundant guidance. |
 | High | `skill-audit` | Check one skill's triggers, scope, output, and side effects against realistic requests. |
 | High | `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
 | Medium | `dead-code-audit` | Identify removal candidates with evidence and uncertainty about dynamic or external use. |
