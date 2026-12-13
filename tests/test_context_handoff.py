@@ -83,20 +83,25 @@ class HandoffTests(unittest.TestCase):
         self.assertEqual(result["conflicts"], [target.name])
         self.assertEqual(result["omitted"], {"untracked": 4})
 
-    def test_save_returns_absolute_unique_paths_and_preserves_input(self) -> None:
+    def test_save_prints_one_resume_prompt_for_each_unique_path(self) -> None:
+        self.root /= "project with spaces"
+        self.root.mkdir()
         folder = self.root / ".ai/handoffs"
         for name, body in (("fix", "# Handoff — first\n"), ("fix-2", "Second")):
             result = self.save("fix", body)
             self.assertEqual(result.returncode, 0, result.stderr)
-            self.assertEqual(result.stdout.strip(), str(folder / f"{name}.md"))
+            path = folder / f"{name}.md"
+            self.assertEqual(result.stdout, f"Resume from {path}\n")
             if os.name == "posix":
-                self.assertEqual((folder / f"{name}.md").stat().st_mode & 0o077, 0)
+                self.assertEqual(path.stat().st_mode & 0o077, 0)
         self.assertEqual((folder / "fix.md").read_text(encoding="utf-8"), "# Handoff — first\n")
         self.assertEqual((folder / "fix-2.md").read_text(encoding="utf-8"), "Second")
 
     def test_rejects_bad_topic_or_empty_content_before_writing(self) -> None:
         for topic, body in (("../outside", "note"), ("nested/path", "note"), ("task", " \n")):
-            self.assertNotEqual(self.save(topic, body).returncode, 0)
+            result = self.save(topic, body)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(result.stdout, "")
         self.assertFalse((self.root / ".ai").exists())
 
     def test_refuses_symlinked_destination(self) -> None:

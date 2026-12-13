@@ -14,9 +14,13 @@ Give the agent working on your task access to the [context-handoff directory](sk
 
 > Prepare a brief handoff for a new chat. Keep the failed approaches, the reason we rejected retries, and which tests still need to run.
 
-The agent saves a Markdown file under `.ai/handoffs/` in the target project and replies with its absolute path. Reusing a topic creates a numbered file. Ask for chat-only output to skip the write.
+The helper saves and verifies a Markdown file under `.ai/handoffs/` in the target project. The agent returns one line you can paste directly into the next chat.
 
-In the next chat, supply that path and ask the agent to read the handoff, check the current files, and continue. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
+```text
+Resume from /absolute/path/to/.ai/handoffs/payment-refactoring.md
+```
+
+Reusing a topic creates a numbered file and the prompt includes its actual path. Ask for chat-only output to skip the write. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
 
 The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
 
