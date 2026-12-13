@@ -6,7 +6,7 @@ Build portable skills for recurring engineering tasks across languages and frame
 
 | Skill | Result |
 | --- | --- |
-| [context-handoff](skills/context-handoff/SKILL.md) | Save one task's verified state and next action in a local Markdown file. Return the path for the next session. |
+| [context-handoff](skills/context-handoff/SKILL.md) | Save one task's state and next action in a local Markdown file. Return a ready-to-paste `Resume from` prompt with its absolute path. |
 | [grill-me](skills/grill-me/SKILL.md) | A critical discussion of a proposal, ending with decisions, risks, and the next step. |
 | [readme-writer](skills/readme-writer/SKILL.md) | A README or focused revision grounded in the current project. |
 

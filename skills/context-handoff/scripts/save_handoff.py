@@ -1,4 +1,4 @@
-"""Save a UTF-8 brief from stdin in the current project's handoff directory."""
+"""Save and verify a UTF-8 brief from stdin, then print a ready-to-paste resume prompt."""
 
 import argparse
 import os
@@ -13,6 +13,7 @@ def save(topic: str, text: str) -> Path:
         raise ValueError("use a kebab-case topic of up to 64 characters")
     if not text.strip():
         raise ValueError("empty handoff")
+    content = text.encode("utf-8")
 
     folder = Path.cwd()
     for part in (".ai", "handoffs"):
@@ -28,8 +29,10 @@ def save(topic: str, text: str) -> Path:
             fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
         except FileExistsError:
             continue
-        with os.fdopen(fd, "w", encoding="utf-8") as output:
-            output.write(text)
+        with os.fdopen(fd, "wb") as output:
+            output.write(content)
+        if path.read_bytes() != content:
+            raise OSError(f"handoff verification failed for {path}")
         return path
 
 
@@ -41,7 +44,7 @@ def main() -> None:
         path = save(args.topic, sys.stdin.buffer.read().decode("utf-8"))
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
-    print(path)
+    print(f"Resume from {path}")
 
 
 if __name__ == "__main__":
