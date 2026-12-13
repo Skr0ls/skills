@@ -6,6 +6,7 @@ A collection of portable skills for coding agents.
 | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
 | [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, or review AGENTS.md with verified project facts and rules you choose. |
+| [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
@@ -36,6 +37,14 @@ The agent verifies facts such as where a command runs and which environment it n
 > Update the catalog's AGENTS.md. When changing JSON schemas in `catalog/schema/`, also run the schema check. Documentation-only changes are exempt from that extra check.
 
 Ask for a draft to preview the wording, or a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
+
+## Try architecture-discovery
+
+Give your agent the [architecture-discovery directory](skills/architecture-discovery/) and point it to a repository, subsystem, or operation.
+
+> Walk me through a handoff in this collection. Who gathers workspace information, who writes the brief, and how does the final path reach the next chat?
+
+The agent maps responsibilities and follows the operation from its entry point to the result. It cites the relevant files and identifies any steps that depend on configuration or systems it cannot inspect. The project stays unchanged.
 
 ## Try change-impact-analysis
 
