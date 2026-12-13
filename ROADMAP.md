@@ -18,7 +18,6 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 
 | Skill | Result |
 | --- | --- |
-| `dependency-audit` | Find unused or overlapping dependencies and explain removal risks. |
 | `readme-audit` | Report stale README claims and broken instructions without editing the document. |
 
 ### Check for overlap before adding a skill

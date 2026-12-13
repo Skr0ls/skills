@@ -12,6 +12,7 @@ A collection of portable skills for coding agents.
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [dead-code-audit](skills/dead-code-audit/SKILL.md) | Find unreachable code and distinguish removal candidates from unresolved uses. |
+| [dependency-audit](skills/dependency-audit/SKILL.md) | Find unused or overlapping packages and check the risks of removing or moving them. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
@@ -99,6 +100,14 @@ Give your agent the [dead-code-audit directory](skills/dead-code-audit/) and nam
 > Audit the handoff helpers for dead code. I can't find a Python caller for `save_handoff.py`. Is it still used?
 
 The agent checks entry points outside the module, including commands in skill instructions. It cites evidence for each removal candidate and lists unresolved uses separately. The audit leaves files untouched.
+
+## Try dependency-audit
+
+Give your agent the [dependency-audit directory](skills/dependency-audit/) and point it to a package, workspace, or repository.
+
+> Do we still need PyYAML in requirements.txt? I can't find an import named PyYAML.
+
+The agent maps the package to the modules it provides and checks which tools use them. Here, the skill validator imports `yaml` from PyYAML. The audit reports its evidence and leaves the environment unchanged.
 
 ## Try grill-me
 
