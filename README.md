@@ -21,6 +21,7 @@ A collection of portable skills for coding agents.
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
+| [test-writer](skills/test-writer/SKILL.md) | Write or strengthen automated tests that catch specific regressions in observable behavior. |
 
 ## Try adr-writer
 
@@ -179,6 +180,14 @@ Give your agent the [test-gap-analysis directory](skills/test-gap-analysis/), th
 > Retrying a batch must return the original row count without notifying subscribers again. Would our tests catch a duplicate notification? What is the smallest check that would protect us?
 
 The agent traces the retry through the test setup and assertions. It identifies the check that would fail or explains how the fault could escape. It reports gaps and missing evidence separately and leaves the tests unchanged.
+
+## Try test-writer
+
+Give your agent the [test-writer directory](skills/test-writer/), the code under test, and the behavior to protect. Include a bug report or acceptance example if it explains the expected result.
+
+> Add regression tests for batch retries. A retry must return the original row count even if the input changes. Subscribers should receive exactly one notification across both attempts.
+
+The agent checks existing coverage, writes focused tests using the project's tools, and reports what it ran. If the current code violates the contract, the agent keeps the failing regression test and explains the failure. Ask for a draft to leave files untouched. For a report on missing checks, use [test-gap-analysis](#try-test-gap-analysis).
 
 ## Add a skill
 
