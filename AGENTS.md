@@ -18,6 +18,10 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 - Put deterministic work in `scripts/`, reusable output files in `assets/`, and longer guidance in `references/`. Link each resource where it is used.
 - Keep scripts safe in an unfamiliar repository. Prefer previews and exclusive file creation. Require explicit user intent for overwrites, deletions, dependency installation, or bulk edits.
 
+## Code readability
+
+Group related statements into logical steps. Use a blank line where distinct steps run together. Keep closely related statements together. When writing or reviewing code, check whether names, conditions, and control flow are easy to follow. In reviews, point out specific reading difficulties and suggest the smallest useful edit, even if you also find bugs. Skip cosmetic preferences.
+
 ## Verification
 
 Run the validator and unit tests from the repository root in the [Python environment described in the README](README.md#add-a-skill).
