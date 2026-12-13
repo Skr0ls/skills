@@ -18,6 +18,7 @@ A collection of portable skills for coding agents.
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
+| [refactoring-safety](skills/refactoring-safety/SKILL.md) | Plan how to preserve observable behavior and side effects during a refactor. |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
@@ -156,6 +157,14 @@ Open the project you want to document in your coding agent. Give the agent the c
 > Update only the setup section of README.md. Check the commands against the current project and tell me which ones you ran.
 
 In both cases, the agent should check commands against the project, distinguish what it ran from what it inspected, and flag missing information outside the README. Use this skill when you want a draft or an edit. Audit-only requests fall outside its scope.
+
+## Try refactoring-safety
+
+Give your agent the [refactoring-safety directory](skills/refactoring-safety/), the current implementation, and the structural change you have in mind.
+
+> I want to separate Git invocation, parsing, and rendering in the handoff snapshot helper. How can we check that it behaves the same before and after each step?
+
+The agent identifies what to observe beyond the returned JSON, which checks already protect it, and which differences should stop the refactor. It leaves the checkout unchanged. Use [test-writer](#try-test-writer) to turn the plan into executable tests.
 
 ## Try root-cause-analysis
 
