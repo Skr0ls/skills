@@ -8,6 +8,7 @@ A collection of portable skills for coding agents.
 | [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, or review AGENTS.md with verified project facts and rules you choose. |
 | [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
+| [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, and code that is hard to follow. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [dead-code-audit](skills/dead-code-audit/SKILL.md) | Find unreachable code and distinguish removal candidates from unresolved uses. |
@@ -54,6 +55,14 @@ Give your agent the [change-impact-analysis directory](skills/change-impact-anal
 > What would break if `save_handoff.py` printed a single JSON object with a `path` field on success? Users still need a prompt they can paste into another chat. Which consumers need updates and what should we test?
 
 The agent traces each effect to a consumer, explains what would change, and suggests focused checks. It flags assumptions and gaps such as callers outside the repository. The analysis leaves the project untouched.
+
+## Try code-review
+
+Give your reviewer the [code-review directory](skills/code-review/), the change, and its baseline. Include the intended behavior if it is missing from the project.
+
+> Review this change before merge. Retrying a booking must preserve its original position in the queue.
+
+The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged.
 
 ## Try commit-split
 
