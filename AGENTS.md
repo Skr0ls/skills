@@ -20,7 +20,9 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 
 ## Verification
 
-- Run `python scripts/validate_skills.py` from the repository root in the configured environment.
-- Check one request that should trigger the skill and a similar request that should skip it. Verify the actual output and any file changes.
-- For tooling changes, run `python -m unittest discover` and exercise the CLI in a temporary directory.
-- Report the change, the single task it serves, resources added, verification, and remaining limitations.
+Run the validator and unit tests from the repository root in the [Python environment described in the README](README.md#add-a-skill).
+
+- For skill changes, run `python scripts/validate_skills.py`.
+- For each added or modified skill, check one request that should trigger the skill and a similar request that should skip it. Verify the actual output and any file changes.
+- For tooling changes, run `python -m unittest discover` and exercise the affected CLI in a temporary directory.
+- For each changed skill, report the change, the single task it serves, resources added, verification, and remaining limitations.

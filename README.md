@@ -5,7 +5,7 @@ A collection of portable skills for coding agents.
 | Skill | Use it to |
 | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
-| [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create or patch AGENTS.md with rules you choose for future agents. |
+| [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, or review AGENTS.md with verified project facts and rules you choose. |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
@@ -26,11 +26,15 @@ The agent follows the project's Architecture Decision Record (ADR) format and li
 
 ## Try agents-md-writer
 
-Give your agent the [agents-md-writer directory](skills/agents-md-writer/) and describe what future agents should do, when, and any exceptions.
+Give your agent the [agents-md-writer directory](skills/agents-md-writer/) and open the project. You can start without a list of rules.
+
+> Initialize AGENTS.md so a new agent can find the setup instructions and available checks. Keep it short.
+
+The agent verifies facts such as where a command runs and which environment it needs. You decide when running it is mandatory. To change one rule, specify its scope and exceptions.
 
 > Update the catalog's AGENTS.md. When changing JSON schemas in `catalog/schema/`, also run the schema check. Documentation-only changes are exempt from that extra check.
 
-If you supply no rule, the agent asks what future agents should do differently. It checks paths and command definitions, then edits only the relevant instructions. An equivalent rule stays untouched. Ask for a draft to preview the wording or request an independent critique to check for ambiguity. The skill leaves hooks and CI unchanged.
+Ask for a draft to preview the wording, or a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
 
 ## Try change-impact-analysis
 
