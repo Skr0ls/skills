@@ -4,6 +4,7 @@ A collection of portable skills for coding agents.
 
 | Skill | Use it to |
 | --- | --- |
+| [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
@@ -11,6 +12,14 @@ A collection of portable skills for coding agents.
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
+
+## Try adr-writer
+
+Give your agent the [adr-writer directory](skills/adr-writer/) and the source of an agreed decision, such as a design note or a decision summary from [grill-me](#try-grill-me).
+
+> Create an ADR in this project. We agreed to move CSV exports to background jobs because they can exceed the gateway timeout. The gateway policy prevents increasing it. PDF exports stay synchronous. We haven't picked a queue yet.
+
+The agent follows the project's Architecture Decision Record (ADR) format and links related decisions. It leaves the queue choice open. Ask for a draft to preview the Markdown in chat without writing files.
 
 ## Try commit-split
 
