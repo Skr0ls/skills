@@ -14,44 +14,40 @@ Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent withou
 
 ## Candidate skills
 
-The order below reflects current interest. Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
+Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
 
-### Context and project guidance
+### Next skills in priority order
 
-| Skill | Result |
-| --- | --- |
-| `context-budget` | Select the smallest set of sources needed to answer a specific question. |
-| `agents-md-writer` | Document verified project commands, boundaries, and conventions for future agents. |
-| `skill-audit` | Evaluate one skill's trigger, scope, usefulness, and observable behavior. |
+| Priority | Skill | Result |
+| --- | --- | --- |
+| Very high | `test-gap-analysis` | Find regressions the current tests would miss, even with high coverage. Suggest the smallest checks that catch those failures. |
+| High | `agents-md-writer` | Write concise project instructions from verified commands, boundaries, and conventions. Flag stale or redundant guidance. |
+| High | `skill-audit` | Check one skill's triggers, scope, output, and side effects against realistic requests. |
+| High | `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
+| Medium | `dead-code-audit` | Identify removal candidates with evidence and uncertainty about dynamic or external use. |
+| Medium | `code-review` | Prioritize concrete defects in a change by impact, with locations and reproduction conditions. |
 
-### Design and planning
-
-| Skill | Result |
-| --- | --- |
-| `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
-| `change-impact-analysis` | Identify affected callers, contracts, data, and checks for a proposed change. |
-| `task-decomposition` | Break agreed work into independently verifiable steps with dependencies. |
-| `assumption-check` | Identify unsupported claims in a proposal and the evidence needed to settle them. |
-
-### Engineering quality
+### Other candidates
 
 | Skill | Result |
 | --- | --- |
-| `code-review` | Report concrete defects in a change with locations, impact, and reproduction conditions. |
-| `dead-code-audit` | Report removal candidates with evidence and uncertainty about dynamic or external use. |
-| `test-gap-analysis` | Identify significant behavior without meaningful test coverage. |
 | `dependency-audit` | Find unused or overlapping dependencies and explain removal risks. |
-| `convention-check` | Compare a change with conventions demonstrated by nearby code. |
-
-### Documentation and delivery
-
-| Skill | Result |
-| --- | --- |
 | `readme-audit` | Report stale README claims and broken instructions without editing the document. |
-| `commit-message` | Draft a message from the staged diff. |
-| `pr-description` | Summarize the branch changes, validation, and review risks for maintainers. |
-| `changelog-writer` | Group notable changes over a selected revision range. |
-| `release-notes` | Explain user-visible changes, compatibility, and upgrade actions for one release. |
+
+### Check for overlap before adding a skill
+
+Before building `refactoring-safety`, try [change-impact-analysis](README.md#try-change-impact-analysis) and, once available, `test-gap-analysis` on a refactor of legacy code with sparse tests. Add a separate skill only if the two reports miss important checks for observable behavior, side effects, or undocumented contracts.
+
+### Deferred candidates
+
+| Skill | When to revisit |
+| --- | --- |
+| `context-budget` | When we can measure both context savings and missed evidence across agents. |
+| `task-decomposition` | When OpenSpec or built-in planning repeatedly misses dependencies or independently verifiable steps. |
+| `assumption-check` | When [grill-me](README.md#try-grill-me) misses unsupported claims that matter to a plan. |
+| `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](README.md#try-commit-split). |
+| `convention-check` | After trying project convention checks as part of `code-review`. |
+| `pr-description`, `changelog-writer`, `release-notes` | After the engineering quality work, revisit PR summaries, grouped change history, and user-facing upgrade guidance. |
 
 ## Collection tooling
 
