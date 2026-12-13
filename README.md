@@ -10,6 +10,7 @@ A collection of portable skills for coding agents.
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
+| [dead-code-audit](skills/dead-code-audit/SKILL.md) | Find unreachable code and distinguish removal candidates from unresolved uses. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
@@ -81,6 +82,14 @@ Resume from /absolute/path/to/.ai/handoffs/payment-refactoring.md
 Reusing a topic creates a numbered file and the prompt includes its actual path. Ask for chat-only output to skip the write. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
 
 The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
+
+## Try dead-code-audit
+
+Give your agent the [dead-code-audit directory](skills/dead-code-audit/) and name a symbol, module, or change to inspect.
+
+> Audit the handoff helpers for dead code. I can't find a Python caller for `save_handoff.py`. Is it still used?
+
+The agent checks entry points outside the module, including commands in skill instructions. It cites evidence for each removal candidate and lists unresolved uses separately. The audit leaves files untouched.
 
 ## Try grill-me
 
