@@ -21,7 +21,6 @@ The order below reflects current interest. Each candidate needs a real example, 
 | Skill | Result |
 | --- | --- |
 | `implementation-verification` | Match each requested outcome to evidence, failures, or an explicit verification gap. |
-| `commit-split` | Propose cohesive, independently reviewable commits from a mixed working tree. Preserve unrelated work. |
 
 ### Context and project guidance
 

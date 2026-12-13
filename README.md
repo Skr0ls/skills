@@ -4,10 +4,23 @@ A collection of portable skills for coding agents.
 
 | Skill | Use it to |
 | --- | --- |
+| [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
+
+## Try commit-split
+
+Give your agent access to the [commit-split directory](skills/commit-split/) and open the Git checkout with your changes. To preview the split, ask for a plan.
+
+> How would you split these changes into reviewable commits? The README contains edits for two different tasks.
+
+To create local commits, say which changes to include or leave alone.
+
+> Split the changes into logical commits and commit them. Keep each fix with its tests. Leave my staged notes untouched.
+
+The agent reports commit hashes, verification results, and remaining changes. It never pushes or rewrites existing commits.
 
 ## Try context-handoff
 
