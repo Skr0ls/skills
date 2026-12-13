@@ -16,6 +16,7 @@ A collection of portable skills for coding agents.
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
+| [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
@@ -133,6 +134,14 @@ Give your agent the [overengineering-audit directory](skills/overengineering-aud
 
 The audit leaves files untouched. Each finding explains a concrete cost, a simpler alternative, its trade-offs, and how to verify that required behavior survives. Questions that could change the verdict appear separately. An audit can return zero findings.
 
+## Try readme-audit
+
+Give your agent the [readme-audit directory](skills/readme-audit/) and the checkout or release the README describes.
+
+> Check the [Add a skill](#add-a-skill) instructions from a fresh checkout. Where would a contributor get stuck?
+
+The agent follows the steps in order, cites evidence for each mismatch, and separates confirmed problems from unverified claims. It leaves files untouched. Use [readme-writer](#try-readme-writer) to apply corrections.
+
 ## Try readme-writer
 
 Open the project you want to document in your coding agent. Give the agent the contents of [SKILL.md](skills/readme-writer/SKILL.md) or point it to that file if it can read this checkout. The skill itself needs no Python setup.
@@ -181,13 +190,13 @@ python3 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Choose a kebab-case name. This example starts a separate skill for README audits.
+Choose an unused kebab-case name. This example starts a skill for checking links in documentation.
 
 ```sh
-python scripts/new_skill.py readme-audit
+python scripts/new_skill.py docs-link-audit
 ```
 
-The generator creates `skills/readme-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md) and refuses to overwrite an existing directory. Replace every `[TODO: ...]` marker. Describe when the skill applies, what it may change, and how to verify its output.
+The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md) and refuses to overwrite an existing directory. Replace every `[TODO: ...]` marker. Describe when the skill applies, what it may change, and how to verify its output.
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
@@ -200,7 +209,7 @@ python -m unittest discover
 
 The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The unit tests exercise the authoring tools and handoff helpers.
 
-Test the skill itself with two similar requests. For the audit example, “Which setup commands are stale?” should produce findings without edits. “Rewrite the setup section” belongs to `readme-writer`.
+Test the skill itself with two similar requests. For the link audit example, “Which links in the contributor guide are broken?” should produce findings without edits. “Fix the broken links in the contributor guide” should skip the audit.
 
 ## Archived .NET prototypes
 
