@@ -16,12 +16,6 @@ Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent withou
 
 The order below reflects current interest. Each candidate needs a real example, a nearby request it should skip, and a way to check the outcome before implementation.
 
-### Next candidates
-
-| Skill | Result |
-| --- | --- |
-| `adr-writer` | Turn one accepted architectural decision into a project-native record of its context, alternatives, rationale, and consequences. |
-
 ### Context and project guidance
 
 | Skill | Result |
