@@ -28,5 +28,6 @@ Run the validator and unit tests from the repository root in the [Python environ
 
 - For skill changes, run `python scripts/validate_skills.py`.
 - For each added or modified skill, check one request that should trigger the skill and a similar request that should skip it. Verify the actual output and any file changes.
+- For behavioral trials and version comparisons, use the project-local [skill-test](.agents/skills/skill-test/SKILL.md). Keep maintainer skills in `.agents/skills/` outside the portable catalog.
 - For tooling changes, run `python -m unittest discover` and exercise the affected CLI in a temporary directory.
 - For each changed skill, report the change, the single task it serves, resources added, verification, and remaining limitations.
