@@ -7,6 +7,7 @@ A collection of portable skills for coding agents.
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
+| [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 
@@ -45,6 +46,14 @@ Give your agent access to the [grill-me directory](skills/grill-me/) so it can r
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
 The agent checks the existing flow, asks about one decision at a time, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+
+## Try implementation-verification
+
+Give your agent the [implementation-verification directory](skills/implementation-verification/), the change to inspect, and the original request or existing specification with any corrections.
+
+> Check the current handoff helper against these requirements. Saving twice with the same topic must preserve both files. Each success must print exactly one line starting with `Resume from` and pointing to the file just created. A failed save must produce no resume prompt.
+
+For an [OpenSpec](skills/implementation-verification/references/openspec.md) project, name the change and ask the agent to check its requirements and scenarios. The report cites the source of each requirement separately from the evidence that the implementation satisfies it. A checked task alone cannot establish that the behavior works. The skill leaves code and specifications untouched.
 
 ## Try overengineering-audit
 

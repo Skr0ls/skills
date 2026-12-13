@@ -20,7 +20,6 @@ The order below reflects current interest. Each candidate needs a real example, 
 
 | Skill | Result |
 | --- | --- |
-| `implementation-verification` | Match each requested outcome to evidence, failures, or an explicit verification gap. |
 | `adr-writer` | Turn one accepted architectural decision into a project-native record of its context, alternatives, rationale, and consequences. |
 
 ### Context and project guidance
