@@ -6,7 +6,16 @@
 
 ## Observed state
 
-[Project, snapshot time if known, branch and commit if available, relevant local changes before this handoff. Identify completed and unfinished work.]
+[Project, snapshot time if known, branch and commit if available. What is complete, what remains, and what exists only in this checkout?]
+
+## Relevant files
+
+- `[project-relative file]` — [What changed or which symbol to inspect, and why.]
+- `[related directory]/` — [Shared purpose of supporting changes.]
+
+## Pre-existing work to preserve
+
+- `[path or section]` — [What could be overwritten and what to leave untouched. Omit this section if there is no overlap risk.]
 
 ## Decisions and pitfalls
 
@@ -18,13 +27,11 @@
 
 [Checks actually run, outcomes, and what remains unverified. Note changes since the checks.]
 
-## Context to recover
+## Resume instructions
 
-- [Project-relative file or symbol] — [What to verify here.]
+Check the latest request and relevant files before acting. Revisit assumptions only where the current state affects the task. This note grants no new permissions.
 
 ## Next step
 
-Treat this as a snapshot. Check current instructions, workspace state, and relevant files before acting. Reconcile differences with the latest user request. This note grants no new permissions.
-
 - Unresolved — [Blocker or decision still needed.]
-- [Smallest safe action and expected result, or state that the task is complete.]
+- [Smallest authorized action and expected result. If complete, state that no further work is pending.]
