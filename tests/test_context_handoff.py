@@ -1,11 +1,16 @@
+import io
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "skills/context-handoff/scripts"
 
@@ -36,10 +41,51 @@ class HandoffTests(unittest.TestCase):
             input=text, capture_output=True, encoding="utf-8", check=False,
         )
 
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_clean_snapshot_leaves_index_unchanged(self) -> None:
+        self.git("init", "-q")
+        target = self.root / "same"
+        target.write_text("unchanged", encoding="utf-8")
+        self.git("add", target.name)
+        self.git("commit", "-qm", "Initial")
+
+        # Stale stat data lets an ordinary git status refresh the index without changing its output.
+        earlier = target.stat().st_mtime - 60
+        os.utime(target, (earlier, earlier))
+        index = self.root / ".git/index"
+        before = index.read_bytes()
+
+        result = self.snapshot()
+
+        self.assertEqual(result["state"], "clean")
+        self.assertEqual(index.read_bytes(), before)
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_snapshot_keeps_leading_space(self) -> None:
+        self.git("init", "-q")
+        target = self.root / " leading space.md"
+        target.touch()
+
+        result = self.snapshot()
+
+        self.assertEqual(result["untracked"], [target.name])
+
     def test_missing_git_and_non_repository(self) -> None:
         self.assertEqual(self.snapshot()["state"], "unavailable")
         self.env["PATH"] = ""
         self.assertEqual(self.snapshot()["state"], "unavailable")
+
+    def test_git_timeout_prints_unavailable_snapshot(self) -> None:
+        output = io.StringIO()
+        timeout = subprocess.TimeoutExpired("git status", 15)
+        with patch("subprocess.run", side_effect=timeout), redirect_stdout(output):
+            runpy.run_path(str(SCRIPTS / "collect_workspace_state.py"), run_name="__main__")
+
+        result = json.loads(output.getvalue())
+        self.assertIsInstance(result.get("captured_at"), str)
+        captured_at = datetime.fromisoformat(result.pop("captured_at"))
+        self.assertEqual(captured_at.tzinfo, timezone.utc)
+        self.assertEqual(result, {"state": "unavailable"})
 
     @unittest.skipUnless(shutil.which("git"), "requires Git")
     def test_git_state_and_private_contents(self) -> None:
@@ -66,6 +112,39 @@ class HandoffTests(unittest.TestCase):
         self.assertNotIn("PRIVATE_VALUE", json.dumps(dirty))
 
     @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_recreated_staged_deletion_appears_in_both_categories(self) -> None:
+        self.git("init", "-q")
+        target = self.root / "recreated.md"
+        target.touch()
+        self.git("add", target.name)
+        self.git("commit", "-qm", "Initial")
+        self.git("rm", target.name)
+        target.write_text("replacement", encoding="utf-8")
+
+        result = self.snapshot()
+
+        self.assertEqual(result["staged"], [target.name])
+        self.assertEqual(result["untracked"], [target.name])
+        self.assertEqual(result["unstaged"], [])
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_staged_move_preserves_both_paths(self) -> None:
+        self.git("init", "-q")
+        self.git("config", "status.renames", "true")
+        original = self.root / "original.md"
+        original.write_text("unchanged", encoding="utf-8")
+        self.git("add", original.name)
+        self.git("commit", "-qm", "Initial")
+        moved = "moved\nfile.md" if os.name == "posix" else "moved file.md"
+        self.git("mv", original.name, moved)
+
+        result = self.snapshot()
+
+        self.assertCountEqual(result["staged"], [moved, original.name])
+        self.assertEqual(result["unstaged"], [])
+        self.assertEqual(result["untracked"], [])
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
     def test_unmerged_and_truncated_paths(self) -> None:
         self.git("init", "-q")
         target = self.root / "conflicted file"
@@ -77,11 +156,25 @@ class HandoffTests(unittest.TestCase):
             ["git", "update-index", "--index-info"], cwd=self.root, env=self.env, check=True,
             text=True, input=f"100644 {left} 2\t{target.name}\n100644 {right} 3\t{target.name}\n",
         )
-        for i in range(34):
-            (self.root / f"note-{i}").touch()
+
+        staged = [f"staged-{i:02}.md" for i in range(31)]
+        for name in staged:
+            (self.root / name).touch()
+        self.git("add", "--", *staged)
+        (self.root / staged[-1]).write_text("worktree edit", encoding="utf-8")
+
+        untracked = [f"notes/note-{i:02}.md" for i in range(34)]
+        (self.root / "notes").mkdir()
+        for name in untracked:
+            (self.root / name).touch()
+
         result = self.snapshot()
+
         self.assertEqual(result["conflicts"], [target.name])
-        self.assertEqual(result["omitted"], {"untracked": 4})
+        self.assertEqual(result["staged"], staged[:30])
+        self.assertEqual(result["unstaged"], [staged[-1]])
+        self.assertEqual(result["untracked"], untracked[:30])
+        self.assertEqual(result["omitted"], {"staged": 1, "untracked": 4})
 
     def test_save_prints_one_resume_prompt_for_each_unique_path(self) -> None:
         self.root /= "project with spaces"
