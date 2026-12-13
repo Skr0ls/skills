@@ -6,7 +6,7 @@ Build portable skills for recurring engineering tasks across languages and frame
 
 See the [README](README.md) for available skills and usage examples.
 
-The [authoring tools](README.md#add-a-skill) create a skill from a template and validate the collection.
+The [authoring tools](README.md#add-a-skill) create a skill from a template and validate the collection. Keep stack-specific guidance in the projects that need it. Check existing skills before filling a concrete gap.
 
 ## Handoff follow-up
 
