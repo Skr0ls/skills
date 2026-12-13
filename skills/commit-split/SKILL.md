@@ -1,0 +1,34 @@
+---
+name: commit-split
+description: >-
+  Group uncommitted Git changes into logical, independently reviewable commits.
+  Use when asked to plan a split or commit mixed local work by intent, including
+  separate changes in one file. Skip rewriting existing commits, drafting a
+  message for one staged diff, and general code review.
+---
+
+# Workflow
+
+## Establish scope
+
+- Plan by default. Create local commits only when the user explicitly requests them. A request to suggest a split or the skill name alone leaves the index and working tree untouched.
+- Read the repository's commit rules and recent subjects. Inspect `git status --short --untracked-files=all`, `git diff --cached`, and `git diff` separately. Inspect relevant new files before including them. Record the starting HEAD, staged boundaries, and excluded work. For a new repository, note the absence of a first commit.
+- Respect explicit inclusions and exclusions. Staging alone does not establish ownership. Flag ambiguous changes, credentials, private notes, and generated artifacts before including them. Never force-add ignored files.
+- If clean, report that and stop. If there are unresolved conflicts or a merge, rebase, or cherry-pick is in progress, explain the blocker and leave Git state alone.
+
+## Group by intent
+
+1. Assign each in-scope change to one purpose. Keep behavior, its regression tests, and directly related documentation together. Separate independent fixes, mechanical changes, and unrelated documentation even when they share a file.
+2. Order groups by dependency. Combine groups when separating them would break an intermediate revision. One coherent commit is a valid result. Avoid artificial splits by file type.
+3. Give each group a proposed subject in the repository's style, paths or specific hunks, and a relevant check. Account for all remaining changes. Stop here for a plan.
+
+## Create and verify each requested commit
+
+- Recheck the diff before staging. Use [Git staging guidance](references/staging.md) to isolate the exact paths or hunks. If the selection cannot be isolated safely, explain the overlap and ask one focused question.
+- Review the exact prospective diff, including deletions and new files. Check whitespace. Preserve repository hooks. Stop on failure or unexpected edits and report completed commits and remaining state.
+- Inspect each resulting commit. Where practical, test the intermediate revision in isolation. Distinguish tests on the final working tree from checks on individual commits.
+- Reconcile the final status with the starting inventory. Confirm excluded staged and unstaged work stayed separate. Do not edit source to make the split easier, stash changes, rewrite history, or push.
+
+# Output
+
+For a plan, list the ordered groups, subjects, checks, and exclusions. For execution, report actual short hashes and subjects, checks run or skipped, and anything left staged, unstaged, or untracked. Never claim a clean tree without checking it.
