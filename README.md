@@ -13,6 +13,7 @@ A collection of portable skills for coding agents.
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
+| [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
 
 ## Try adr-writer
 
@@ -103,6 +104,14 @@ Give your agent the [root-cause-analysis directory](skills/root-cause-analysis/)
 > A German request sometimes returns the English page title. The same request succeeds on another worker. Can you reproduce this locally and tell me what the incident logs prove?
 
 The agent reports what it could confirm, which explanations remain plausible, and the next check or correction. It leaves the project unchanged. A local reproduction can establish a bug even when the logs cannot tie it to the incident.
+
+## Try test-gap-analysis
+
+Give your agent the [test-gap-analysis directory](skills/test-gap-analysis/), the behavior to assess, and access to the relevant code and tests.
+
+> Retrying a batch must return the original row count without notifying subscribers again. Would our tests catch a duplicate notification? What is the smallest check that would protect us?
+
+The agent traces the retry through the test setup and assertions. It identifies the check that would fail or explains how the fault could escape. It reports gaps and missing evidence separately and leaves the tests unchanged.
 
 ## Add a skill
 
