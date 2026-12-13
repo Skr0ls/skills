@@ -14,6 +14,7 @@ A collection of portable skills for coding agents.
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
+| [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
 
 ## Try adr-writer
@@ -117,6 +118,14 @@ Give your agent the [root-cause-analysis directory](skills/root-cause-analysis/)
 > A German request sometimes returns the English page title. The same request succeeds on another worker. Can you reproduce this locally and tell me what the incident logs prove?
 
 The agent reports what it could confirm, which explanations remain plausible, and the next check or correction. It leaves the project unchanged. A local reproduction can establish a bug even when the logs cannot tie it to the incident.
+
+## Try skill-audit
+
+Give your agent the [skill-audit directory](skills/skill-audit/) and the skill you want reviewed, including its helpers. If available, include an original request and the result you received.
+
+> Audit `agents-md-writer`. Would it distinguish a permanent rule from a one-off instruction? Check whether asking for a draft could change my files.
+
+The report compares a request the skill should handle with a similar request it should skip. It separates observations from predictions and suggests a focused check for each finding. Calling a skill by name can demonstrate its behavior but cannot establish automatic selection.
 
 ## Try test-gap-analysis
 

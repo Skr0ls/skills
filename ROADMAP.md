@@ -20,7 +20,6 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 
 | Priority | Skill | Result |
 | --- | --- | --- |
-| High | `skill-audit` | Check one skill's triggers, scope, output, and side effects against realistic requests. |
 | High | `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
 | Medium | `dead-code-audit` | Identify removal candidates with evidence and uncertainty about dynamic or external use. |
 | Medium | `code-review` | Prioritize concrete defects in a change by impact, with locations and reproduction conditions. |
