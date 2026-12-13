@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: >-
-  Review a code change for defects, regressions, and human readability.
+  Review a code change for defects, regressions, and maintainability.
   Use for "review my changes", a pull request, a patch, or a commit range.
   Skip requests to implement fixes, critique a proposed design, or only
   verify delivery against acceptance criteria.
@@ -14,14 +14,25 @@ Review only. Leave the project, Git state, and external services untouched. Hono
 ## Compare behavior
 
 1. Establish the baseline, intended change, and guarantees that must survive. Read applicable project instructions, contracts, and relevant tests. Distinguish an explicit convention from a pattern seen in one file.
-2. Follow changed behavior through actual callers and observable effects. Choose risks that fit the change. For example, check competing writers for shared state, retries for side effects, and old consumers for contract changes. Inspect what happens on partial failure.
-3. Try to disprove each concern. Find a reachable input or sequence, check upstream guards and downstream recovery, and compare the old result with the new one. Check whether a test would actually detect the difference. Run focused checks only when safe and isolated.
-4. Report defects introduced or exposed by the change. Separate material uncertainty from demonstrated failures. Drop concerns refuted by the evidence and unrelated pre-existing issues.
+2. Follow the change through actual callers to observable effects. Compare success, boundary inputs, and partial failure. Identify which guarantees could break even when the return value stays the same.
+3. Check what the tests would catch. Would a relevant regression fail an assertion? Look for mocks that bypass the changed behavior, expectations computed by the same logic, and assertions tied only to implementation details. Run focused checks only when safe and isolated.
+
+## Follow risks raised by the change
+
+Select relevant checks from the diff. Follow each independent risk even after finding a blocker. Skip categories with no concrete connection to the change.
+
+- **Shared state and external calls** — Trace competing writes, timeouts, cancellation, and retries after partial success. Check for duplicate effects, lost updates, and failures that operators can no longer diagnose.
+- **Trust boundaries** — Trace inputs to validation and authorization, including alternate callers. Check what sensitive data reaches responses, logs, or errors.
+- **Loops and resource ownership** — Compare calls, allocations, and blocking work as input grows. Check cleanup on every exit. Distinguish a demonstrated cost from speculation about production load.
+- **Contracts and migrations** — Check existing consumers and stored data. Where versions can overlap, trace old readers with new writers, deployment order, and rollback.
+
+Try to disprove each concern. Find a reachable input or sequence, check upstream guards and downstream recovery, and compare the old result with the new one. Drop refuted concerns and unrelated pre-existing issues. Separate material uncertainty from demonstrated failures.
 
 ## Read the changed code as a maintainer
 
 Make this pass even when you found a blocking defect. Read the resulting function in order, including unchanged context.
 
+- Check ownership and dependency direction against project boundaries. Look for leaked implementation details, duplicated rules, hidden effects, or indirection without a distinct responsibility. Show a concrete maintenance cost and a simpler way to preserve behavior. Avoid imposing a preferred architecture.
 - Can a reader see where one logical step ends and another begins? Suggest a blank line at a specific transition when adjacent steps run together. Keep a value and its immediate use together when they express one idea.
 - Look for names that hide effects, conditions that require mental reconstruction, and control flow that forces backtracking. Identify what the reader could misread and the smallest change that helps.
 - Respect project conventions. Skip mechanical formatter advice and personal preferences. Group repeated issues with a representative location. Do not invent a finding to fill a section.
@@ -31,7 +42,7 @@ Make this pass even when you found a blocking defect. Read the resulting functio
 Lead with the most consequential finding. Cite the changed file and line or symbol. Keep the report concise and omit empty sections.
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
-- **Readability** — Keep suggestions separate from defects. Show the exact boundary, expression, or name and why the proposed edit helps a reader.
+- **Maintainability** — Keep design, test, and readability suggestions separate from defects. Show the exact dependency, assertion, boundary, expression, or name and why the smallest useful edit helps.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
 If nothing material surfaced, say so. State what was checked and any important limits. Never imply that unrun tests passed.
