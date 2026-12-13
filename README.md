@@ -5,6 +5,7 @@ A collection of portable skills for coding agents.
 | Skill | Use it to |
 | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
+| [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. |
 | [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
@@ -20,6 +21,14 @@ Give your agent the [adr-writer directory](skills/adr-writer/) and the source of
 > Create an ADR in this project. We agreed to move CSV exports to background jobs because they can exceed the gateway timeout. The gateway policy prevents increasing it. PDF exports stay synchronous. We haven't picked a queue yet.
 
 The agent follows the project's Architecture Decision Record (ADR) format and links related decisions. It leaves the queue choice open. Ask for a draft to preview the Markdown in chat without writing files.
+
+## Try change-impact-analysis
+
+Give your agent the [change-impact-analysis directory](skills/change-impact-analysis/), the project, and the behavior you want to change. Mention any guarantees you need to keep.
+
+> What would break if `save_handoff.py` printed a single JSON object with a `path` field on success? Users still need a prompt they can paste into another chat. Which consumers need updates and what should we test?
+
+The agent traces each effect to a consumer, explains what would change, and suggests focused checks. It flags assumptions and gaps such as callers outside the repository. The analysis leaves the project untouched.
 
 ## Try commit-split
 
