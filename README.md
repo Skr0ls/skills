@@ -10,6 +10,7 @@ A collection of portable skills for coding agents.
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
+| [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. |
 
 ## Try commit-split
 
@@ -76,6 +77,14 @@ Open the project you want to document in your coding agent. Give the agent the c
 > Update only the setup section of README.md. Check the commands against the current project and tell me which ones you ran.
 
 In both cases, the agent should check commands against the project, distinguish what it ran from what it inspected, and flag missing information outside the README. Use this skill when you want a draft or an edit. Audit-only requests fall outside its scope.
+
+## Try root-cause-analysis
+
+Give your agent the [root-cause-analysis directory](skills/root-cause-analysis/), a failing example, and any relevant logs or working examples.
+
+> A German request sometimes returns the English page title. The same request succeeds on another worker. Can you reproduce this locally and tell me what the incident logs prove?
+
+The agent reports what it could confirm, which explanations remain plausible, and the next check or correction. It leaves the project unchanged. A local reproduction can establish a bug even when the logs cannot tie it to the incident.
 
 ## Add a skill
 

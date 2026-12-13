@@ -44,7 +44,6 @@ The order below reflects current interest. Each candidate needs a real example, 
 | Skill | Result |
 | --- | --- |
 | `code-review` | Report concrete defects in a change with locations, impact, and reproduction conditions. |
-| `root-cause-analysis` | Trace a symptom to a cause and identify a check that distinguishes it from competing explanations. |
 | `dead-code-audit` | Report removal candidates with evidence and uncertainty about dynamic or external use. |
 | `test-gap-analysis` | Identify significant behavior without meaningful test coverage. |
 | `dependency-audit` | Find unused or overlapping dependencies and explain removal risks. |
