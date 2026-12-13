@@ -20,7 +20,6 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 
 | Priority | Skill | Result |
 | --- | --- | --- |
-| Very high | `test-gap-analysis` | Find regressions the current tests would miss, even with high coverage. Suggest the smallest checks that catch those failures. |
 | High | `agents-md-writer` | Write concise project instructions from verified commands, boundaries, and conventions. Flag stale or redundant guidance. |
 | High | `skill-audit` | Check one skill's triggers, scope, output, and side effects against realistic requests. |
 | High | `architecture-discovery` | Map existing boundaries and dependency flow with source references. |
@@ -36,7 +35,7 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 
 ### Check for overlap before adding a skill
 
-Before building `refactoring-safety`, try [change-impact-analysis](README.md#try-change-impact-analysis) and, once available, `test-gap-analysis` on a refactor of legacy code with sparse tests. Add a separate skill only if the two reports miss important checks for observable behavior, side effects, or undocumented contracts.
+Before building `refactoring-safety`, try [change-impact-analysis](README.md#try-change-impact-analysis) and [test-gap-analysis](README.md#try-test-gap-analysis) on a refactor of legacy code with sparse tests. Add a separate skill only if the two reports miss important checks for observable behavior, side effects, or undocumented contracts.
 
 ### Deferred candidates
 
