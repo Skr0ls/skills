@@ -266,3 +266,9 @@ python -m unittest discover
 The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The unit tests exercise the authoring tools and handoff helpers.
 
 Test the skill itself with two similar requests. For the link audit example, “Which links in the contributor guide are broken?” should produce findings without edits. “Fix the broken links in the contributor guide” should skip the audit.
+
+### Check for overlapping triggers
+
+Run `python -B scripts/skill_overlap.py` from the repository root, optionally followed by a portable skill name. The scanner compares the descriptions in `skills/` and prints a review list followed by the full catalog. It flags matching quoted triggers, identical descriptions, or at least two shared words after filtering common words and trailing “Skip” clauses. Matches are advisory. Invalid input stops the scan.
+
+Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check whether the same request could actually select both skills, including paraphrases the scanner misses. Use [skill-test](.agents/skills/skill-test/SKILL.md) for isolated behavioral trials.

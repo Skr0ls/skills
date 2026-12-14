@@ -53,6 +53,42 @@ class SkillToolTests(unittest.TestCase):
         (self.skills / ".gitkeep").touch()
         self.validate(True)
 
+    def test_overlap_prioritizes_triggers_and_ignores_exclusions_and_bodies(self) -> None:
+        for name, description in {
+            "draft": 'Draft CSV reports. Use for "preview". Skip file deletion.',
+            "sample": 'Show rows. Use for "Preview". Skip file deletion.',
+            "guide": "Explain CSV reports. Skip file deletion.",
+            "cleanup": "Handle file deletion.",
+        }.items():
+            folder = self.skills / name
+            folder.mkdir()
+            (folder / "SKILL.md").write_text(
+                f"---\nname: {name}\ndescription: {description}\n---\nShared body text.\n",
+                encoding="utf-8",
+            )
+
+        result = self.cli("skill_overlap.py")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.splitlines()[:3], [
+            "Skills: 4 | Pairs compared: 6 | Lexical candidates: 2",
+            'draft / sample — "preview"',
+            "draft / guide — csv, reports",
+        ])
+        self.assertIn("Skip file deletion.", result.stdout)
+
+        focused = self.cli("skill_overlap.py", "sample")
+        self.assertIn("Pairs compared: 3 | Lexical candidates: 1", focused.stdout)
+        self.assertNotIn("draft / guide", focused.stdout)
+        self.assertNotEqual(self.cli("skill_overlap.py", "missing").returncode, 0)
+
+    def test_overlap_rejects_invalid_input_without_printing_partial_results(self) -> None:
+        self.folder.mkdir()
+        self.entry.write_text(SAMPLE.replace("description:", "name: duplicate\ndescription:"))
+        result = self.cli("skill_overlap.py")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("duplicate key name", result.stderr)
+        self.assertEqual(result.stdout, "")
+
     def test_create_complete_and_revalidate(self) -> None:
         result = self.cli("new_skill.py", self.folder.name)
         self.assertEqual(result.returncode, 0, result.stderr)

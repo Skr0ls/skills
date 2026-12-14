@@ -30,7 +30,7 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 ## Collection tooling
 
 - Extend the project-local [skill-test](.agents/skills/skill-test/SKILL.md) scenarios when a real failure merits a regression check. The first pair covers README audits and drafts.
-- Detect overlapping skill descriptions and surface ambiguous requests for review.
+- Run [skill-overlap](README.md#check-for-overlapping-triggers) when adding or changing triggers. Promote ambiguous requests to regression cases when a routing failure is reproducible.
 - Use the [existing CLI for selective installation](README.md#install-selected-skills). Revisit a local safeguard if repeated updates need automatic protection across both agent directories. Test a clean copy alongside an edited copy and require a preview that identifies the conflict before any write.
 
 ## Deferred — agent orchestration

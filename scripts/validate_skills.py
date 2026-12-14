@@ -35,7 +35,7 @@ def metadata(source: str) -> dict[str, str]:
     return values
 
 
-def check_document(path: Path) -> None:
+def check_document(path: Path) -> str:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     if not lines or lines[0] != "---" or "---" not in lines[1:]:
@@ -52,9 +52,10 @@ def check_document(path: Path) -> None:
         raise ValueError("missing skill instructions")
     if "[TODO" in text:
         raise ValueError("replace the template placeholders")
+    return fields["description"]
 
 
-def check_skill(folder: Path) -> None:
+def check_skill(folder: Path) -> str:
     if folder.is_symlink() or not folder.is_dir():
         raise ValueError("expected a local skill directory")
     if error := name_error(folder.name):
@@ -67,15 +68,22 @@ def check_skill(folder: Path) -> None:
             continue
         if child.is_symlink() or child.name not in RESOURCES or not child.is_dir():
             raise ValueError(f"unexpected entry {child.name}")
-    check_document(entry)
+    return check_document(entry)
+
+
+def skill_folders() -> list[Path]:
+    if SKILLS.is_symlink() or not SKILLS.is_dir():
+        raise ValueError("Expected a local skills/ directory")
+    return [p for p in sorted(SKILLS.iterdir()) if p.name not in {".gitkeep", ".DS_Store"}]
 
 
 def main() -> int:
-    if SKILLS.is_symlink() or not SKILLS.is_dir():
-        print("Expected a local skills/ directory", file=sys.stderr)
+    try:
+        folders = skill_folders()
+    except (OSError, ValueError) as exc:
+        print(exc, file=sys.stderr)
         return 1
     failed = 0
-    folders = [p for p in sorted(SKILLS.iterdir()) if p.name not in {".gitkeep", ".DS_Store"}]
     for folder in folders:
         try:
             check_skill(folder)
