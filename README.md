@@ -350,3 +350,7 @@ Run `python -B scripts/skill_overlap.py` from the repository root, optionally fo
 Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check whether the same request could actually select both skills, including paraphrases the scanner misses. Use [skill-test](.agents/skills/skill-test/SKILL.md) for isolated behavioral trials.
 
 Both maintainer skills use [`metadata.internal`](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md). From this checkout, `npx skills add . --list` should show only the portable catalog. Use `INSTALL_INTERNAL_SKILLS=1 npx skills add . --list` to include maintainer tools. CLI 1.9.0 can also install an internal skill by explicit name from the repository root. Keep the installation source scoped to `skills/`.
+
+## License
+
+[MIT](LICENSE) © 2026 Skr0ls.
