@@ -17,6 +17,7 @@ A collection of portable skills for coding agents.
 | [idea-validation](skills/idea-validation/SKILL.md) | Decide whether an idea warrants investment and identify the cheapest test that could change the decision. |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
+| [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan through numbered recommendations with expandable alternatives. |
 | [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. |
 | [refactoring-safety](skills/refactoring-safety/SKILL.md) | Plan how to preserve observable behavior and side effects during a refactor. |
@@ -119,7 +120,7 @@ Give your agent access to the [grill-me directory](skills/grill-me/) so it can r
 
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
-The agent checks the existing flow, asks about one decision at a time, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+The agent checks the existing flow, asks about the most consequential open decision, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
 
 ## Try idea-validation
 
@@ -144,6 +145,16 @@ Give your agent the [overengineering-audit directory](skills/overengineering-aud
 > Audit the handoff helpers for overengineering. Could we simplify how they save files while keeping existing notes safe when two sessions write at once?
 
 The audit leaves files untouched. Each finding explains a concrete cost, a simpler alternative, its trade-offs, and how to verify that required behavior survives. Questions that could change the verdict appear separately. An audit can return zero findings.
+
+## Try plan-proposal
+
+Give your agent the [plan-proposal directory](skills/plan-proposal/) and the outcome you want. For a critical interview about an existing plan, use [grill-me](#try-grill-me).
+
+> Propose a plan for updating selected skills in two agents. Local edits must survive. Show me the decisions and alternatives before writing code.
+
+Expand a recommendation to see its rationale and alternatives. Selecting options drafts a reply locally. Send the codes in chat to confirm them. For example, `1, 3B` accepts recommendation 1 and the second alternative for item 3. Item 2 stays open.
+
+The [renderer](skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. Depending on the client, the agent embeds the round, links a standalone HTML page, or presents it in text. Ask for chat only to skip creating a file. Approval leaves the project unchanged.
 
 ## Try readme-audit
 
