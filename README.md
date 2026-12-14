@@ -64,7 +64,7 @@ Expect a focused question and a recommendation before any implementation.
 
 Select a card or write your own answer for each question. **Copy reply** copies your choices locally. Send `1A, 2B` in chat to reuse the import ID and let the user click **Retry**. The agent records the agreement and waits for an implementation request.
 
-If your local CLI cannot embed the plan, the agent opens it in your default browser when permitted and gives you a command to reopen it. Ask for **chat only** to use the same codes without creating a file or launching a browser.
+When the cards work in chat, the plan stays there. Otherwise, on your computer, the renderer opens the plan in your default browser when permitted. Ask for **chat only** to use the same codes in text without creating a file or launching a browser.
 
 **[context-handoff](docs/examples.md#try-context-handoff)** carries that decision into a new session.
 

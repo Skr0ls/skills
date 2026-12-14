@@ -3,6 +3,7 @@
 import argparse
 import json
 import sys
+import webbrowser
 from html import escape
 from pathlib import Path
 from string import Template
@@ -82,19 +83,33 @@ def render(data: object, *, fragment: bool) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--fragment", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--fragment", action="store_true", help="write an embeddable fragment")
+    mode.add_argument("--open", action="store_true", help="open the saved page in the default browser")
     args = parser.parse_args()
+
+    if args.open and args.output.suffix.lower() not in {".html", ".htm"}:
+        parser.error("--open requires an .html or .htm output file")
 
     try:
         data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
         html = render(data, fragment=args.fragment).encode("utf-8")
         with args.output.open("xb") as target:
             target.write(html)
-        print(args.output.resolve())
+        path = args.output.resolve()
     except (OSError, ValueError) as error:
         parser.error(str(error))
+
+    print(path, flush=True)
+    if args.open:
+        try:
+            opened = webbrowser.get().open(path.as_uri())
+        except (webbrowser.Error, OSError, ValueError):
+            opened = False
+        if not opened:
+            print("Plan saved, but the browser could not be opened.", file=sys.stderr)
 
 
 if __name__ == "__main__":
