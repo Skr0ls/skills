@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "portable-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "description": "Plan changes, review code, test behavior, and document decisions across technology stacks.",
   "author": { "name": "Skr0ls" },
@@ -9,6 +9,17 @@
     "com.openai": {
       "interface": {
         "displayName": "Portable Skills",
+        "shortDescription": "Plan, review, and test code",
+        "longDescription": "Use Portable Skills to turn a design question into a decision, review a change against its requirements, or find a regression that existing tests would miss. Ask for a critical interview or choose between implementation options before editing code. Save the decisions and remaining work for a new session.\n\nThe skills work with the project files you provide. Some tasks can write files or create local commits when requested. Interactive plans and file-based handoffs use Python 3.10 or later. You can also ask for text in chat.",
+        "developerName": "Skr0ls",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/Skr0ls/skills",
+        "supportURL": "https://github.com/Skr0ls/skills/issues",
+        "defaultPrompt": [
+          "Grill me on retrying CSV imports after a timeout. Ask one question at a time.",
+          "Review my current changes for regressions and code that is hard to read.",
+          "Prepare a handoff for a new session. Keep the decisions, failed attempts, and next step."
+        ],
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/icon.png"
       }

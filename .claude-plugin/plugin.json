@@ -1,6 +1,9 @@
 {
   "name": "portable-skills",
-  "version": "0.1.1",
+  "version": "0.1.2",
+  "displayName": "Portable Skills",
+  "documentationUrl": "https://github.com/Skr0ls/skills#quick-start",
+  "supportUrl": "https://github.com/Skr0ls/skills/issues",
   "icon": "./assets/icon.png",
   "license": "MIT",
   "description": "Plan changes, review code, test behavior, and document decisions across technology stacks.",
