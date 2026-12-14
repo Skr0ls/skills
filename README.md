@@ -8,7 +8,7 @@
 
 Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 21 skills work across languages and frameworks.
 
-[Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Contributing](CONTRIBUTING.md)
+[Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
 ## Quick start
 
@@ -213,6 +213,49 @@ diff -ru "$collection/grill-me" .claude/skills/grill-me
 ```
 
 Repeat for each selected skill. For global installs, check the paths shown by the CLI. In 1.9.0, `skills list --json` missed an edit made only in the Claude Code copy. Decline unexpected overwrites. Passing `-y` skips confirmation and can replace edited files.
+
+## Updating
+
+Choose the method you used to install the skills. A plugin update covers the whole collection. If you ran `npx skills add`, use [the skills CLI](#update-individual-skills) even if your agent is Codex or Claude Code.
+
+### Codex plugin
+
+Run these commands in a terminal from any directory. The first refreshes the [Codex marketplace](https://developers.openai.com/plugins/build/plugins) for this repository and updates the installed plugin. The second shows its version.
+
+```sh
+codex plugin marketplace upgrade skr0ls
+codex plugin list --marketplace skr0ls
+```
+
+Look for `portable-skills@skr0ls` with status `installed, enabled`. Start a new session to use the updated skills.
+
+### Claude Code plugin
+
+Run these commands in a terminal from any directory. Check the version on the first line of the final command's output.
+
+```sh
+claude plugin marketplace update skr0ls
+claude plugin update portable-skills@skr0ls
+claude plugin details portable-skills@skr0ls
+```
+
+Run `/reload-plugins` in Claude Code or restart it. To [enable automatic updates](https://code.claude.com/docs/en/plugins/install#turn-auto-update-on-or-off-for-a-marketplace), open `/plugin` → **Marketplaces** → **skr0ls** and turn on auto-update. Claude Code leaves it off by default for third-party marketplaces.
+
+### Update individual skills
+
+[Save any local edits](#before-reinstalling) first. For a global install, run these commands one at a time in a terminal. Replace `plan-proposal` with the name of the skill you installed.
+
+```sh
+npx skills check --global plan-proposal
+npx skills update --global plan-proposal
+npx skills check --global plan-proposal
+```
+
+The first check reports available updates. After updating, the last check should find the skill with no pending update. If it finds no matching skill, check the name and where you installed it. For a project install, run the commands from the project root and replace `--global` with `--project`.
+
+You can [list several skill names](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-update) separated by spaces. Running `update` without names updates **all tracked skills** in that scope, including skills from other collections.
+
+If you copied files by hand, compare your copy with the new skill directory and merge the changes manually.
 
 ## Add a skill
 
