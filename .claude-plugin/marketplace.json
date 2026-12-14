@@ -1,0 +1,8 @@
+{
+  "name": "skr0ls",
+  "owner": { "name": "Skr0ls" },
+  "metadata": { "description": "Portable engineering skills for Claude Code." },
+  "plugins": [
+    { "name": "portable-skills", "source": "./" }
+  ]
+}

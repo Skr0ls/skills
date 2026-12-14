@@ -1,3 +1,4 @@
+import json
 import shutil
 import subprocess
 import sys
@@ -23,6 +24,21 @@ Compare documented commands with the project scripts without executing them.
 
 Report each stale command with the README line and supporting evidence.
 """
+
+
+class PluginTests(unittest.TestCase):
+    def test_clients_share_plugin_identity_and_version(self) -> None:
+        codex = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(codex["version"], claude["version"])
+        self.assertEqual(codex["name"], claude["name"])
+
+        for folder in (".agents/plugins", ".claude-plugin"):
+            with self.subTest(folder=folder):
+                path = ROOT / folder / "marketplace.json"
+                marketplace = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual(marketplace["name"], "skr0ls")
+                self.assertIn(codex["name"], [p["name"] for p in marketplace["plugins"]])
 
 
 class MaintainerSkillTests(unittest.TestCase):
