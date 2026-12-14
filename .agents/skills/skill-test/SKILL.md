@@ -5,6 +5,8 @@ description: >-
   Use for "test readme-audit", "rerun the trigger cases", or "compare this
   skill with its previous revision". Skip static reviews of SKILL.md, normal
   use of a collection skill, and requests to run only the Python test suite.
+metadata:
+  internal: "true"
 ---
 
 # Workflow

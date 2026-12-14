@@ -11,7 +11,7 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 ## Authoring
 
 - Name the exact action and result in kebab-case (up to 64 characters). Check for overlap with existing skills.
-- Keep only `name` and `description` in YAML frontmatter. Match the directory name.
+- Match `name` to the directory name. Keep only `name` and `description` in portable skill frontmatter. For maintainer skills in `.agents/skills/`, also set `metadata.internal` to `"true"` to exclude them from default CLI discovery.
 - Lead the description with the task. Include a realistic trigger and the closest excluded request within 1024 characters.
 - Write short, imperative instructions. Specify the output, allowed changes, and how to verify the result.
 - Add sections only for decisions the agent needs help making. Keep the skill independent of any particular agent runtime.
