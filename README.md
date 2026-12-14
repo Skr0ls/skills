@@ -1,3 +1,5 @@
+<img src="assets/icon.svg" width="88" height="88" alt="Portable Skills" align="right">
+
 # Generic agent skills
 
 A collection of portable skills for coding agents.
