@@ -2,7 +2,7 @@
 
 A collection of portable skills for coding agents.
 
-Use a skill directly from its directory or [install selected skills](#install-selected-skills) globally or in one project.
+Use a skill directly from its directory, [install selected skills](#install-selected-skills), or [install the full collection as a plugin](#install-the-plugin).
 
 | Skill | Use it to |
 | --- | --- |
@@ -27,6 +27,30 @@ Use a skill directly from its directory or [install selected skills](#install-se
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
 | [test-writer](skills/test-writer/SKILL.md) | Write or strengthen automated tests that catch specific regressions in observable behavior. |
+
+## Install the plugin
+
+[Codex](https://developers.openai.com/plugins/build/plugins) and [Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace) can load the entire `skills/` catalog as `portable-skills@skr0ls`. Use one installation method per client to avoid duplicate skills.
+
+Run the commands for your client from a **clean checkout** of this repository. Both clients use the repository root as the plugin source and may copy its contents into their caches. Keep private notes and local environments out of that checkout. Keep the checkout available for updates.
+
+**Codex**
+
+```sh
+codex plugin marketplace add "$PWD"
+codex plugin add portable-skills@skr0ls
+codex plugin list --marketplace skr0ls
+```
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add "$PWD"
+claude plugin install portable-skills@skr0ls
+claude plugin details portable-skills@skr0ls
+```
+
+To install from GitHub with repository access, replace `"$PWD"` with `Skr0ls/skills` in the marketplace command. Start a fresh session and look for `portable-skills:grill-me`. The plugin registers only portable skills. The maintainer tools under `.agents/skills/` remain available when working in this repository.
 
 ## Install selected skills
 
@@ -314,6 +338,8 @@ python -m unittest discover
 ```
 
 The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The unit tests exercise the authoring tools and handoff helpers.
+
+For plugin releases, bump the version in [plugin.json](plugin.json) and [.claude-plugin/plugin.json](.claude-plugin/plugin.json) together. Run `claude plugin validate --strict .` and `claude plugin validate --strict .claude-plugin/plugin.json`. Check [both installations](#install-the-plugin) from a separate project and compare the registered skills with `skills/`.
 
 Test the skill itself with two similar requests. For the link audit example, “Which links in the contributor guide are broken?” should produce findings without edits. “Fix the broken links in the contributor guide” should skip the audit.
 

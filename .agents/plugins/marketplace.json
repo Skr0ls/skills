@@ -1,0 +1,12 @@
+{
+  "name": "skr0ls",
+  "interface": { "displayName": "Skr0ls" },
+  "plugins": [
+    {
+      "name": "portable-skills",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
