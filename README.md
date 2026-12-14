@@ -2,7 +2,7 @@
 
 A collection of portable skills for coding agents.
 
-Use a skill directly from its directory or [install selected skills](#install-selected-skills) in another project.
+Use a skill directly from its directory or [install selected skills](#install-selected-skills) globally or in one project.
 
 | Skill | Use it to |
 | --- | --- |
@@ -30,17 +30,67 @@ Use a skill directly from its directory or [install selected skills](#install-se
 
 ## Install selected skills
 
-With the [skills CLI](https://github.com/vercel-labs/skills) available, run these commands from the **destination project**. Replace the example path with the absolute path to this checkout's `skills/` directory. Using the repository root also exposes the maintainer-only `skill-test`.
+From the root of this checkout, list the portable catalog with [the skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add). Use Node.js with `npx` or an existing `skills` executable.
 
 ```sh
-collection=/absolute/path/to/generic-my/skills
-skills add "$collection" --list
-skills add "$collection" --skill grill-me context-handoff --agent codex claude-code --copy
+collection="$PWD/skills"
+npx skills add "$collection" --list
 ```
 
-Choose **Project** and inspect the destinations before confirming. With CLI 1.9.0, this creates separate copies under `.agents/skills/` and `.claude/skills/` plus `skills-lock.json`. Check that both directories contain the selected skills and their resources.
+Once this revision is available on GitHub, you can set `collection=Skr0ls/agent-skills/skills` instead. The final `/skills` limits discovery to the portable catalog.
 
-**Before repeating the command**, compare both copies with the source and preserve any local edits. In our 1.9.0 check, `skills list --json` missed an edit made only in the Claude Code copy. Decline the installation if an overwrite is unexpected. Passing `-y` skips confirmation and can replace edited files.
+### Global installation
+
+Choose **one** command for your user account. Check the destination paths before confirming.
+
+```sh
+npx skills add "$collection" --global --agent codex --skill grill-me plan-proposal --copy
+```
+
+```sh
+npx skills add "$collection" --global --agent opencode --skill grill-me plan-proposal --copy
+```
+
+Replace the agent ID with any [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md). To install the whole catalog for that target, replace the skill selection with `--skill '*'`. The `--all` flag selects all agents too.
+
+**Codex and OpenCode share a directory.** With CLI 1.9.0, either command writes to `~/.agents/skills/`, even with `--copy`. Both clients can discover those skills. Check the installed paths with `npx skills list --global --agent codex` or substitute `opencode`.
+
+### Keep a skill in one client's directory
+
+For a client-specific copy, use the local checkout and an unused destination. The default paths below were tested with Codex 0.177.4 and [OpenCode](https://opencode.ai/docs/skills/) 2.3.0. Choose one `target` before running the copy.
+
+```sh
+collection="$PWD/skills"
+target="${CODEX_HOME:-$HOME/.codex}/skills"
+# target="${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"
+
+mkdir -p "$target" &&
+  mkdir "$target/grill-me" &&
+  cp -R "$collection/grill-me/." "$target/grill-me/"
+```
+
+The second `mkdir` stops the copy if the skill already exists. This also works without Node.js. Manual copies have no CLI lock entry. Check for an existing shared copy if the skill still appears in another client.
+
+### Project installation
+
+From the **destination project**, use the same `collection` value and omit `--global`. Choose **Project** if prompted.
+
+```sh
+npx skills add "$collection" --skill grill-me plan-proposal --agent codex claude-code --copy
+```
+
+CLI 1.9.0 creates separate copies under `.agents/skills/` and `.claude/skills/` plus `skills-lock.json`. A local source in the lock file can depend on your checkout layout. Without Node.js, copy each complete skill directory into an unused path under the appropriate project directory.
+
+### Before reinstalling
+
+Compare **each destination** with the local source and save any edits you want to keep. For example, check both project copies of `grill-me` from the destination project, using the absolute local `collection` path.
+
+```sh
+diff -ru "$collection/grill-me" .agents/skills/grill-me
+diff -ru "$collection/grill-me" .claude/skills/grill-me
+```
+
+Repeat for each selected skill. For global installs, check the paths shown by the CLI. In 1.9.0, `skills list --json` missed an edit made only in the Claude Code copy. Decline unexpected overwrites. Passing `-y` skips confirmation and can replace edited files.
 
 ## Try adr-writer
 
