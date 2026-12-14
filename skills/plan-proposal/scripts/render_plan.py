@@ -16,7 +16,7 @@ def plain(value: object, field: str) -> str:
     return escape(value.strip())
 
 
-def render_item(item: object, seen: set[int]) -> str:
+def render_item(item: object, seen: set[int], recommended: str, custom: str) -> str:
     if not isinstance(item, dict):
         raise ValueError("each item must be an object")
 
@@ -25,22 +25,28 @@ def render_item(item: object, seen: set[int]) -> str:
         raise ValueError("each id must be a unique positive integer")
     seen.add(number)
 
+    question = plain(item.get("question"), "question")
     proposal = plain(item.get("proposal"), "proposal")
     why = plain(item.get("why"), "why")
     alternatives = item.get("alternatives")
     if not isinstance(alternatives, list) or not 1 <= len(alternatives) <= 3:
         raise ValueError(f"item {number} needs one to three alternatives")
 
+    choices = [
+        f'<strong>{proposal}</strong> <small>{recommended}</small><span>{why}</span>',
+        *(plain(option, "alternative") for option in alternatives),
+    ]
     buttons = "".join(
         f'<button type="button" aria-pressed="false" value="{number}{letter}">'
-        f'<b>{number}{letter}</b><span>{plain(option, "alternative")}</span></button>'
-        for letter, option in zip("ABC", alternatives)
+        f'<b>{number}{letter}</b><span>{choice}</span></button>'
+        for letter, choice in zip("ABCD", choices)
     )
     return (
-        f'<section><button type="button" value="{number}" aria-pressed="false" '
-        f'aria-describedby="s{number}">{number}</button>'
-        f'<details id="p{number}"><summary id="s{number}">{proposal}</summary>'
-        f'<p>{why}</p>{buttons}</details></section>'
+        f'<details id="p{number}" open><summary>{number}. {question}</summary>'
+        f'{buttons}'
+        f'<button type="button" aria-expanded="false" aria-controls="custom{number}">{custom}</button>'
+        f'<textarea id="custom{number}" name="{number}" aria-label="{number}. {custom}" '
+        f'rows="3" hidden></textarea></details>'
     )
 
 
@@ -52,10 +58,17 @@ def render(data: object, *, fragment: bool) -> str:
     if not isinstance(items, list) or not items:
         raise ValueError("items must be a nonempty array")
 
+    labels = data.get("labels", {})
+    if not isinstance(labels, dict):
+        raise ValueError("labels must be an object")
+    recommended = plain(labels.get("recommended", "Recommended"), "recommended")
+    custom = plain(labels.get("custom", "My own answer"), "custom")
+    copy = plain(labels.get("copy", "Copy reply"), "copy")
+
     seen: set[int] = set()
-    rows = "\n".join(render_item(item, seen) for item in items)
+    rows = "\n".join(render_item(item, seen, recommended, custom) for item in items)
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
-    content = template.substitute(title=title, rows=rows)
+    content = template.substitute(title=title, rows=rows, total=len(items), copy=copy)
     if fragment:
         return content
 

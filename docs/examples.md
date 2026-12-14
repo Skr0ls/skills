@@ -130,9 +130,18 @@ Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the 
 
 > Propose a plan for updating selected skills in two agents. Local edits must survive. Show me the decisions and alternatives before writing code.
 
-Expand a recommendation to see its rationale and alternatives. Selecting options drafts a reply locally. Send the codes in chat to confirm them. For example, `1, 3B` accepts recommendation 1 and the second alternative for item 3. Item 2 stays open.
+Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
-The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. Depending on the client, the agent embeds the round, links a standalone HTML page, or presents it in text. Ask for chat only to skip creating a file. Approval leaves the project unchanged.
+Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
+
+**Copy reply** combines the selected codes and custom answers. Paste the result in chat to confirm. For example, this accepts the recommendation for question 1, leaves question 2 open and proposes a different approach for question 3.
+
+```text
+1A
+3 — Install updates side by side and keep the previous version available.
+```
+
+The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. The agent embeds the interactive plan when possible. In a local terminal, it opens a temporary page in your default browser when permitted and prints a command to reopen it. Remote sessions use a downloadable file or labeled choices in chat. Ask for chat only to skip both the file and browser. Approval leaves the project unchanged.
 
 ## Try readme-audit
 
