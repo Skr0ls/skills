@@ -14,6 +14,7 @@ A collection of portable skills for coding agents.
 | [dead-code-audit](skills/dead-code-audit/SKILL.md) | Find unreachable code and distinguish removal candidates from unresolved uses. |
 | [dependency-audit](skills/dependency-audit/SKILL.md) | Find unused or overlapping packages and check the risks of removing or moving them. |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. |
+| [idea-validation](skills/idea-validation/SKILL.md) | Decide whether an idea warrants investment and identify the cheapest test that could change the decision. |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. |
 | [overengineering-audit](skills/overengineering-audit/SKILL.md) | Find avoidable complexity in existing code and evaluate simpler alternatives against the same requirements. |
 | [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. |
@@ -119,6 +120,14 @@ Give your agent access to the [grill-me directory](skills/grill-me/) so it can r
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
 The agent checks the existing flow, asks about one decision at a time, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+
+## Try idea-validation
+
+Give your agent the [idea-validation directory](skills/idea-validation/), the problem, and any evidence about how people handle it today.
+
+> Should we build a custom installer for this collection? We want to install selected skills in two agents without losing local edits. Compare the current workflow with existing tools and suggest a cheap way to test the need.
+
+The agent separates observations from preferences and predictions, recommends whether to proceed, and describes what result would change its assessment. It leaves the experiment unrun and the project untouched. Use [grill-me](#try-grill-me) to challenge a proposed design once the goal is settled.
 
 ## Try implementation-verification
 

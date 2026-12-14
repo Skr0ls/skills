@@ -22,7 +22,7 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 | --- | --- |
 | `context-budget` | When we can measure both context savings and missed evidence across agents. |
 | `task-decomposition` | When OpenSpec or built-in planning repeatedly misses dependencies or independently verifiable steps. |
-| `assumption-check` | When [grill-me](README.md#try-grill-me) misses unsupported claims that matter to a plan. |
+| `assumption-check` | When unsupported claims repeatedly slip through [idea validation](README.md#try-idea-validation) or [plan review](README.md#try-grill-me). |
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](README.md#try-commit-split). |
 | `convention-check` | When [code-review](README.md#try-code-review) repeatedly misses explicit project conventions. |
 | `pr-description`, `changelog-writer`, `release-notes` | After the engineering quality work, revisit PR summaries, grouped change history, and user-facing upgrade guidance. |
