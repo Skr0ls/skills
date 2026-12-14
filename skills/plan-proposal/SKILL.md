@@ -18,18 +18,19 @@ Keep the project unchanged. Only create a private presentation outside the proje
 
 ## Present the round
 
-Use the user's language. Respect explicit delivery preferences first. For chat only, use text without creating a file or launching a browser. Otherwise choose the first usable format:
+Use the user's language. Respect explicit delivery preferences first. For chat only, use text without creating a file or launching a browser. Otherwise choose the first usable format based on this session's capabilities:
 
-1. **Inline.** If the host can run interactive HTML in chat, render with `--fragment` and embed once.
-2. **Standalone.** Render a complete `.html` page on the user's desktop or when the host can deliver a file. A local CLI can use the desktop browser even when the terminal only displays text.
-3. **Text.** For chat only or when rendering or delivery is unavailable, show each question with the same full codes as the page (e.g. `2A` recommended, `2B` alternative). Mark the recommendation explicitly. Invite custom answers by question number.
+1. **Inline first.** If the chat can run the plan's JavaScript so users can select cards and draft replies, use `--fragment` and embed once. Stop there, even on a desktop. Skip browser launch and reopen instructions.
+2. **Local browser.** If inline interaction is unavailable (including static previews), use `--open` on the user's desktop when permitted. This includes local terminals. Never launch a browser separately.
+3. **File only.** Omit both flags for a requested file or a host-provided attachment. In remote, headless or uncertain environments, never use `--open`. Only share a file the user can access.
+4. **Text.** If rendering or delivery is unavailable, show each question with the same full codes as the page (e.g. `2A` recommended, `2B` alternative). Mark the recommendation explicitly. Invite custom answers by question number.
 
 ### Render an interactive plan
 
-For either visual format, feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) using the bundled [template](assets/plan.html). Use Python 3.10+ and a fresh output path in a private temporary or host presentation directory. Keep secrets and raw project data out of the presentation.
+Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) using the bundled [template](assets/plan.html). Use Python 3.10+ and a fresh output path in a private temporary or host presentation directory. Keep secrets and raw project data out of the presentation.
 
-```sh
-python3 scripts/render_plan.py /path/to/new/round.html
+```text
+python3 scripts/render_plan.py [--fragment | --open] /path/to/new/round.html
 ```
 
 Run from the skill directory or use the script's absolute path. Translate all text including the label values into the user's language. The renderer assigns codes in order and adds a custom answer field to each question.
@@ -38,14 +39,12 @@ Run from the skill directory or use the script's absolute path. Translate all te
 {"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
 ```
 
-Verify the output path, questions, codes and option order against the input. If rendering fails, switch to text.
+Check the questions and option order before rendering. The renderer validates the input, saves the page and prints its absolute path before any browser launch. Verify the path and codes. If rendering fails, switch to text.
 
 ### Deliver a standalone page
 
-- On the user's desktop, open the verified page once in the default browser unless the user opted out. Respect host permissions. Pass the renderer's absolute path as one argument, without an anchor or a `sandbox:` prefix.
-- Show one copyable command to reopen the temporary file locally. Quote the actual path for the user's shell. Use `open` on macOS, `xdg-open` on Linux, or `Invoke-Item -LiteralPath` in Windows PowerShell.
-- If launch fails or is denied, keep the file, report that it was saved and give the choices in text. Do not retry with another launcher or claim the page opened.
-- In remote, headless, or uncertain environments, skip launching. Use a host-provided attachment or working download link if available. Otherwise switch to text. Never send a path that only the agent can access.
+- For a local page, show one command the user can run to reopen it. Quote the printed path without a `sandbox:` prefix or anchor. Use `open` on macOS, `xdg-open` on Linux, or `Invoke-Item -LiteralPath` in Windows PowerShell.
+- Check stderr even on success. If the renderer reports `Plan saved, but the browser could not be opened.`, keep the page, give the choices in text and do not retry. If execution was denied before saving, give only the text choices.
 - For a delivered page, give the numbered questions and one reply hint. Link individual anchors such as `#p2` only when the host supports them. Leave the options inside the page.
 
 ## Agree on a plan

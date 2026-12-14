@@ -141,7 +141,9 @@ Choose **My own answer** to write a different proposal. Switching to a card keep
 3 — Install updates side by side and keep the previous version available.
 ```
 
-The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. The agent embeds the interactive plan when possible. In a local terminal, it opens a temporary page in your default browser when permitted and prints a command to reopen it. Remote sessions use a downloadable file or labeled choices in chat. Ask for chat only to skip both the file and browser. Approval leaves the project unchanged.
+The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. If the chat can run the interactive cards, the agent uses `--fragment` and shows the plan there without opening a browser. If the chat only shows static previews or text, a local agent uses `--open` when permitted to save the page and launch your default browser in one call. If the browser fails to start, you still get the file path and the choices in chat.
+
+Without either flag the renderer only saves the page. Remote sessions without interactive chat use a downloadable file or labeled choices in chat. Ask for chat only to skip both the file and browser. Approval leaves the project unchanged.
 
 ## Try readme-audit
 
