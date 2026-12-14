@@ -5,6 +5,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = """---
 name: readme-audit
@@ -21,6 +23,17 @@ Compare documented commands with the project scripts without executing them.
 
 Report each stale command with the README line and supporting evidence.
 """
+
+
+class MaintainerSkillTests(unittest.TestCase):
+    def test_maintainer_skills_are_internal(self) -> None:
+        entries = list((ROOT / ".agents" / "skills").rglob("SKILL.md"))
+        self.assertTrue(entries)
+        for entry in entries:
+            with self.subTest(path=entry):
+                header, separator, _ = entry.read_text(encoding="utf-8").partition("\n---\n")
+                self.assertTrue(header.startswith("---\n") and separator)
+                self.assertEqual(yaml.safe_load(header).get("metadata"), {"internal": "true"})
 
 
 class SkillToolTests(unittest.TestCase):
@@ -143,6 +156,7 @@ class SkillToolTests(unittest.TestCase):
             "long-description": SAMPLE.replace("Find stale", "x" * 1025),
             "duplicate-key": SAMPLE.replace("description:", "name: readme-audit\ndescription:"),
             "extra-key": SAMPLE.replace("description:", "vendor: true\ndescription:"),
+            "internal": SAMPLE.replace("description:", 'metadata: {internal: "true"}\ndescription:'),
             "invalid-yaml": SAMPLE.replace("description: >-", "description: ["),
             "missing-description": "---\nname: readme-audit\n---\nBody",
             "blank-description": "---\nname: readme-audit\ndescription: ' '\n---\nBody",
