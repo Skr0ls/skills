@@ -354,3 +354,7 @@ Both maintainer skills use [`metadata.internal`](https://github.com/vercel-labs/
 ## Archived .NET prototypes
 
 Commit `64f7d40` preserves the CQRS generators, examples, and tests. View the backlog with `git show 64f7d40:SKILL_IDEAS.md`. Before reuse, address output paths that can escape the project, ambiguous project selection, and duplicate parameter names.
+
+## License
+
+[MIT](LICENSE) © 2026 Skr0ls.
