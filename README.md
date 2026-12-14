@@ -60,9 +60,11 @@ Expect a focused question and a recommendation before any implementation.
 
 > Show me a plan for retrying timed-out imports. Let me choose how retries work before we write code.
 
-![Plan preview with the first recommendation and alternative 2A selected. The reply reads 1, 2A.](assets/plan-proposal.png)
+![Plan preview with recommendation 1A and alternative 2B selected. The reply reads 1A, 2B.](assets/plan-proposal.png)
 
-The preview drafts a reply locally. Send `1, 2A` in chat to reuse the import ID and let the user click **Retry**. The agent records the agreement and waits for an implementation request. Text-only clients can use the same codes.
+Select a card or write your own answer for each question. **Copy reply** copies your choices locally. Send `1A, 2B` in chat to reuse the import ID and let the user click **Retry**. The agent records the agreement and waits for an implementation request.
+
+If your local CLI cannot embed the plan, the agent opens it in your default browser when permitted and gives you a command to reopen it. Ask for **chat only** to use the same codes without creating a file or launching a browser.
 
 **[context-handoff](docs/examples.md#try-context-handoff)** carries that decision into a new session.
 
@@ -107,7 +109,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [idea-validation](skills/idea-validation/SKILL.md) | Decide whether an idea warrants investment and identify the cheapest test that could change the decision. | [Try it](docs/examples.md#try-idea-validation) |
 | [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. | [Try it](docs/examples.md#try-architecture-discovery) |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
-| [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan through numbered recommendations with expandable alternatives. | [Try it](docs/examples.md#try-plan-proposal) |
+| [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
 
 ### Review a change

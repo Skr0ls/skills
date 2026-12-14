@@ -1,40 +1,98 @@
 <div id="plan-proposal">
   <style>
-    #plan-proposal {overflow-wrap:anywhere;--line:color-mix(in srgb,currentColor 16%,transparent);--tint:color-mix(in srgb,currentColor 6%,transparent)}
-    #plan-proposal h2 {margin:0 0 .65em;font-weight:500}
-    #plan-proposal section {display:flex;align-items:baseline;gap:.75em;border-top:1px solid var(--line);padding:.25em 0}
-    #plan-proposal details {flex:1;min-width:0}
-    #plan-proposal summary {cursor:pointer;padding:.7em 0}
-    #plan-proposal b {display:inline-block;min-width:2.5em;text-align:center;font:500 1em monospace}
-    #plan-proposal p {margin:0 0 .75em;opacity:.82}
-    #plan-proposal button {font:inherit;color:inherit;display:flex;align-items:baseline;text-align:start;width:100%;padding:.65em .4em;gap:.45em;background:transparent;border:1px solid var(--line);border-radius:.5em;cursor:pointer;margin-bottom:.4em}
-    #plan-proposal section>button {width:auto;min-width:2.75em;justify-content:center;font-family:monospace}
+    #plan-proposal {overflow-wrap:anywhere;--line:color-mix(in srgb,currentColor 20%,transparent);--tint:color-mix(in srgb,currentColor 5%,transparent);--accent:light-dark(#11685d,#74dfc9)}
+    #plan-proposal h2 {margin:0 0 .4em;font-size:1.45em;font-weight:650}
+    #plan-proposal details {border-top:1px solid var(--line);padding-bottom:.5em}
+    #plan-proposal summary {cursor:pointer;padding:.85em 0;font-weight:600}
+    #plan-proposal button {font:inherit;color:inherit;display:flex;align-items:baseline;text-align:start;padding:.75em .9em;gap:.8em;background:transparent;border:1px solid var(--line);border-radius:.6em;cursor:pointer}
+    #plan-proposal details button {width:100%;margin-bottom:.55em}
+    #plan-proposal button[aria-expanded] {border-style:dashed;font-weight:500;align-items:center;padding-block:.55em}
+    #plan-proposal button[aria-expanded]::before {content:"+";width:2ch;text-align:center;font-family:monospace}
+    #plan-proposal button[aria-expanded=true]::before {content:"−"}
+    #plan-proposal textarea {font:inherit;color:inherit;background:var(--tint);box-sizing:border-box;width:100%;padding:.75em;border:1px solid var(--accent);border-radius:.6em;resize:vertical}
+    #plan-proposal b {min-width:2ch;font:600 1em monospace}
+    #plan-proposal strong {font-weight:550}
+    #plan-proposal small {display:inline-block;font-size:.78em;font-weight:600;border-radius:.35em;padding:.1em .5em;background:var(--tint)}
+    #plan-proposal button span span {display:block;margin-top:.2em;opacity:.8}
     #plan-proposal button:hover {background:var(--tint)}
-    #plan-proposal button[aria-pressed=true] {border-color:currentColor;background:var(--tint);box-shadow:inset 0 0 0 1px currentColor}
-    #plan-proposal button[aria-pressed=true]::after {content:"✓"}
-    #plan-proposal button:focus-visible {outline:3px double currentColor}
-    #plan-proposal output {display:block;padding:.75em;background:var(--tint);border-radius:.5em;font-family:monospace;user-select:all}
-    #plan-proposal output:empty {display:none}
+    #plan-proposal button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+    #plan-proposal button[aria-pressed=true] b {color:var(--accent)}
+    #plan-proposal button[aria-pressed=true]::after {content:"✓";margin-inline-start:auto;color:var(--accent);font-weight:bold}
+    #plan-proposal :is(button,textarea):focus-visible {outline:3px double currentColor}
+    #plan-proposal footer {display:flex;flex-wrap:wrap;align-items:center;gap:.8em;padding:.8em 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+    #plan-proposal footer>span {opacity:.75;font-size:.9em}
+    #plan-proposal output {flex:1;text-align:end;font:600 1em monospace;user-select:all}
+    #plan-proposal output.mixed {order:-1;flex-basis:100%;white-space:pre-wrap;text-align:start;font:inherit}
+    #plan-proposal footer button {margin-inline-start:auto;padding:.5em .9em;font-weight:550;background:var(--tint)}
+    #plan-proposal button:disabled {opacity:.5;cursor:default}
   </style>
   <h2>$title</h2>
   $rows
-  <output aria-live="polite"></output>
+  <footer>
+    <span><span class="count">0</span> / $total</span>
+    <output aria-live="polite"></output>
+    <button type="button" disabled>$copy</button>
+  </footer>
 </div>
 <script>
 (() => {
   const root = document.getElementById("plan-proposal");
   const reply = root.querySelector("output");
+  const count = root.querySelector(".count");
+  const copy = root.querySelector("footer button");
+  const label = copy.textContent;
+
+  function updateReply() {
+    const answers = [];
+    let mixed = false;
+    for (const item of root.querySelectorAll('button[aria-pressed=true], textarea:not([hidden])')) {
+      if (item.tagName === "BUTTON") {
+        answers.push(item.value);
+        continue;
+      }
+
+      const text = item.value.trim();
+      if (text) {
+        answers.push(item.name + " — " + text.replaceAll("\n", "\n  "));
+        mixed = true;
+      }
+    }
+
+    reply.classList.toggle("mixed", mixed);
+    reply.textContent = answers.join(mixed ? "\n" : ", ");
+    count.textContent = answers.length;
+    copy.disabled = !answers.length;
+    copy.textContent = label;
+  }
+
+  root.addEventListener("input", updateReply);
   root.addEventListener("click", event => {
     const option = event.target.closest("button");
-    if (!option) return;
+    if (!option || option === copy) return;
 
+    const question = option.closest("details");
+    const custom = question.querySelector("button[aria-expanded]");
+    const field = question.querySelector("textarea");
     const selected = option.getAttribute("aria-pressed") === "true";
-    for (const button of option.closest("section").querySelectorAll("button")) {
+    for (const button of question.querySelectorAll("button[aria-pressed]")) {
       button.setAttribute("aria-pressed", String(button === option && !selected));
     }
 
-    const chosen = root.querySelectorAll('button[aria-pressed="true"]');
-    reply.textContent = Array.from(chosen, button => button.value).join(", ");
+    const editing = option === custom && field.hidden;
+    field.hidden = !editing;
+    custom.setAttribute("aria-expanded", String(editing));
+    if (editing) field.focus();
+    updateReply();
+  });
+
+  copy.addEventListener("click", async () => {
+    const text = reply.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      if (reply.textContent === text) copy.textContent = "✓ " + label;
+    } catch {
+      window.getSelection().selectAllChildren(reply);
+    }
   });
 
   function reveal() {
