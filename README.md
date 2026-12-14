@@ -70,6 +70,8 @@ Give your reviewer the [code-review directory](skills/code-review/), the change,
 
 The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged.
 
+For an independent review, start a fresh session with the original task, constraints, and changes. Leave out the author's conclusions.
+
 ## Try commit-split
 
 Give your agent access to the [commit-split directory](skills/commit-split/) and open the Git checkout with your changes. To preview the split, ask for a plan.

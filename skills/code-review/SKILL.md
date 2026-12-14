@@ -11,6 +11,8 @@ description: >-
 
 Review only. Leave the project, Git state, and external services untouched. Honor the requested scope and focus. For local changes, include staged, unstaged, and relevant untracked files. If the target is unclear, ask which change to review.
 
+For an independent review, prefer a fresh session when available and authorized, especially if you wrote the change. Pass the original request, constraints, baseline, and access to the actual changes and tests. Leave out the implementation conversation and the author's verdict. Check the evidence yourself. If you share the author's context, disclose that limit when independence matters. Do not delegate again as the assigned reviewer.
+
 ## Compare behavior
 
 1. Establish the baseline, intended change, and guarantees that must survive. Read applicable project instructions, contracts, and relevant tests. Distinguish an explicit convention from a pattern seen in one file.
