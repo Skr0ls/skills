@@ -3,8 +3,8 @@ name: grill-me
 description: >-
   Stress-test a proposed plan, architecture, feature spec, or implementation idea through
   focused questions. Use for "grill me", "/grill-me", or any request for a critical
-  review of a plan before implementation. Skip reviews of existing code, routine
-  explanations, and implementation requests without a design review.
+  review of a plan before implementation. Skip requests to propose a plan for approval,
+  assess demand, review existing code, or implement a change without design review.
 ---
 
 # Workflow
@@ -32,7 +32,7 @@ Stop when blockers and material risks are resolved, explicitly accepted, or defe
 
 # Output
 
-Give a concise **Decision Summary** using the [summary template](assets/decision-summary.md). Replace placeholders, omit empty sections, and separate settled decisions from proposals. Include the smallest concrete next step without executing it.
+Only when the discussion ends or the user requests a summary, give a concise **Decision Summary** using the [summary template](assets/decision-summary.md). Replace placeholders, omit empty sections, and separate settled decisions from proposals. Include the smallest concrete next step without executing it.
 
 Offer to save the summary or keep it in chat unless the user already chose. Show the proposed path and the reason to save. Keep it in chat unless the user opts in.
 
