@@ -2,6 +2,8 @@
 
 A collection of portable skills for coding agents.
 
+Use a skill directly from its directory or [install selected skills](#install-selected-skills) in another project.
+
 | Skill | Use it to |
 | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. |
@@ -25,6 +27,20 @@ A collection of portable skills for coding agents.
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. |
 | [test-writer](skills/test-writer/SKILL.md) | Write or strengthen automated tests that catch specific regressions in observable behavior. |
+
+## Install selected skills
+
+With the [skills CLI](https://github.com/vercel-labs/skills) available, run these commands from the **destination project**. Replace the example path with the absolute path to this checkout's `skills/` directory. Using the repository root also exposes the maintainer-only `skill-test`.
+
+```sh
+collection=/absolute/path/to/generic-my/skills
+skills add "$collection" --list
+skills add "$collection" --skill grill-me context-handoff --agent codex claude-code --copy
+```
+
+Choose **Project** and inspect the destinations before confirming. With CLI 1.9.0, this creates separate copies under `.agents/skills/` and `.claude/skills/` plus `skills-lock.json`. Check that both directories contain the selected skills and their resources.
+
+**Before repeating the command**, compare both copies with the source and preserve any local edits. In our 1.9.0 check, `skills list --json` missed an edit made only in the Claude Code copy. Decline the installation if an overwrite is unexpected. Passing `-y` skips confirmation and can replace edited files.
 
 ## Try adr-writer
 
