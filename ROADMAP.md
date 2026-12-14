@@ -1,4 +1,4 @@
-# Generic agent skills roadmap
+# Portable Skills roadmap
 
 Build portable skills for recurring engineering tasks across languages and frameworks. Each skill should produce one useful result that a reader can verify. Keep runtime integrations outside the canonical skill folders.
 
@@ -8,9 +8,15 @@ See the [README](README.md) for available skills and usage examples.
 
 The [authoring tools](README.md#add-a-skill) create a skill from a template and validate the collection. Keep stack-specific guidance in the projects that need it. Check existing skills before filling a concrete gap.
 
+## Next steps
+
+- Verify the [directory packages](docs/publishing.md) in the OpenAI and Anthropic portals. Track approval and publication separately for each directory.
+- Try `pr-description` on a real pull request with several commits. Compare a reviewer-facing summary with [commit-split](docs/examples.md#try-commit-split). Check that the summary separates verified results from untested risks and leaves GitHub unchanged when asked for a draft.
+- Revisit `changelog-writer` and `release-notes` after two releases. Compare a maintainer's change log with a user's upgrade instructions before deciding whether separate skills help.
+
 ## Handoff follow-up
 
-Keep the [handoff](README.md#try-context-handoff) usable by a fresh agent without a companion skill. Check for stale assumptions by changing a referenced file between capture and resumption. Revisit a dedicated resume skill only if recipients repeatedly miss important changes. Automatic checkpoints remain deferred.
+Keep the [handoff](docs/examples.md#try-context-handoff) usable by a fresh agent without a companion skill. Check for stale assumptions by changing a referenced file between capture and resumption. Revisit a dedicated resume skill only if recipients repeatedly miss important changes. Automatic checkpoints remain deferred.
 
 ## Candidate skills
 
@@ -22,10 +28,9 @@ Each candidate needs a real example, a nearby request it should skip, and a way 
 | --- | --- |
 | `context-budget` | When we can measure both context savings and missed evidence across agents. |
 | `task-decomposition` | When OpenSpec or built-in planning repeatedly misses dependencies or independently verifiable steps. |
-| `assumption-check` | When unsupported claims repeatedly slip through [idea validation](README.md#try-idea-validation) or [plan review](README.md#try-grill-me). |
-| `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](README.md#try-commit-split). |
-| `convention-check` | When [code-review](README.md#try-code-review) repeatedly misses explicit project conventions. |
-| `pr-description`, `changelog-writer`, `release-notes` | After the engineering quality work, revisit PR summaries, grouped change history, and user-facing upgrade guidance. |
+| `assumption-check` | When unsupported claims repeatedly slip through [idea validation](docs/examples.md#try-idea-validation) or [plan review](docs/examples.md#try-grill-me). |
+| `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](docs/examples.md#try-commit-split). |
+| `convention-check` | When [code-review](docs/examples.md#try-code-review) repeatedly misses explicit project conventions. |
 
 ## Collection tooling
 

@@ -1,0 +1,197 @@
+# Skill examples
+
+Choose a skill in the [catalog](../README.md#skill-catalog) to jump to its example. Each section links to the instructions and resources for that skill.
+
+## Try adr-writer
+
+Give your agent the [adr-writer directory](../skills/adr-writer/) and the source of an agreed decision, such as a design note or a decision summary from [grill-me](#try-grill-me).
+
+> Create an ADR in this project. We agreed to move CSV exports to background jobs because they can exceed the gateway timeout. The gateway policy prevents increasing it. PDF exports stay synchronous. We haven't picked a queue yet.
+
+The agent follows the project's Architecture Decision Record (ADR) format and links related decisions. It leaves the queue choice open. Ask for a draft to preview the Markdown in chat without writing files.
+
+## Try agents-md-writer
+
+Give your agent the [agents-md-writer directory](../skills/agents-md-writer/) and open the project. You can start without a list of rules.
+
+> Initialize AGENTS.md so a new agent can find the setup instructions and available checks. Keep it short.
+
+The agent verifies facts such as where a command runs and which environment it needs. You decide when running it is mandatory. To change one rule, specify its scope and exceptions.
+
+> Update the catalog's AGENTS.md. When changing JSON schemas in `catalog/schema/`, also run the schema check. Documentation-only changes are exempt from that extra check.
+
+Ask for a draft to preview the wording, or a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
+
+## Try architecture-discovery
+
+Give your agent the [architecture-discovery directory](../skills/architecture-discovery/) and point it to a repository, subsystem, or operation.
+
+> Walk me through a handoff in this collection. Who gathers workspace information, who writes the brief, and how does the final path reach the next chat?
+
+The agent maps responsibilities and follows the operation from its entry point to the result. It cites the relevant files and identifies any steps that depend on configuration or systems it cannot inspect. The project stays unchanged.
+
+## Try change-impact-analysis
+
+Give your agent the [change-impact-analysis directory](../skills/change-impact-analysis/), the project, and the behavior you want to change. Mention any guarantees you need to keep.
+
+> What would break if `save_handoff.py` printed a single JSON object with a `path` field on success? Users still need a prompt they can paste into another chat. Which consumers need updates and what should we test?
+
+The agent traces each effect to a consumer, explains what would change, and suggests focused checks. It flags assumptions and gaps such as callers outside the repository. The analysis leaves the project untouched.
+
+## Try code-review
+
+Give your reviewer the [code-review directory](../skills/code-review/), the change, and its baseline. Include the intended behavior if it is missing from the project.
+
+> Review this change before merge. Retrying a booking must preserve its original position in the queue.
+
+The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged.
+
+For an independent review, start a fresh session with the original task, constraints, and changes. Leave out the author's conclusions.
+
+## Try commit-split
+
+Give your agent access to the [commit-split directory](../skills/commit-split/) and open the Git checkout with your changes. To preview the split, ask for a plan.
+
+> How would you split these changes into reviewable commits? The README contains edits for two different tasks.
+
+To create local commits, say which changes to include or leave alone.
+
+> Split the changes into logical commits and commit them. Keep each fix with its tests. Leave my staged notes untouched.
+
+The agent reports commit hashes, verification results, and remaining changes. It never pushes or rewrites existing commits.
+
+## Try context-handoff
+
+Give the agent working on your task access to the [context-handoff directory](../skills/context-handoff/). Ask it to preserve anything a fresh session would struggle to recover.
+
+> Prepare a brief handoff for a new chat. Keep the failed approaches, the reason we rejected retries, and which tests still need to run.
+
+The helper saves and verifies a Markdown file under `.ai/handoffs/` in the target project. The agent returns one line you can paste directly into the next chat.
+
+```text
+Resume from /absolute/path/to/.ai/handoffs/payment-refactoring.md
+```
+
+Reusing a topic creates a numbered file and the prompt includes its actual path. Ask for chat-only output to skip the write. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
+
+The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
+
+## Try dead-code-audit
+
+Give your agent the [dead-code-audit directory](../skills/dead-code-audit/) and name a symbol, module, or change to inspect.
+
+> Audit the handoff helpers for dead code. I can't find a Python caller for `save_handoff.py`. Is it still used?
+
+The agent checks entry points outside the module, including commands in skill instructions. It cites evidence for each removal candidate and lists unresolved uses separately. The audit leaves files untouched.
+
+## Try dependency-audit
+
+Give your agent the [dependency-audit directory](../skills/dependency-audit/) and point it to a package, workspace, or repository.
+
+> Do we still need PyYAML in requirements.txt? I can't find an import named PyYAML.
+
+The agent maps the package to the modules it provides and checks which tools use them. Here, the skill validator imports `yaml` from PyYAML. The audit reports its evidence and leaves the environment unchanged.
+
+## Try grill-me
+
+Give your agent access to the [grill-me directory](../skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
+
+> Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
+
+The agent checks the existing flow, asks about the most consequential open decision, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
+
+## Try idea-validation
+
+Give your agent the [idea-validation directory](../skills/idea-validation/), the problem, and any evidence about how people handle it today.
+
+> Should we build a custom installer for this collection? We want to install selected skills in two agents without losing local edits. Compare the current workflow with existing tools and suggest a cheap way to test the need.
+
+The agent separates observations from preferences and predictions, recommends whether to proceed, and describes what result would change its assessment. It leaves the experiment unrun and the project untouched. Use [grill-me](#try-grill-me) to challenge a proposed design once the goal is settled.
+
+## Try implementation-verification
+
+Give your agent the [implementation-verification directory](../skills/implementation-verification/), the change to inspect, and the original request or existing specification with any corrections.
+
+> Check the current handoff helper against these requirements. Saving twice with the same topic must preserve both files. Each success must print exactly one line starting with `Resume from` and pointing to the file just created. A failed save must produce no resume prompt.
+
+For an [OpenSpec](../skills/implementation-verification/references/openspec.md) project, name the change and ask the agent to check its requirements and scenarios. The report cites the source of each requirement separately from the evidence that the implementation satisfies it. A checked task alone cannot establish that the behavior works. The skill leaves code and specifications untouched.
+
+## Try overengineering-audit
+
+Give your agent the [overengineering-audit directory](../skills/overengineering-audit/) and specify the change or component to inspect. The default scope is the current working tree changes, including relevant new files.
+
+> Audit the handoff helpers for overengineering. Could we simplify how they save files while keeping existing notes safe when two sessions write at once?
+
+The audit leaves files untouched. Each finding explains a concrete cost, a simpler alternative, its trade-offs, and how to verify that required behavior survives. Questions that could change the verdict appear separately. An audit can return zero findings.
+
+## Try plan-proposal
+
+Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the outcome you want. For a critical interview about an existing plan, use [grill-me](#try-grill-me).
+
+> Propose a plan for updating selected skills in two agents. Local edits must survive. Show me the decisions and alternatives before writing code.
+
+Expand a recommendation to see its rationale and alternatives. Selecting options drafts a reply locally. Send the codes in chat to confirm them. For example, `1, 3B` accepts recommendation 1 and the second alternative for item 3. Item 2 stays open.
+
+The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. Depending on the client, the agent embeds the round, links a standalone HTML page, or presents it in text. Ask for chat only to skip creating a file. Approval leaves the project unchanged.
+
+## Try readme-audit
+
+Give your agent the [readme-audit directory](../skills/readme-audit/) and the checkout or release the README describes.
+
+> Check the [Add a skill](../README.md#add-a-skill) instructions from a fresh checkout. Where would a contributor get stuck?
+
+The agent follows the steps in order, cites evidence for each mismatch, and separates confirmed problems from unverified claims. It leaves files untouched. Use [readme-writer](#try-readme-writer) to apply corrections.
+
+## Try readme-writer
+
+Open the project you want to document in your coding agent. Give the agent the contents of [SKILL.md](../skills/readme-writer/SKILL.md) or point it to that file if it can read this checkout. The skill itself needs no Python setup.
+
+**Preview a full README**
+
+> Draft a README for this project. Show the shortest way to try it from a fresh checkout and how to tell it worked. Return Markdown and leave the files untouched.
+
+**Edit one section in place**
+
+> Update only the setup section of README.md. Check the commands against the current project and tell me which ones you ran.
+
+In both cases, the agent should check commands against the project, distinguish what it ran from what it inspected, and flag missing information outside the README. Use this skill when you want a draft or an edit. Audit-only requests fall outside its scope.
+
+## Try refactoring-safety
+
+Give your agent the [refactoring-safety directory](../skills/refactoring-safety/), the current implementation, and the structural change you have in mind.
+
+> I want to separate Git invocation, parsing, and rendering in the handoff snapshot helper. How can we check that it behaves the same before and after each step?
+
+The agent identifies what to observe beyond the returned JSON, which checks already protect it, and which differences should stop the refactor. It leaves the checkout unchanged. Use [test-writer](#try-test-writer) to turn the plan into executable tests.
+
+## Try root-cause-analysis
+
+Give your agent the [root-cause-analysis directory](../skills/root-cause-analysis/), a failing example, and any relevant logs or working examples.
+
+> A German request sometimes returns the English page title. The same request succeeds on another worker. Can you reproduce this locally and tell me what the incident logs prove?
+
+The agent reports what it could confirm, which explanations remain plausible, and the next check or correction. It leaves the project unchanged. A local reproduction can establish a bug even when the logs cannot tie it to the incident.
+
+## Try skill-audit
+
+Give your agent the [skill-audit directory](../skills/skill-audit/) and the skill you want reviewed, including its helpers. If available, include an original request and the result you received.
+
+> Audit `agents-md-writer`. Would it distinguish a permanent rule from a one-off instruction? Check whether asking for a draft could change my files.
+
+The report compares a request the skill should handle with a similar request it should skip. It separates observations from predictions and suggests a focused check for each finding. Calling a skill by name can demonstrate its behavior but cannot establish automatic selection.
+
+## Try test-gap-analysis
+
+Give your agent the [test-gap-analysis directory](../skills/test-gap-analysis/), the behavior to assess, and access to the relevant code and tests.
+
+> Retrying a batch must return the original row count without notifying subscribers again. Would our tests catch a duplicate notification? What is the smallest check that would protect us?
+
+The agent traces the retry through the test setup and assertions. It identifies the check that would fail or explains how the fault could escape. It reports gaps and missing evidence separately and leaves the tests unchanged.
+
+## Try test-writer
+
+Give your agent the [test-writer directory](../skills/test-writer/), the code under test, and the behavior to protect. Include a bug report or acceptance example if it explains the expected result.
+
+> Add regression tests for batch retries. A retry must return the original row count even if the input changes. Subscribers should receive exactly one notification across both attempts.
+
+The agent checks existing coverage, writes focused tests using the project's tools, and reports what it ran. If the current code violates the contract, the agent keeps the failing regression test and explains the failure. Ask for a draft to leave files untouched. For a report on missing checks, use [test-gap-analysis](#try-test-gap-analysis).
