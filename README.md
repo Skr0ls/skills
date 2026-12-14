@@ -37,7 +37,7 @@ collection="$PWD/skills"
 npx skills add "$collection" --list
 ```
 
-Once this revision is available on GitHub, you can set `collection=Skr0ls/agent-skills/skills` instead. The final `/skills` limits discovery to the portable catalog.
+If you have access to the GitHub repository, you can set `collection=Skr0ls/skills/skills` instead. The final `/skills` limits discovery to the portable catalog.
 
 ### Global installation
 
