@@ -34,12 +34,12 @@ Use a skill directly from its directory, [install selected skills](#install-sele
 
 [Codex](https://developers.openai.com/plugins/build/plugins) and [Claude Code](https://code.claude.com/docs/en/plugins/create-marketplace) can load the entire `skills/` catalog as `portable-skills@skr0ls`. Use one installation method per client to avoid duplicate skills.
 
-Run the commands for your client from a **clean checkout** of this repository. Both clients use the repository root as the plugin source and may copy its contents into their caches. Keep private notes and local environments out of that checkout. Keep the checkout available for updates.
+Run the commands for your client from any directory.
 
 **Codex**
 
 ```sh
-codex plugin marketplace add "$PWD"
+codex plugin marketplace add Skr0ls/skills
 codex plugin add portable-skills@skr0ls
 codex plugin list --marketplace skr0ls
 ```
@@ -47,23 +47,25 @@ codex plugin list --marketplace skr0ls
 **Claude Code**
 
 ```sh
-claude plugin marketplace add "$PWD"
+claude plugin marketplace add Skr0ls/skills
 claude plugin install portable-skills@skr0ls
 claude plugin details portable-skills@skr0ls
 ```
 
-To install from GitHub with repository access, replace `"$PWD"` with `Skr0ls/skills` in the marketplace command. Start a fresh session and look for `portable-skills:grill-me`. The plugin registers only portable skills. The maintainer tools under `.agents/skills/` remain available when working in this repository.
+Start a fresh session and look for `portable-skills:grill-me`. The plugin registers only portable skills. The maintainer tools under `.agents/skills/` remain available when working in this repository.
+
+For local development, run the marketplace command from a clean checkout and replace `Skr0ls/skills` with `"$PWD"`. Keep the checkout available for updates. Both clients may copy the whole directory into their caches, so keep private notes and local environments elsewhere.
 
 ## Install selected skills
 
-From the root of this checkout, list the portable catalog with [the skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add). Use Node.js with `npx` or an existing `skills` executable.
+List the portable catalog with [the skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add). Use Node.js with `npx` or an existing `skills` executable.
 
 ```sh
-collection="$PWD/skills"
+collection=Skr0ls/skills/skills
 npx skills add "$collection" --list
 ```
 
-If you have access to the GitHub repository, you can set `collection=Skr0ls/skills/skills` instead. The final `/skills` limits discovery to the portable catalog.
+The final `/skills` limits discovery to the portable catalog. To use a local checkout, set `collection="$PWD/skills"` from its root instead.
 
 ### Global installation
 
@@ -352,6 +354,10 @@ Run `python -B scripts/skill_overlap.py` from the repository root, optionally fo
 Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check whether the same request could actually select both skills, including paraphrases the scanner misses. Use [skill-test](.agents/skills/skill-test/SKILL.md) for isolated behavioral trials.
 
 Both maintainer skills use [`metadata.internal`](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md). From this checkout, `npx skills add . --list` should show only the portable catalog. Use `INSTALL_INTERNAL_SKILLS=1 npx skills add . --list` to include maintainer tools. CLI 1.9.0 can also install an internal skill by explicit name from the repository root. Keep the installation source scoped to `skills/`.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for pull requests and [SECURITY.md](SECURITY.md) for private vulnerability reports.
 
 ## License
 
