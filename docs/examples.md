@@ -213,6 +213,20 @@ The clients can proceed in parallel if they share no pending edits or fixtures. 
 
 Use [plan-proposal](#try-plan-proposal) for open design choices and [commit-split](#try-commit-split) to organize existing edits into commits.
 
+## Try tdd
+
+Give your agent the [tdd directory](../skills/tdd/) and a feature or bug with an observable outcome.
+
+> Fix billing test-first. A balance of 10 should cover a charge of 10 and leave zero. A balance of 9 must remain unchanged.
+
+The agent runs one example before editing production code, checks why it failed, makes the smallest fix, and reruns the test. It repeats the cycle for the remaining behavior. If an example already passes, expect an explanation of what the test covers. Ask to **review the failing test before implementation** to pause after the first failure.
+
+To keep using TDD without repeating the request, add a rule like this to your project's agent instructions or include it in an approved task.
+
+> Use the tdd skill for changes to billing rules. Apply it throughout the task, including boundary cases. Ask me about ambiguous charges before implementing them.
+
+For tests alone, use [test-writer](#try-test-writer). It leaves production code unchanged.
+
 ## Try test-gap-analysis
 
 Give your agent the [test-gap-analysis directory](../skills/test-gap-analysis/), the behavior to assess, and access to the relevant code and tests.
