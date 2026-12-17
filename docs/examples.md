@@ -195,6 +195,24 @@ Give your agent the [skill-audit directory](../skills/skill-audit/) and the skil
 
 The report compares a request the skill should handle with a similar request it should skip. It separates observations from predictions and suggests a focused check for each finding. Calling a skill by name can demonstrate its behavior but cannot establish automatic selection.
 
+## Try task-decomposition
+
+Give your agent the [task-decomposition directory](../skills/task-decomposition/), the agreed outcome, and any existing tasks or review rules.
+
+> Split this change into small PRs. Admins can update a user's role from the web console and CLI. Every successful update must have an audit record from day one. What can we build in parallel?
+
+One possible breakdown follows if the project can ship an API before its clients.
+
+| PR | Review question | Depends on |
+| --- | --- | --- |
+| 1. Role update API, authorization, audit, and tests | Can an unauthorized or unaudited change succeed? Check denial and audit failure. | Human agreement on the permission rules |
+| 2. Web console and tests | Does a rejected update leave the displayed role unchanged? | Review of PR 1 |
+| 3. CLI and tests | Does a rejected update return a failure status? | Review of PR 1 |
+
+The clients can proceed in parallel if they share no pending edits or fixtures. Finally, change a role through each client and verify both records. For a small fix, expect one PR with a regression check. The breakdown stays in chat and creates no tickets.
+
+Use [plan-proposal](#try-plan-proposal) for open design choices and [commit-split](#try-commit-split) to organize existing edits into commits.
+
 ## Try test-gap-analysis
 
 Give your agent the [test-gap-analysis directory](../skills/test-gap-analysis/), the behavior to assess, and access to the relevant code and tests.
