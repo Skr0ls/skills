@@ -1,0 +1,144 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Icon } from '@astrojs/starlight/components';
+import { groups, base } from '../catalog.mjs';
+import landscape from '../landscape.svg?raw';
+
+const total = groups.reduce((count, group) => count + group.skills.length, 0);
+const description = 'Plan a change, review a diff, or hand off a task. Use one skill or combine several.';
+const hero = {
+  title: 'Skills for coding agents',
+  tagline: description,
+  image: { html: landscape.replace('icon.svg', base + 'icon.svg') },
+  actions: [
+    { text: 'Get started', link: base + 'getting-started/', icon: 'right-arrow' },
+    { text: 'Explore workflows', link: base + 'workflows/', variant: 'secondary' },
+  ],
+};
+---
+<StarlightPage frontmatter={{ title: 'Skill catalog', template: 'splash', description, hero, pagefind: false }}>
+  <section id="catalog" class="not-content" aria-labelledby="catalog-title">
+    <h2 id="catalog-title">Skill catalog <span aria-live="polite">{total}</span></h2>
+    <div role="group" aria-label="Filter by category" hidden>
+      <select aria-label="Category">
+        <option value="">All categories</option>
+        {groups.map(({ label }) => <option>{label}</option>)}
+      </select>
+      <button aria-pressed="true" data-group="">All</button>
+      {groups.map(({ label }) => <button aria-pressed="false" data-group={label}>{label}</button>)}
+    </div>
+    <div class="grid">
+      {groups.map(({ label, skills }) => skills.map(({ name, summary }) => (
+        <a href={base + 'catalog/' + name + '/'} data-group={label}>
+          <div class="title">{name}<Icon name="right-arrow" size="1.1rem" /></div>
+          <p>{summary}</p>
+        </a>
+      )))}
+    </div>
+  </section>
+</StarlightPage>
+
+<script>
+  const filters = document.querySelector<HTMLElement>('#catalog [role=group]')!;
+  const cards = document.querySelectorAll<HTMLAnchorElement>('#catalog a');
+  const count = document.querySelector('#catalog h2 span')!;
+  const menu = filters.querySelector('select')!;
+
+  function filter(group: string) {
+    menu.value = group;
+    for (const button of filters.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(group === button.dataset.group));
+    }
+
+    let shown = 0;
+    for (const card of cards) {
+      card.hidden = Boolean(group && group !== card.dataset.group);
+      if (!card.hidden) shown++;
+    }
+    count.textContent = String(shown);
+  }
+
+  menu.addEventListener('change', () => filter(menu.value));
+  for (const button of filters.querySelectorAll('button')) {
+    button.addEventListener('click', () => filter(button.dataset.group!));
+  }
+  filters.hidden = false;
+</script>
+
+<style>
+  #catalog { border-top: 1px solid var(--sl-color-hairline); padding-top: 2rem; }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.75rem;
+    letter-spacing: -.04em;
+  }
+  h2 span { font: 500 0.875rem var(--sl-font-mono); color: var(--sl-color-gray-3); }
+  [role=group]:not([hidden]) {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+    margin: 1.3rem 0 1.6rem;
+  }
+  button {
+    font: 500 0.875rem/1.35 var(--sl-font);
+    padding: 0.55rem 0.8rem;
+    color: var(--sl-color-text);
+    background: transparent;
+    border: 0;
+    border-radius: 0.45rem;
+    cursor: pointer;
+  }
+  button:hover { background: var(--sl-color-gray-6); }
+  button[aria-pressed=true] { color: var(--sl-color-black); background: var(--sl-color-white); }
+  select { display: none; }
+  @media (max-width:49.99rem) {
+    button { display: none; }
+    select {
+      display: block;
+      font: inherit;
+      width: 100%;
+      padding: 0.65rem;
+      border-radius: 0.4rem;
+      border: 1px solid var(--sl-color-gray-5);
+      color: inherit;
+      background: var(--sl-color-bg);
+    }
+  }
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    margin-top: 1rem;
+  }
+  a {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.7rem;
+    padding: 1.25rem;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  a:hover, a:focus-visible { border-color: currentColor; }
+  .title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font: 600 1rem/1.4 var(--sl-font);
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+  }
+  .title :global(svg) {
+    flex-shrink: 0;
+    color: var(--sl-color-gray-3);
+    transform: rotate(-45deg);
+  }
+  a:hover .title :global(svg) { color: inherit; }
+  p {
+    color: var(--sl-color-gray-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    margin-top: 0.7rem;
+  }
+</style>

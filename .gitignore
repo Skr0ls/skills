@@ -52,3 +52,7 @@ temp/
 .tmp/
 *.tmp
 *.bak
+
+# Astro documentation site
+/site/.astro/
+/site/dist/

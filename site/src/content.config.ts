@@ -1,0 +1,84 @@
+import { execFileSync } from 'node:child_process';
+import { defineCollection } from 'astro:content';
+import { docsSchema } from '@astrojs/starlight/schema';
+import { renderMermaidSVG } from 'beautiful-mermaid';
+import { base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
+import planDemo from './plan-demo.json';
+
+function interactivePlan() {
+  // Use the pure renderer. The CLI also cleans up old plans on the user's machine.
+  const fragment = execFileSync(process.platform === 'win32' ? 'python' : 'python3', [
+    '-B', '-X', 'utf8', '-c',
+    'import json, sys, render_plan; print(render_plan.render(json.load(sys.stdin), fragment=True))',
+  ], {
+    cwd: '../skills/plan-proposal/scripts',
+    input: JSON.stringify(planDemo),
+    encoding: 'utf8',
+  });
+  return '<div class="not-content" data-pagefind-ignore>\n' + fragment + '\n</div>';
+}
+
+function siteLinks(text: string) {
+  return text
+    .replace(/\]\((?:docs\/examples\.md|examples\.md)?#try-([\w-]+)\)/g, '](' + base + 'catalog/$1/)')
+    .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
+    .replaceAll('](../README.md#', '](' + repo + '#')
+    .replace(/\]\((?:\.\.\/)?skills\/([^)]+)\)/g, (_, path) => {
+      const view = path.endsWith('/') ? 'tree' : 'blob';
+      return '](' + repo + '/' + view + '/main/skills/' + path + ')';
+    })
+    .replace('](docs/publishing.md#', '](' + repo + '/blob/main/docs/publishing.md#')
+    .replaceAll('](#install-the-plugin)', '](' + base + 'getting-started/#install-the-plugin)')
+    .replace(/\]\(#(global-installation|before-reinstalling)\)/g, '](' + base + 'installation/#$1)');
+}
+
+export const collections = {
+  docs: defineCollection({
+    schema: docsSchema(),
+    loader: {
+      name: 'portable-skills',
+      async load({ store, parseData, renderMarkdown }) {
+        store.clear();
+
+        async function page(id: string, title: string, text: string, description?: string) {
+          const body = siteLinks(text);
+          const data = await parseData({ id, data: { title, description } });
+          const rendered = await renderMarkdown(body);
+          if (id === 'getting-started') {
+            // Markdown would transform the JavaScript inside the renderer's HTML.
+            const marker = '<div id="import-demo"></div>';
+            if (!rendered.html.includes(marker)) throw new Error('Missing plan preview in the README');
+            rendered.html = rendered.html.replace(marker, interactivePlan);
+          }
+          store.set({ id, data, body, rendered });
+        }
+
+        const walkthrough = chapters.get('One task, three skills').replace(
+          /^!\[.*\]\(assets\/plan-proposal\.png\)$/m, '<div id="import-demo"></div>');
+        await page('getting-started', 'Quick start', chapters.get('Quick start') +
+          '\n\n## One task, three skills\n\n' + walkthrough);
+        await page('installation', 'Installation options', chapters.get('Installation options'));
+        await page('updating', 'Updating', chapters.get('Updating'));
+
+        const guide = workflow.replace(/^# .*\n/, '').replace(/`{3}mermaid\n([\s\S]*?)`{3}/g, (_, source) =>
+          '<div class="diagram" role="img" aria-label="Delivery order for the role change API and its clients">' +
+          renderMermaidSVG(source, { bg: 'var(--sl-color-bg)', fg: 'var(--sl-color-text)', transparent: true }) + '</div>');
+        const team = 'Carry one decision through delivery';
+        await page('workflows', 'How to combine skills', guide + '\n\n## ' + team + '\n\n' + examples.get(team));
+
+        for (const { skills } of groups) {
+          for (const { name, summary } of skills) {
+            const demo = name === 'plan-proposal'
+              ? '[Try the interactive import plan](' + base + 'getting-started/#plan-proposal)'
+              : '';
+            const install = '```sh\nnpx skills add Skr0ls/skills/skills --skill ' + name + '\n```';
+            await page('catalog/' + name, name, [
+              summary, demo, '## Example', examples.get('Try ' + name), '## Install this skill', install,
+              '[Full plugin](' + base + 'getting-started/) · [Skill instructions](' + repo + '/blob/main/skills/' + name + '/SKILL.md)',
+            ].join('\n\n'), summary);
+          }
+        }
+      },
+    },
+  }),
+};
