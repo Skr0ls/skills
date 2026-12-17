@@ -285,3 +285,19 @@ Give your agent the [test-writer directory](../skills/test-writer/), the code un
 > Add regression tests for batch retries. A retry must return the original row count even if the input changes. Subscribers should receive exactly one notification across both attempts.
 
 The agent checks existing coverage, writes focused tests using the project's tools, and reports what it ran. If the current code violates the contract, the agent keeps the failing regression test and explains the failure. Ask for a draft to leave files untouched. For a report on missing checks, use [test-gap-analysis](#try-test-gap-analysis).
+
+## Try work-item-writer
+
+Give your agent the [work-item-writer directory](../skills/work-item-writer/) and the agreed outcome. Include a ticket link, key, or path if you have one.
+
+> Draft an issue in chat. After a CSV import times out, a manual retry with the same import ID must return the original row count and send no second notification. Automatic retries are out of scope.
+
+The agent returns a title and body you can paste. The draft uses the project's template when available. It leaves publication and the [PR breakdown](#try-task-decomposition) for separate requests.
+
+> File that issue where this project tracks bugs.
+
+The agent checks project guidance and existing tickets before creating one. If the destination is unclear, it asks where to file it. A repository can use a separate tracker or keep its backlog in files.
+
+> Update the retry ticket's acceptance criteria. Clarify that uploading the same CSV under a new ID starts a separate import. Keep everything else intact.
+
+If several tickets match, the agent asks which one to edit. After a verified change, it returns the link or path. If access is unavailable, you get the proposed text and the reason it could not be applied.
