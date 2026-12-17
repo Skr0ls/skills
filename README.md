@@ -98,6 +98,8 @@ For a different machine without access to the checkout, ask for a portable hando
 
 </details>
 
+For a team example, see [how to carry a decision through delivery](docs/examples.md#carry-one-decision-through-delivery) when the ticket belongs to someone else and the next developer uses another machine.
+
 The interactive plan renderer and handoff helpers use Python 3.10+ and the standard library. The plan renderer can optionally use a local Mermaid CLI (`mmdc`) to embed SVG diagrams. The skills also support text-only output.
 
 ## Skill catalog
