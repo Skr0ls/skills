@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 27 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 28 skills work across languages and frameworks.
 
 [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -127,6 +127,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | Skill | Use it to | Example |
 | --- | --- | --- |
 | [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, and code that is hard to follow. | [Try it](docs/examples.md#try-code-review) |
+| [backward-compatibility-audit](skills/backward-compatibility-audit/SKILL.md) | Check whether older clients, scripts, or saved data still work with a changed implementation. | [Try it](docs/examples.md#try-backward-compatibility-audit) |
 | [review-triage](skills/review-triage/SKILL.md) | Check existing review comments against the code and decide which fixes are justified. | [Try it](docs/examples.md#try-review-triage) |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. | [Try it](docs/examples.md#try-implementation-verification) |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. | [Try it](docs/examples.md#try-test-gap-analysis) |
