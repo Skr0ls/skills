@@ -30,6 +30,23 @@ Give your agent the [architecture-discovery directory](../skills/architecture-di
 
 The agent maps responsibilities and follows the operation from its entry point to the result. It cites the relevant files and identifies any steps that depend on configuration or systems it cannot inspect. The project stays unchanged.
 
+## Try behavior-specification
+
+Give your agent the [behavior-specification directory](../skills/behavior-specification/) and the rules you want to check. Ask for examples, a decision table, or a diagram.
+
+> Show me a decision table before we implement top-ups. Below 10 credits a financial hold stays in place. At 10 or more, clear it and restore access if it is the only hold. An administrative hold always blocks access and survives a top-up. Both holds can coexist.
+
+| Case | Holds before top-up | Balance after | Holds remaining | Access |
+| --- | --- | --- | --- | --- |
+| A | Financial | 9 | Financial | Blocked |
+| B | Financial | 10 | None | Restored |
+| C | Administrative | 10 | Administrative | Blocked |
+| D | Both | 10 | Administrative remains. Financial hold undecided. | Blocked |
+
+> In D, should the top-up clear the financial hold even though the administrative hold still blocks access?
+
+The agent keeps the known outcome visible while you decide the missing rule. The examples stay in chat. Ask for [test-writer](#try-test-writer) to turn agreed cases into automated tests or [tdd](#try-tdd) to implement them test-first.
+
 ## Try change-impact-analysis
 
 Give your agent the [change-impact-analysis directory](../skills/change-impact-analysis/), the project, and the behavior you want to change. Mention any guarantees you need to keep.

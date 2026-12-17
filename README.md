@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 24 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 25 skills work across languages and frameworks.
 
 [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -109,6 +109,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [idea-validation](skills/idea-validation/SKILL.md) | Decide whether an idea warrants investment and identify the cheapest test that could change the decision. | [Try it](docs/examples.md#try-idea-validation) |
 | [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. | [Try it](docs/examples.md#try-architecture-discovery) |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
+| [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
 | [task-decomposition](skills/task-decomposition/SKILL.md) | Break an agreed change into small, independently reviewable PRs and identify what can run in parallel. | [Try it](docs/examples.md#try-task-decomposition) |

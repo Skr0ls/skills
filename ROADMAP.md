@@ -33,19 +33,15 @@ The smallest useful PR has a clear review question, an observable check, and a s
 
 ## Next skills to test
 
-### 1. `behavior-specification`
-
-Turn complex business rules into examples, a decision table, or a state diagram for human validation. Try a suspended account with two possible reasons for suspension. Check whether a top-up restores access only in the agreed cases. Keep open questions visible and avoid creating a second requirements file.
-
-### 2. `assumption-check`
+### 1. `assumption-check`
 
 Find decisions that depend on unsupported claims. Separate verified facts, assumptions, and unknowns. For each consequential assumption, name the evidence that would settle it and what changes if it fails. Try a retry plan that assumes the receiving service deduplicates requests. Compare with [idea-validation](skills/idea-validation/SKILL.md) and [grill-me](skills/grill-me/SKILL.md).
 
-### 3. `issue-writer`
+### 2. `issue-writer`
 
 Draft a tracker-independent work item with the agreed outcome, constraints, exclusions, and observable acceptance criteria. Leave PR boundaries and local delivery rules out. Compare the draft with the project's existing template before adding a skill.
 
-### 4. `backward-compatibility-audit`
+### 3. `backward-compatibility-audit`
 
 Run an old consumer against a changed API, CLI, data format, or default behavior. Compare with the pre-change analysis in [change-impact-analysis](skills/change-impact-analysis/SKILL.md).
 
@@ -78,6 +74,7 @@ Run an old consumer against a changed API, CLI, data format, or default behavior
 
 ## Field checks
 
+- Try [behavior-specification](docs/examples.md#try-behavior-specification) on overlapping business rules. Change one decision and verify that the agent updates only the affected cases and carries the agreed examples into a test-first task without inventing policy.
 - Try [review-triage](docs/examples.md#try-review-triage) on a PR with several revisions. Compare its verdicts with a maintainer's assessment. Check that it distinguishes stale comments from unsupported claims and rejects risky fixes even when the defect is real.
 - Try [tdd](docs/examples.md#try-tdd) on a real business rule selected by project instructions. Verify that each new behavior fails for the expected reason before its fix and that requested review pauses occur before production edits. A passing final suite alone cannot establish the sequence.
 - Compare [task-decomposition](skills/task-decomposition/SKILL.md) with a plain request on a small fix and a shared contract change. Check for unsafe intermediate states, competing edits, unnecessary PRs, and missed review pauses. Revisit the split if implementation reveals a new responsibility or risk.
