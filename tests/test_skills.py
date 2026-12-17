@@ -1,4 +1,5 @@
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -39,6 +40,28 @@ class PluginTests(unittest.TestCase):
                 marketplace = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(marketplace["name"], "skr0ls")
                 self.assertIn(codex["name"], [p["name"] for p in marketplace["plugins"]])
+
+
+class CatalogTests(unittest.TestCase):
+    def test_portable_skills_match_catalog_and_examples(self) -> None:
+        names = [entry.parent.name for entry in (ROOT / "skills").glob("*/SKILL.md")]
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        catalog = readme.partition("## Skill catalog\n")[2].partition("\n## ")[0]
+        rows = re.findall(r"^\|\s*\[([^]]+)\]\(([^)]+)\).*\[Try it\]\(([^)]+)\)", catalog, re.M)
+
+        self.assertRegex(readme.partition("\n## ")[0], rf"\b{len(names)} skills\b")
+        self.assertCountEqual(rows, [
+            (name, f"skills/{name}/SKILL.md", f"docs/examples.md#try-{name}") for name in names
+        ])
+
+        examples = (ROOT / "docs/examples.md").read_text(encoding="utf-8")
+        headings = re.findall(r"^## Try (.+)$", examples, re.M)
+        self.assertCountEqual(headings, names)
+        for name in names:
+            with self.subTest(skill=name):
+                section = examples.partition(f"## Try {name}\n")[2].partition("\n## ")[0]
+                self.assertRegex(section, rf"\]\(\.\./skills/{name}/(?:SKILL\.md)?\)")
+                self.assertRegex(section, r"(?m)^> \S")
 
 
 class MaintainerSkillTests(unittest.TestCase):

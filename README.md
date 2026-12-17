@@ -298,6 +298,8 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
+For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
+
 ### Check your work
 
 ```sh
@@ -305,7 +307,7 @@ python scripts/validate_skills.py
 python -m unittest discover
 ```
 
-The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The unit tests exercise the authoring tools and handoff helpers.
+The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The tests also compare portable skills with the README count, catalog links, and usage examples.
 
 For plugin changes, follow the [release and directory checks](docs/publishing.md).
 
