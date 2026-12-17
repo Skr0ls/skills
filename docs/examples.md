@@ -102,6 +102,8 @@ Give your agent access to the [commit-split directory](../skills/commit-split/) 
 
 > How would you split these changes into reviewable commits? The README contains edits for two different tasks.
 
+The agent groups edits by purpose and suggests PR boundaries when groups can ship independently. Several commits may belong in one PR. The plan leaves Git untouched.
+
 To create local commits, say which changes to include or leave alone.
 
 > Split the changes into logical commits and commit them. Keep each fix with its tests. Leave my staged notes untouched.

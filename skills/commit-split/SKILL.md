@@ -20,7 +20,8 @@ description: >-
 
 1. Assign each in-scope change to one purpose. Keep behavior, its regression tests, and directly related documentation together. Separate independent fixes, mechanical changes, and unrelated documentation even when they share a file.
 2. Order groups by dependency. Combine groups when separating them would break an intermediate revision. One coherent commit is a valid result. Avoid artificial splits by file type.
-3. Give each group a proposed subject in the repository's style, paths or specific hunks, and a relevant check. Account for all remaining changes. Stop here for a plan.
+3. Give each group a proposed subject in the repository's style, paths or specific hunks, and a relevant check. Account for all remaining changes.
+4. If the groups answer distinct review questions, suggest which commits could form separate PRs and in what order. Check that each proposed merge can stand alone with its tests and safeguards. Keep dependent commits in one PR when an intermediate release would be unsafe. Skip routine one-PR advice. Stop here for a plan.
 
 ## Create and verify each requested commit
 
@@ -31,4 +32,4 @@ description: >-
 
 # Output
 
-For a plan, list the ordered groups, subjects, checks, and exclusions. For execution, report actual short hashes and subjects, checks run or skipped, and anything left staged, unstaged, or untracked. Never claim a clean tree without checking it.
+For a plan, list the ordered groups, subjects, checks, and exclusions. For execution, report actual short hashes and subjects, checks run or skipped, and anything left staged, unstaged, or untracked. Never claim a clean tree without checking it. Identify optional PR boundaries by group or hash. Do not create branches or PRs.
