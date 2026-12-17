@@ -134,6 +134,14 @@ Give your agent the [dead-code-audit directory](../skills/dead-code-audit/) and 
 
 The agent checks entry points outside the module, including commands in skill instructions. It cites evidence for each removal candidate and lists unresolved uses separately. The audit leaves files untouched.
 
+## Try decision-reassessment
+
+Give your agent the [decision-reassessment directory](../skills/decision-reassessment/), the original decision, and the evidence that prompted another look.
+
+> ADR-7 says to revisit the in-process queue after three consecutive weeks with p95 wait above two seconds. Our last three weekly figures are 2.3, 2.1, and 2.4 seconds. Should we switch to a broker?
+
+The agent checks that the measurements are comparable and identifies which assumptions changed. Here the threshold warrants a review. A switch still needs evidence that the broker improves the wait enough to justify migration. The existing record stays intact. Use [adr-writer](#try-adr-writer) once a replacement has been accepted.
+
 ## Try dependency-audit
 
 Give your agent the [dependency-audit directory](../skills/dependency-audit/) and point it to a package, workspace, or repository.
