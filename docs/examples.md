@@ -171,6 +171,16 @@ Give your agent the [dependency-boundary-audit directory](../skills/dependency-b
 
 Suppose the test checks `billing/*.py`. A direct import of `orders.internal` in `billing/jobs/retry.py` violates the rule and falls outside the scan. A call through `orders.api` remains allowed even if that API calls the same implementation. The agent reports both paths and suggests extending the existing check to nested modules. It leaves the test unchanged.
 
+## Try docs-audit
+
+Give your agent the [docs-audit directory](../skills/docs-audit/), the documentation, and the project revision it describes.
+
+> Audit our export and import guides. Can a hosted operator follow them end to end? Which parts could we stop maintaining?
+
+Suppose the export guide recommends the default format. Hosted exports default to JSON, local exports default to CSV, and the importer accepts only CSV. Expect **Update** for the hosted instructions with both sources cited. A historical decision about local exports can stay intact.
+
+If the guide manually copies an option table from a generated reference, expect **Consolidate** when readers can reach that reference. An offline checklist may need its own warning before an irreversible step. Expect **Keep** for that warning. The agent reports recommendations in chat and leaves files untouched.
+
 ## Try docs-writer
 
 Give your agent the [docs-writer directory](../skills/docs-writer/), the project, and the change to document.
