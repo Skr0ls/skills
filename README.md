@@ -76,6 +76,8 @@ Paste the returned line into a new chat with access to the same checkout. Your a
 Resume from /path/to/csv-demo/.ai/handoffs/csv-retries.md
 ```
 
+For a different machine without access to the checkout, ask for a portable handoff. The agent gives you the brief in chat and identifies local changes that need a separate transfer.
+
 <details>
 <summary>Read the sample handoff</summary>
 
@@ -160,7 +162,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | Skill | Use it to | Example |
 | --- | --- | --- |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. | [Try it](docs/examples.md#try-commit-split) |
-| [context-handoff](skills/context-handoff/SKILL.md) | Save the state of one task for another chat, agent, or teammate. | [Try it](docs/examples.md#try-context-handoff) |
+| [context-handoff](skills/context-handoff/SKILL.md) | Pass the state of one task to another chat, agent, or teammate across checkouts or machines. | [Try it](docs/examples.md#try-context-handoff) |
 
 ## Installation options
 

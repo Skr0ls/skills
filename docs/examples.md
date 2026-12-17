@@ -122,7 +122,11 @@ The helper saves and verifies a Markdown file under `.ai/handoffs/` in the targe
 Resume from /absolute/path/to/.ai/handoffs/payment-refactoring.md
 ```
 
-Reusing a topic creates a numbered file and the prompt includes its actual path. Ask for chat-only output to skip the write. If the recipient cannot access the checkout, share the file and any relevant local changes separately.
+Reusing a topic creates a numbered file and the prompt includes its actual path. Ask for chat-only output to skip the write.
+
+> The next developer has the repository on another machine and read access to the tracker. They cannot see my private plan. Prepare a handoff for them.
+
+Expect a portable brief in chat. It names the source version, decisions, checks, and any unpublished edits that still need to travel. Ask for a transfer file if preferred. The agent does not upload it or grant access.
 
 The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
 
