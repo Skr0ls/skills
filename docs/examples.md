@@ -146,6 +146,8 @@ Give your agent access to the [grill-me directory](../skills/grill-me/) so it ca
 
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
+If a reply can be lost after the write, the agent can sketch that sequence in chat and ask how to distinguish a retry from an intentional second import.
+
 The agent checks the existing flow, asks about the most consequential open decision, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
 
 ## Try idea-validation
