@@ -9,6 +9,22 @@ Start with [the catalog](README.md) and [the authoring rules](AGENTS.md). A port
 
 Report security issues [privately](SECURITY.md).
 
+## Preview the documentation site
+
+The [Astro and Starlight site](site/) reads the catalog and setup instructions from the README, the [examples](docs/examples.md), and the [workflow guide](docs/workflow.md). Keep the catalog rows and the matching `## Try <skill-name>` headings in sync with `skills/`. The build checks that all three lists match.
+
+Run these commands from the repository root with Node.js 24, npm, and Python 3.10+ (`python3` on macOS and Linux, `python` on Windows). The build uses the skill's Python renderer for the [interactive example](site/src/plan-demo.json).
+
+```sh
+npm --prefix site ci
+npm --prefix site run build
+npm --prefix site run preview
+```
+
+Open [the local catalog](http://127.0.0.1:4321/skills/). Use the built preview to check search. For layout changes, run `npm --prefix site run dev` and restart it after changing Markdown outside `site/`.
+
+Pull requests and pushes to `main` build the site. To publish, select **GitHub Actions** as the source in **Settings → Pages**, then run [Documentation site](.github/workflows/site.yml) manually on `main`. Only `site/dist/` is deployed.
+
 ## Commit messages
 
 Use Conventional Commits with a short English imperative subject. Use `type(scope): description` and omit the scope when it adds no context. Use `skills` for a new skill and the skill name for changes to an existing one.
