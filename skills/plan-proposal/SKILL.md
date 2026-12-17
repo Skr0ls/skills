@@ -15,7 +15,8 @@ Keep the project unchanged. Only create a private presentation outside the proje
 
 1. Read the goal, constraints, and relevant project files. Settle factual questions from evidence. For an agreed design summary, go straight to the output using the actual choices. Ask one blocking question only if the answer would change the entire proposal.
 2. Cover the plan in one short round of independent decisions, usually two to five. Lead with the most consequential choice. Look beyond the obvious blocker for choices about scope, failure handling and verification that would still matter whichever way it goes. Hold back dependent choices. Omit settled requirements and routine steps.
-3. Give each decision a stable positive number and a neutral question as its heading. Label the recommendation A and explain its benefit and cost in at most two sentences. Offer one to three distinct, realistic alternatives (B–D), each with a consequence in one sentence. Never pad the list. Keep material risks and assumptions visible.
+3. Compare options under the same conditions. Exclude any option that already violates a hard requirement. Mark missing evidence as unknown. Rank viable options by the user's priorities. If the choice could change, explain what would beat the recommendation under those same priorities (e.g. cost less than the current pick while meeting the latency limit).
+4. If fewer than two viable options remain, explain the constraint or blocking check in chat without offering a coded choice. Otherwise give each decision a stable positive number and a neutral question as its heading. Label the recommendation A and explain its benefit and cost in at most two sentences. Keep material risks and assumptions visible. Offer one to three distinct, realistic alternatives (B–D), each with a consequence in one sentence. Never pad the list.
 
 ## Illustrate a decision
 
