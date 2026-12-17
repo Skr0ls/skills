@@ -37,7 +37,7 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 
 ## Documentation and guides
 
-- **Next skill — `domain-glossary`.** Agree on terms within each business context. Collect examples and conflicting uses from tickets, conversations, and code. Ask a domain expert to settle ambiguous meanings before adopting them. Test with two contexts that use the same word differently.
+- **Domain language.** Use [domain-glossary](docs/examples.md#try-domain-glossary) when teams use the same word differently or disagree about synonyms. Resolve ambiguity with a domain expert before recording a disputed meaning.
 - **Workflow guide.** After reviewing the diagram, illustrate a small fix, a feature spanning PRs, and work in an existing codebase. Show where a person makes a decision and which steps can be skipped. Keep every skill usable on its own.
 - **Documentation scope.** Capture knowledge readers would struggle to recover from code, such as a business exception, a cross-service failure path, or a recovery procedure. Prefer an existing guide, a short example, a decision table, or a diagram. Keep generated reference material in its existing source.
 
@@ -65,6 +65,7 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 
 ## Field checks
 
+- Try [domain-glossary](docs/examples.md#try-domain-glossary) with two teams that share a term. Check that a correction in one context preserves the other team's usage and that an internal alias never becomes an agreed name on its own.
 - Try [docs-writer](docs/examples.md#try-docs-writer) on a changed user procedure and an internal refactor. Verify that a reader can follow the revised example and that the refactor produces no documentation churn.
 - Compare [plan-proposal](docs/examples.md#try-plan-proposal) and [grill-me](docs/examples.md#try-grill-me) on the same retry scenario. Check whether a Mermaid diagram helps a reviewer spot the risky step and whether the plain text fallback remains clear.
 - Check [code-review](docs/examples.md#try-code-review) and [commit-split](docs/examples.md#try-commit-split) on mixed changes and a large cohesive patch. Compare suggested PR boundaries with the actual review effort.
