@@ -25,17 +25,13 @@ For each candidate, collect a real request, a similar request it should skip, an
 
 ## Human review throughout delivery
 
-Keep the outcome and acceptance criteria in the original work item, whether it lives in an issue tracker, a spec, or a conversation. Keep review rules in the project's contribution guide. Use a short-lived diagram, example, or decision table when it helps someone challenge the design. Preserve lasting rationale in an ADR when warranted.
+Keep the outcome and acceptance criteria in the original work item, whether it lives in an issue tracker, a spec, or a conversation. Start without technical details when the outcome is already clear. Record agreed design and delivery decisions where the intended readers can access them, respecting ownership and visibility. Keep mandatory constraints distinguishable from replaceable implementation choices.
+
+At delivery, compare the integrated behavior with the applicable requirements and public guidance. Update affected instructions. Preserve historical rationale in ADRs and record a successor only when a lasting decision changes.
 
 Use [task-decomposition](docs/examples.md#try-task-decomposition) once the direction is agreed. Let the reviewer approve the solution and the delivery order separately when either decision matters. Skip redundant planning for a small fix. A single work item can span several PRs, and several tasks can share one PR. Create child tickets only for independently tracked outcomes.
 
 The smallest useful PR has a clear review question, an observable check, and a safe stopping point after merge. Keep behavior and its tests together. Try a target of 300 changed lines and 10 files, reconsidering the split above 500 lines or 15 files. Local conventions take precedence. Calibrate these guidelines against real review effort, including small changes with high risk.
-
-## Improvements to existing skills
-
-- Try Mermaid or PlantUML diagrams in `plan-proposal` and `grill-me` when a sequence or state transition makes a decision easier to inspect. Pair ambiguous branches with concrete examples.
-- Check a work item across multiple PRs with `implementation-verification`. Trace each acceptance criterion to evidence in the integrated result.
-- Teach `code-review` to flag unrelated responsibilities and explain the actual review difficulty. Let `commit-split` flag potential PR boundaries while preserving its focus on existing edits.
 
 ## Other candidates and possible extensions
 
@@ -44,9 +40,7 @@ The smallest useful PR has a clear review question, an observable check, and a s
 | `scope-creep-audit` | Trace extra behavior in a completed change to the original request. Check whether [implementation-verification](skills/implementation-verification/SKILL.md) already distinguishes necessary work from unrelated additions. |
 | `solution-comparison` | Evaluate viable options against the same constraints before picking a favorite. Check whether [plan-proposal](skills/plan-proposal/SKILL.md) gives alternatives a fair comparison. |
 | `reproduction-first` | Capture the smallest failing case before attempting a fix. Try this as a first step in [root-cause-analysis](skills/root-cause-analysis/SKILL.md). |
-| `decision-reassessment` | Recheck the assumptions behind an accepted decision against current constraints. Explain whether to keep or revisit it before asking [adr-writer](skills/adr-writer/SKILL.md) to record a new decision. |
 | `debug-instrumentation` | Identify the smallest temporary observation that distinguishes competing explanations and how to remove it. Try extending [root-cause-analysis](skills/root-cause-analysis/SKILL.md) first. |
-| `dependency-boundary-audit` | Verify a suspected boundary violation against documented decisions and actual dependencies mapped by [architecture-discovery](skills/architecture-discovery/SKILL.md). |
 | `release-readiness` | Check whether a release has unresolved blockers across checks, compatibility, migrations, artifacts, and rollback. Compare with a project-specific release checklist. |
 
 ## Deferred candidates
@@ -57,11 +51,17 @@ The smallest useful PR has a clear review question, an observable check, and a s
 | `context-budget` | When we can measure both context savings and missed evidence across agents. |
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](docs/examples.md#try-commit-split). |
 | `convention-check` | When [code-review](docs/examples.md#try-code-review) repeatedly misses explicit project conventions. |
+| `design-brief` | When fresh implementers repeatedly fail to recover agreed decisions across sources, even with an accessible plan and handoff. |
 
 ## Field checks
 
+- Compare [plan-proposal](docs/examples.md#try-plan-proposal) and [grill-me](docs/examples.md#try-grill-me) on the same retry scenario. Check whether a Mermaid diagram helps a reviewer spot the risky step and whether the plain text fallback remains clear.
+- Check [code-review](docs/examples.md#try-code-review) and [commit-split](docs/examples.md#try-commit-split) on mixed changes and a large cohesive patch. Compare suggested PR boundaries with the actual review effort.
+- Verify one work item across several PRs with [implementation-verification](docs/examples.md#try-implementation-verification). Include a reverted change and a mismatch between components that pass in isolation.
+- Try [decision-reassessment](docs/examples.md#try-decision-reassessment) on an existing ADR with new measurements. Check whether it preserves unaffected decisions.
+- Test [dependency-boundary-audit](docs/examples.md#try-dependency-boundary-audit) on a project with architecture tests. Check whether it finds unscanned dependencies, honors exceptions, and avoids duplicating effective checks.
 - Compare [backward-compatibility-audit](docs/examples.md#try-backward-compatibility-audit) on a real release with the predictions from [change-impact-analysis](skills/change-impact-analysis/SKILL.md). Replay an unchanged client and check for silent changes in defaults. Record which upgrade and rollback paths were actually tested.
-- Try [work-item-writer](docs/examples.md#try-work-item-writer) in projects with different trackers. Check destination discovery, handling of ambiguous matches, preservation of unrelated edits, and verification after a write. Compare a draft with the project's own template.
+- Try [work-item-writer](docs/examples.md#try-work-item-writer) in projects with different trackers. Start from acceptance criteria alone, then add a design after another contributor has started work. Check destination discovery, handling of conflicts, preservation of unrelated edits, and verification after a write.
 - Try [assumption-check](docs/examples.md#try-assumption-check) on a real integration decision. Compare with a plain request. Check whether the agent distinguishes client tests from provider guarantees and changes its conclusion when given new evidence.
 - Try [behavior-specification](docs/examples.md#try-behavior-specification) on overlapping business rules. Change one decision and verify that the agent updates only the affected cases and carries the agreed examples into a test-first task without inventing policy.
 - Try [review-triage](docs/examples.md#try-review-triage) on a PR with several revisions. Compare its verdicts with a maintainer's assessment. Check that it distinguishes stale comments from unsupported claims and rejects risky fixes even when the defect is real.

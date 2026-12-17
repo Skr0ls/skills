@@ -2,6 +2,15 @@
 
 Choose a skill in the [catalog](../README.md#skill-catalog) to jump to its example. Each section links to the instructions and resources for that skill.
 
+## Carry one decision through delivery
+
+Suppose a team lead owns a ticket about restoring access after a top-up. Developers may comment on it. Use only the steps you need.
+
+1. Use [behavior-specification](#try-behavior-specification) to settle the case where two holds coexist. Ask [plan-proposal](#try-plan-proposal) for implementation choices and confirm the approach.
+2. Ask [work-item-writer](#try-work-item-writer) to post the accepted design as a comment. Keep the lead's criteria intact. Ask [task-decomposition](#try-task-decomposition) for review boundaries. The breakdown can stay in chat or go to a named destination.
+3. Before switching machines, use [context-handoff](#try-context-handoff) to identify what the next developer can retrieve and what must travel separately. A local path alone will not move the changes.
+4. If the owner raises the threshold from 10 to 15, use [implementation-verification](#try-implementation-verification) against the current ticket. Check balances of 10, 14, and 15 and the case with both holds. Recheck the user guide. A change to a threshold alone need not replace an ADR about which module evaluates holds.
+
 ## Try adr-writer
 
 Give your agent the [adr-writer directory](../skills/adr-writer/) and the source of an agreed decision, such as a design note or a decision summary from [grill-me](#try-grill-me).
