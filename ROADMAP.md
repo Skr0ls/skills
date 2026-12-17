@@ -60,13 +60,14 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](docs/examples.md#try-commit-split). |
 | `convention-check` | When [code-review](docs/examples.md#try-code-review) repeatedly misses explicit project conventions. |
 | `design-brief` | When fresh implementers repeatedly fail to recover agreed decisions across sources, even with an accessible plan and handoff. |
-| `docs-impact-analysis`, `docs-audit` | When checking which instructions a change affects or auditing existing guides requires more than the checks in `implementation-verification` and `docs-writer`. |
+| `docs-impact-analysis` | When tracing which instructions a change affects requires more than the checks in `implementation-verification`, `docs-audit`, and `docs-writer`. |
 | `runbook-writer` | When repeated operational tasks need dedicated checks for prerequisites, recovery, escalation, and safe rehearsal. |
 
 ## Field checks
 
 - Try [domain-glossary](docs/examples.md#try-domain-glossary) with two teams that share a term. Check that a correction in one context preserves the other team's usage and that an internal alias never becomes an agreed name on its own.
 - Try [docs-writer](docs/examples.md#try-docs-writer) on a changed user procedure and an internal refactor. Verify that a reader can follow the revised example and that the refactor produces no documentation churn.
+- Check [docs-audit](docs/examples.md#try-docs-audit) on separately distributed guides. Verify that consolidation preserves offline instructions, version-specific examples, and warnings readers need at the point of action.
 - Compare [plan-proposal](docs/examples.md#try-plan-proposal) and [grill-me](docs/examples.md#try-grill-me) on the same retry scenario. Check whether a Mermaid diagram helps a reviewer spot the risky step and whether the plain text fallback remains clear.
 - Check [code-review](docs/examples.md#try-code-review) and [commit-split](docs/examples.md#try-commit-split) on mixed changes and a large cohesive patch. Compare suggested PR boundaries with the actual review effort.
 - Verify one work item across several PRs with [implementation-verification](docs/examples.md#try-implementation-verification). Include a reverted change and a mismatch between components that pass in isolation.
