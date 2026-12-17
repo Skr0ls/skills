@@ -33,11 +33,7 @@ The smallest useful PR has a clear review question, an observable check, and a s
 
 ## Next skills to test
 
-### 1. `issue-writer`
-
-Draft a tracker-independent work item with the agreed outcome, constraints, exclusions, and observable acceptance criteria. Leave PR boundaries and local delivery rules out. Compare the draft with the project's existing template before adding a skill.
-
-### 2. `backward-compatibility-audit`
+### `backward-compatibility-audit`
 
 Run an old consumer against a changed API, CLI, data format, or default behavior. Compare with the pre-change analysis in [change-impact-analysis](skills/change-impact-analysis/SKILL.md).
 
@@ -70,6 +66,7 @@ Run an old consumer against a changed API, CLI, data format, or default behavior
 
 ## Field checks
 
+- Try [work-item-writer](docs/examples.md#try-work-item-writer) in projects with different trackers. Check destination discovery, handling of ambiguous matches, preservation of unrelated edits, and verification after a write. Compare a draft with the project's own template.
 - Try [assumption-check](docs/examples.md#try-assumption-check) on a real integration decision. Compare with a plain request. Check whether the agent distinguishes client tests from provider guarantees and changes its conclusion when given new evidence.
 - Try [behavior-specification](docs/examples.md#try-behavior-specification) on overlapping business rules. Change one decision and verify that the agent updates only the affected cases and carries the agreed examples into a test-first task without inventing policy.
 - Try [review-triage](docs/examples.md#try-review-triage) on a PR with several revisions. Compare its verdicts with a maintainer's assessment. Check that it distinguishes stale comments from unsupported claims and rejects risky fixes even when the defect is real.
