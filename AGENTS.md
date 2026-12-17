@@ -22,6 +22,10 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 
 Group related statements into logical steps. Use a blank line where distinct steps run together. Keep closely related statements together. When writing or reviewing code, check whether names, conditions, and control flow are easy to follow. In reviews, point out specific reading difficulties and suggest the smallest useful edit, even if you also find bugs. Skip cosmetic preferences.
 
+## Commits
+
+Use [Conventional Commits](CONTRIBUTING.md#commit-messages) for new commits in this repository. Classify changes to skill instructions by their effect on behavior.
+
 ## Verification
 
 Run the validator and unit tests from the repository root in the [Python environment described in the README](README.md#add-a-skill).

@@ -8,3 +8,14 @@ Start with [the catalog](README.md) and [the authoring rules](AGENTS.md). A port
 4. Open a pull request describing the task and the checks you ran. Include the observed responses and file changes for the two requests, with private details removed.
 
 Report security issues [privately](SECURITY.md).
+
+## Commit messages
+
+Use Conventional Commits with a short English imperative subject. Use `type(scope): description` and omit the scope when it adds no context. Use `skills` for a new skill and the skill name for changes to an existing one.
+
+- `feat(skills): add decision-reassessment`
+- `feat(plan-proposal): show sequence diagrams alongside decisions`
+- `fix(commit-split): preserve unrelated staged changes`
+- `docs(roadmap): prioritize field checks`
+
+Choose `feat` or `fix` for behavior changes even when only Markdown changes. Use `docs`, `test`, `refactor`, `perf`, `ci`, or `chore` for the corresponding work. Mark breaking changes with `!` before the colon and explain the migration in the commit body.
