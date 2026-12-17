@@ -179,6 +179,16 @@ Give your agent the [refactoring-safety directory](../skills/refactoring-safety/
 
 The agent identifies what to observe beyond the returned JSON, which checks already protect it, and which differences should stop the refactor. It leaves the checkout unchanged. Use [test-writer](#try-test-writer) to turn the plan into executable tests.
 
+## Try review-triage
+
+Give your agent the [review-triage directory](../skills/review-triage/), the review comments, and the change they refer to. Include the reviewed revision when a patch has moved on.
+
+> A reviewer says a retry can send a duplicate notification and suggests marking it sent before calling the provider. Another comment says the response lost its status field. Which comments still apply?
+
+The agent checks each claim against the current delivery path and response contract. A duplicate may be reproducible even when the proposed fix would lose a notification if the provider rejected the first attempt. Expect separate judgments on the defect and the remedy, with evidence and the smallest useful next step.
+
+The assessment stays in chat. Files and review threads remain unchanged. For a fresh review of the patch, use [code-review](#try-code-review).
+
 ## Try root-cause-analysis
 
 Give your agent the [root-cause-analysis directory](../skills/root-cause-analysis/), a failing example, and any relevant logs or working examples.
