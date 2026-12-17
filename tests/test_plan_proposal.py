@@ -1,3 +1,4 @@
+import base64
 import io
 import json
 import os
@@ -44,6 +45,63 @@ class PlanProposalTests(unittest.TestCase):
         self.assertIn("A &amp; B", page)
         self.assertIn("Best &lt;option&gt;", page)
         self.assertIn("Copy &amp; paste", page)
+
+    def test_diagram_is_local_to_its_question_and_rendering_is_opt_in(self) -> None:
+        source = "erDiagram\n  IMPORT ||--o{ ROW : contains"
+        item = dict(self.item, mermaid=source, caption='Retry "A" & wait')
+        plan = {"title": "Plan", "items": [item, dict(self.item, id=4)]}
+        with patch("subprocess.run") as run:
+            page = render(plan, fragment=True)
+            run.assert_not_called()
+            self.assertIn(source, page)
+
+            svg = b'<svg xmlns="http://www.w3.org/2000/svg"><text>Import</text></svg>'
+            run.return_value.stdout = svg
+            page = render(plan, fragment=False, mermaid=True)
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(run.call_args.kwargs["input"], source.encode())
+            self.assertIn("--no-font-embed", run.call_args.args[0])
+            self.assertIn("svg", run.call_args.args[0])
+
+        self.assertIn(f'src="data:image/svg+xml;base64,{base64.b64encode(svg).decode()}"', page)
+        self.assertNotIn("<svg", page)
+        self.assertIn('alt="Retry &quot;A&quot; &amp; wait"', page)
+        self.assertEqual(page.count("<figure>"), 1)
+        self.assertLess(page.index("</figure>"), page.index('value="3A"'))
+        self.assertIn('value="4A"', page)
+
+    def test_unavailable_renderer_and_unsafe_markup_fall_back_to_escaped_text(self) -> None:
+        state = "stateDiagram-v2\n  Pending --> Paid"
+        attack = "</pre><script>alert(1)</script>"
+        items = [dict(self.item, mermaid=state, caption="Payment"),
+                 dict(self.item, id=4, mermaid=state + attack, caption=attack)]
+        with patch("subprocess.run", side_effect=FileNotFoundError) as run, redirect_stderr(io.StringIO()) as err:
+            page = render({"title": "Plan", "items": items}, fragment=True, mermaid=True)
+
+        self.assertEqual(run.call_count, 1)
+        self.assertEqual(err.getvalue().count("shown as text"), 2)
+        self.assertIn("Pending --&gt; Paid", page)
+        self.assertNotIn(attack, page)
+        self.assertEqual(page.count("&lt;script&gt;"), 2)
+        self.assertIn('value="4B"', page)
+
+    def test_invalid_svg_and_blocked_features_keep_the_plan_usable(self) -> None:
+        source = "flowchart LR\n  Client --> API"
+        item = dict(self.item, mermaid=source, caption="Request path")
+        for output in (b"<html/>", b"<svg"):
+            with self.subTest(output=output), patch("subprocess.run") as run, redirect_stderr(io.StringIO()):
+                run.return_value.stdout = output
+                page = render({"title": "Plan", "items": [item]}, fragment=True, mermaid=True)
+                run.assert_called_once()
+                self.assertIn("Client --&gt; API", page)
+                self.assertNotIn("<img", page)
+
+        for extra in ("; click API callback", "\n%%{init: {}}%%", '\nA@{img: "file:path"}'):
+            with self.subTest(extra=extra), patch("subprocess.run") as run, redirect_stderr(io.StringIO()):
+                plan = {"title": "Plan", "items": [dict(item, mermaid=source + extra)]}
+                page = render(plan, fragment=True, mermaid=True)
+                run.assert_not_called()
+                self.assertIn('value="3B"', page)
 
     def test_all_choices_are_visible_unselected_cards_including_the_recommendation(self) -> None:
         for count in (1, 2, 3):

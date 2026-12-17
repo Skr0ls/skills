@@ -3,7 +3,8 @@ name: plan-proposal
 description: >-
   Propose an implementation plan as a short set of decisions for approval,
   with labeled recommendations and alternatives. Use for "propose a plan I can
-  approve", "show me options before coding", or "/plan-proposal". Skip
+  approve", "show me options before coding", "summarize the design we
+  just agreed on", or "/plan-proposal". Skip
   critical interviews about a proposed design, demand assessment, and
   requests to implement an already agreed plan.
 ---
@@ -12,9 +13,15 @@ description: >-
 
 Keep the project unchanged. Only create a private presentation outside the project when useful. Never start implementation from approval of a plan.
 
-1. Read the goal, constraints, and relevant project files. Settle factual questions from evidence. Ask one blocking question only if the answer would change the entire proposal.
+1. Read the goal, constraints, and relevant project files. Settle factual questions from evidence. For an agreed design summary, go straight to the output using the actual choices. Ask one blocking question only if the answer would change the entire proposal.
 2. Cover the plan in one short round of independent decisions, usually two to five. Lead with the most consequential choice. Look beyond the obvious blocker for choices about scope, failure handling and verification that would still matter whichever way it goes. Hold back dependent choices. Omit settled requirements and routine steps.
 3. Give each decision a stable positive number and a neutral question as its heading. Label the recommendation A and explain its benefit and cost in at most two sentences. Offer one to three distinct, realistic alternatives (B–D), each with a consequence in one sentence. Never pad the list. Keep material risks and assumptions visible.
+
+## Illustrate a decision
+
+When a diagram clarifies a choice, put one small Mermaid diagram beside that question. Pick the form that best exposes the trade-off, such as a flowchart for routing, a sequence for timing, a state diagram for transitions, or an ER diagram for ownership. Caption the consequence and label what you show as current behavior, a hypothetical failure, or a proposed option with its code. Check the arrows against a concrete example and revise the diagram if the decision changes. Skip diagrams for obvious choices.
+
+For chat, use a Mermaid fence or plain arrows if diagrams cannot display. Never upload project data to a rendering service.
 
 ## Present the round
 
@@ -41,6 +48,14 @@ Run from the skill directory or use the script's absolute path. Translate all te
 {"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
 ```
 
+For an illustrated question, add these fields to that item. Use only plain diagram source you composed and checked, without external resources, links, markup, styles, or directives.
+
+```json
+{"caption":"A lost reply can trigger a second import.","mermaid":"sequenceDiagram\n  Client->>API: Import\n  API->>DB: Commit\n  API--xClient: Reply lost\n  Client->>API: Retry"}
+```
+
+Add `--mermaid` to the chosen command when a trusted local `mmdc` is available and permitted. This embeds a self-contained SVG image. Otherwise the page shows the caption and escaped source. Keep that fallback on a diagram warning. Never install a renderer for a plan.
+
 Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
 
 Use an explicit new path only for a requested copy or host attachment. The renderer leaves explicit paths alone during cleanup. Each successful render removes managed temporary pages older than seven days. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
@@ -60,4 +75,8 @@ Use an explicit new path only for a requested copy or host attachment. The rende
 
 # Output
 
-End each open round with the choices awaiting approval. When the user stops or all decisions are settled, summarize the agreed flow, remaining blockers, the first implementation step, and an observable check. Keep the summary in chat. Separate unconfirmed proposals from agreed work.
+End each open round with the choices awaiting approval. When the user stops, asks for a summary, or settles the decisions, give a compact technical design in chat. Keep a simple choice to a sentence.
+
+- Identify the task and source revision when known. Express confirmed choices in words, including custom answers and later corrections. Separate required guarantees from the chosen mechanism and explain the decisive trade-off.
+- For a complex flow, keep the useful diagram in editable form. Redraw it for the accepted path, including the relevant failure case. Check that the diagram and prose agree. Omit rejected branches, temporary page links, and option codes.
+- List remaining blockers separately. Give the first safe implementation step and an observable check. The summary alone authorizes neither publication nor implementation.
