@@ -259,7 +259,7 @@ Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the 
 
 Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
-Ask for a diagram beside the relevant choices. A flowchart can compare routing paths, a sequence diagram can show a lost reply, and an ER diagram can explain ownership. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds an SVG image in the page. The viewer needs no Mermaid library or external service. If a diagram cannot render, its caption and source remain visible.
+Ask for a diagram beside the relevant choices. For this update, a flowchart could show what happens when one agent's copy has local edits. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds an SVG image in the page. The viewer needs no Mermaid library or external service. If a diagram cannot render, its caption and source remain visible.
 
 Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
 
@@ -278,9 +278,9 @@ To delete **all** managed browser pages across projects, including recent ones, 
 
 Remote sessions without interactive chat use a downloadable file or labeled choices in chat. Ask for chat only to skip both the file and browser. Approval leaves the project unchanged.
 
-> Summarize our agreed design with the final retry sequence. Keep my custom answer for question 3.
+> Summarize the update plan for both agents. Keep my side-by-side installation proposal for question 3 and leave question 2 open.
 
-The summary names the chosen behavior and mechanism without relying on option codes. The editable diagram shows the agreed path. Open questions stay separate. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
+The summary explains how the proposed update preserves local edits and keeps the previous version available. It identifies the unresolved choice separately. If you requested a diagram, it shows the proposed flow in editable form. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
 
 ## Try readme-audit
 
