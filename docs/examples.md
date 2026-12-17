@@ -30,6 +30,22 @@ Give your agent the [architecture-discovery directory](../skills/architecture-di
 
 The agent maps responsibilities and follows the operation from its entry point to the result. It cites the relevant files and identifies any steps that depend on configuration or systems it cannot inspect. The project stays unchanged.
 
+## Try assumption-check
+
+Give your agent the [assumption-check directory](../skills/assumption-check/), the decision you are considering, and any evidence behind it.
+
+> Our client reuses the report ID and the retry test passes. Can we safely retry for 30 minutes after a timeout? Separate facts from assumptions.
+
+Suppose the test uses an in-memory fake. The provider treats IDs as new ten minutes after completion and says nothing about requests still in progress.
+
+| Claim | Assessment | What changes |
+| --- | --- | --- |
+| The client sends the same ID for the same job. | Supported by the request builder. | Keep reusing the ID. |
+| A completed request is protected for 30 minutes. | Contradicted by the ten-minute limit. | A retry 11 minutes after completion can deliver a second report. |
+| Retrying while the first request is running is safe. | Unverified. The test only covers sequential calls. | Check the provider's concurrent request guarantee before relying on even a shorter retry window. |
+
+The agent reports the evidence in chat. For an interactive challenge to the plan, use [grill-me](#try-grill-me). To decide whether the feature is worth building, use [idea-validation](#try-idea-validation).
+
 ## Try behavior-specification
 
 Give your agent the [behavior-specification directory](../skills/behavior-specification/) and the rules you want to check. Ask for examples, a decision table, or a diagram.
