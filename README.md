@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 30 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 31 skills work across languages and frameworks.
 
 [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -149,11 +149,12 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [dead-code-audit](skills/dead-code-audit/SKILL.md) | Find unreachable code and distinguish removal candidates from unresolved uses. | [Try it](docs/examples.md#try-dead-code-audit) |
 | [dependency-audit](skills/dependency-audit/SKILL.md) | Find unused or overlapping packages and check the risks of removing or moving them. | [Try it](docs/examples.md#try-dependency-audit) |
 
-### Document decisions and project rules
+### Write project documentation
 
 | Skill | Use it to | Example |
 | --- | --- | --- |
 | [adr-writer](skills/adr-writer/SKILL.md) | Record one accepted architectural decision, why it was chosen, and its consequences. | [Try it](docs/examples.md#try-adr-writer) |
+| [docs-writer](skills/docs-writer/SKILL.md) | Write a guide for a specific reader or update instructions affected by a change. | [Try it](docs/examples.md#try-docs-writer) |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. | [Try it](docs/examples.md#try-readme-writer) |
 | [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. | [Try it](docs/examples.md#try-readme-audit) |
 | [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, or review AGENTS.md with verified project facts and rules you choose. | [Try it](docs/examples.md#try-agents-md-writer) |

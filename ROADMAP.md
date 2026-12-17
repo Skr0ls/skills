@@ -27,11 +27,19 @@ For each candidate, collect a real request, a similar request it should skip, an
 
 Keep the outcome and acceptance criteria in the original work item, whether it lives in an issue tracker, a spec, or a conversation. Start without technical details when the outcome is already clear. Record agreed design and delivery decisions where the intended readers can access them, respecting ownership and visibility. Keep mandatory constraints distinguishable from replaceable implementation choices.
 
-At delivery, compare the integrated behavior with the applicable requirements and public guidance. Update affected instructions. Preserve historical rationale in ADRs and record a successor only when a lasting decision changes.
-
 Use [task-decomposition](docs/examples.md#try-task-decomposition) once the direction is agreed. Let the reviewer approve the solution and the delivery order separately when either decision matters. Skip redundant planning for a small fix. A single work item can span several PRs, and several tasks can share one PR. Create child tickets only for independently tracked outcomes.
 
 The smallest useful PR has a clear review question, an observable check, and a safe stopping point after merge. Keep behavior and its tests together. Try a target of 300 changed lines and 10 files, reconsidering the split above 500 lines or 15 files. Local conventions take precedence. Calibrate these guidelines against real review effort, including small changes with high risk.
+
+Keep [TDD](docs/examples.md#try-tdd) optional. Use it when the user, agreed task, or project rules call for test-first work. Either way, check the changed behavior and review the code and tests together.
+
+At delivery, use [implementation-verification](docs/examples.md#try-implementation-verification) to compare the integrated result with the applicable requirements and flag stale guidance. When asked to update it, use [docs-writer](docs/examples.md#try-docs-writer) for the affected readers. Preserve historical rationale in ADRs and record a successor only when a lasting decision changes.
+
+## Documentation and guides
+
+- **Next skill — `domain-glossary`.** Agree on terms within each business context. Collect examples and conflicting uses from tickets, conversations, and code. Ask a domain expert to settle ambiguous meanings before adopting them. Test with two contexts that use the same word differently.
+- **Workflow guide.** After reviewing the diagram, illustrate a small fix, a feature spanning PRs, and work in an existing codebase. Show where a person makes a decision and which steps can be skipped. Keep every skill usable on its own.
+- **Documentation scope.** Capture knowledge readers would struggle to recover from code, such as a business exception, a cross-service failure path, or a recovery procedure. Prefer an existing guide, a short example, a decision table, or a diagram. Keep generated reference material in its existing source.
 
 ## Other candidates and possible extensions
 
@@ -52,9 +60,12 @@ The smallest useful PR has a clear review question, an observable check, and a s
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](docs/examples.md#try-commit-split). |
 | `convention-check` | When [code-review](docs/examples.md#try-code-review) repeatedly misses explicit project conventions. |
 | `design-brief` | When fresh implementers repeatedly fail to recover agreed decisions across sources, even with an accessible plan and handoff. |
+| `docs-impact-analysis`, `docs-audit` | When checking which instructions a change affects or auditing existing guides requires more than the checks in `implementation-verification` and `docs-writer`. |
+| `runbook-writer` | When repeated operational tasks need dedicated checks for prerequisites, recovery, escalation, and safe rehearsal. |
 
 ## Field checks
 
+- Try [docs-writer](docs/examples.md#try-docs-writer) on a changed user procedure and an internal refactor. Verify that a reader can follow the revised example and that the refactor produces no documentation churn.
 - Compare [plan-proposal](docs/examples.md#try-plan-proposal) and [grill-me](docs/examples.md#try-grill-me) on the same retry scenario. Check whether a Mermaid diagram helps a reviewer spot the risky step and whether the plain text fallback remains clear.
 - Check [code-review](docs/examples.md#try-code-review) and [commit-split](docs/examples.md#try-commit-split) on mixed changes and a large cohesive patch. Compare suggested PR boundaries with the actual review effort.
 - Verify one work item across several PRs with [implementation-verification](docs/examples.md#try-implementation-verification). Include a reverted change and a mismatch between components that pass in isolation.

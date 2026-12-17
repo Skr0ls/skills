@@ -171,6 +171,22 @@ Give your agent the [dependency-boundary-audit directory](../skills/dependency-b
 
 Suppose the test checks `billing/*.py`. A direct import of `orders.internal` in `billing/jobs/retry.py` violates the rule and falls outside the scan. A call through `orders.api` remains allowed even if that API calls the same implementation. The agent reports both paths and suggests extending the existing check to nested modules. It leaves the test unchanged.
 
+## Try docs-writer
+
+Give your agent the [docs-writer directory](../skills/docs-writer/), the project, and the change to document.
+
+> Update our export guide for the new CLI. Operators still need to save the sample as CSV.
+
+Suppose the CLI replaced `--csv` with `--format csv`. The agent checks the example against the current command, updates the affected step, and keeps the existing instructions for saving the output. If a generated reference still shows the old flag, the agent points to its source and leaves the generated file alone.
+
+> Bring the developer guide up to date after we extracted the export logic into a new class.
+
+If the CLI is the only supported entry point and the documented commands still work, expect a short explanation and no file changes. A new class alone gives readers no new task.
+
+> Make sure operators know which format to use for the nightly import.
+
+The generated reference may list both formats but omit that the importer requires CSV. In that case the agent adds the missing instruction and a way to check the header, leaving the full option list in the reference.
+
 ## Try grill-me
 
 Give your agent access to the [grill-me directory](../skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
