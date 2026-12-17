@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 21 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 22 skills work across languages and frameworks.
 
 [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -111,6 +111,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
+| [task-decomposition](skills/task-decomposition/SKILL.md) | Break an agreed change into small, independently reviewable PRs and identify what can run in parallel. | [Try it](docs/examples.md#try-task-decomposition) |
 
 ### Review a change
 
