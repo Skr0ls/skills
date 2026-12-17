@@ -26,6 +26,10 @@ description: >-
 
 Honor requests to skip, delegate a choice, revisit, summarize, or stop. Mark skipped items as open or deferred. Label delegated decisions and explain the choice. A changed answer reopens only decisions that depended on it.
 
+## Show the risky step
+
+When the question turns on message order or a state transition, show a small Mermaid `sequenceDiagram` or `stateDiagram-v2` in chat before asking. Use plain arrows if the host cannot display it. Trace one concrete counterexample, label hypothetical steps, and point to the exact transition the answer would change. Check the arrows against the known flow. Update only the affected branch after a correction. Skip the diagram when a sentence suffices. Never send it to an external renderer or create a separate file.
+
 ## Finish
 
 Stop when blockers and material risks are resolved, explicitly accepted, or deferred, or when the user ends the session. Avoid speculative questions once the next step is clear. If a blocker remains, including a deferred one, mark the affected work as blocked and identify what would unblock it.
