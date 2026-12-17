@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import runpy
 import subprocess
 import sys
@@ -17,6 +18,10 @@ render = renderer["render"]
 
 class PlanProposalTests(unittest.TestCase):
     def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.temp = Path(temp.name).resolve()
+
         self.item = {
             "id": 3,
             "question": "How should <local> edits be handled?",
@@ -75,18 +80,80 @@ class PlanProposalTests(unittest.TestCase):
             with self.subTest(items=items), self.assertRaises(ValueError):
                 render({"title": "Plan", "items": items}, fragment=True)
 
-    def run_cli(self, target: Path, *flags: str) -> tuple[str, str]:
+    def run_cli(self, target: Path | None, *flags: str) -> tuple[str, str]:
         data = json.dumps({"title": "Retry policy", "items": [self.item]}).encode()
-        stdout, stderr = io.StringIO(), io.StringIO()
+        stdout, stderr = io.TextIOWrapper(io.BytesIO(), encoding="utf-8"), io.StringIO()
+        argv = [str(SCRIPT), *flags]
+        if target is not None:
+            argv.append(str(target))
         with (
-            patch.object(sys, "argv", [str(SCRIPT), *flags, str(target)]),
+            patch.object(sys, "argv", argv),
             patch.object(sys, "stdin") as stdin,
+            patch("tempfile.gettempdir", return_value=str(self.temp)),
             redirect_stdout(stdout),
             redirect_stderr(stderr),
         ):
             stdin.buffer = io.BytesIO(data)
             renderer["main"]()
-        return stdout.getvalue().strip(), stderr.getvalue()
+        stdout.flush()
+        return stdout.buffer.getvalue().decode().strip(), stderr.getvalue()
+
+    def test_fragment_stdout_and_empty_cleanup_leave_no_files(self) -> None:
+        page, warning = self.run_cli(None, "--fragment")
+        expected = render({"title": "Retry policy", "items": [self.item]}, fragment=True)
+        self.assertEqual(page, expected.strip())
+        self.assertEqual(warning, "")
+        self.assertIn("Removed 0", self.run_cli(None, "--clean")[0])
+        self.assertEqual(list(self.temp.iterdir()), [])
+
+    def test_expiry_and_manual_cleanup_only_remove_managed_pages(self) -> None:
+        with patch("webbrowser.get") as browser:
+            old = Path(self.run_cli(None, "--open")[0])
+            recent = Path(self.run_cli(None, "--open")[0])
+            browser.return_value.open.assert_called_with(recent.as_uri())
+        self.assertNotEqual(old, recent)
+        self.assertEqual(old.parent.parent, self.temp)
+        self.assertIn("</html>", old.read_text(encoding="utf-8"))
+        if os.name == "posix":
+            self.assertEqual(old.parent.stat().st_mode & 0o077, 0)
+
+        explicit = old.with_name("plan-" + "0" * 32 + ".html")
+        self.run_cli(explicit)
+        other = old.with_name("unrelated.html")
+        other.write_bytes(old.read_bytes())
+        now = 2_000_000_000
+        cutoff = now - 7 * 86400
+        for path in (old, explicit, other):
+            os.utime(path, (cutoff - 1, cutoff - 1))
+        os.utime(recent, (cutoff, cutoff))
+
+        with patch("time.time", return_value=now):
+            self.run_cli(None, "--fragment")
+        self.assertFalse(old.exists())
+        self.assertTrue(recent.exists())
+        self.assertIn("Removed 1", self.run_cli(None, "--clean")[0])
+        self.assertEqual(set(old.parent.iterdir()), {explicit, other})
+
+    @unittest.skipUnless(os.name == "posix", "requires POSIX symlink and mode support")
+    def test_cleanup_refuses_links_and_shared_directories(self) -> None:
+        with patch("webbrowser.get"):
+            page = Path(self.run_cli(None, "--open")[0])
+        folder = page.parent
+        outside = page.rename(self.temp / page.name)
+        page.symlink_to(outside)
+        self.assertIn("Removed 0", self.run_cli(None, "--clean")[0])
+        self.assertTrue(page.is_symlink())
+        self.assertTrue(outside.exists())
+
+        folder.chmod(0o755)
+        with self.assertRaises(SystemExit):
+            self.run_cli(None, "--clean")
+        folder.rename(self.temp / "other")
+        folder.symlink_to(self.temp, target_is_directory=True)
+        with self.assertRaises(SystemExit):
+            self.run_cli(None, "--clean")
+        self.assertIn("cleanup skipped", self.run_cli(None, "--fragment")[1])
+        self.assertTrue(outside.exists())
 
     def test_open_launches_the_saved_page_once_with_an_encoded_file_uri(self) -> None:
         with tempfile.TemporaryDirectory() as directory, patch("webbrowser.get") as browser:
@@ -120,7 +187,7 @@ class PlanProposalTests(unittest.TestCase):
     def test_browser_requires_explicit_open_and_a_standalone_html_target(self) -> None:
         with tempfile.TemporaryDirectory() as directory, patch("webbrowser.get") as browser:
             target = Path(directory) / "plan.html"
-            for flags in [("--fragment", "--open"), ("--op",)]:
+            for flags in [("--fragment", "--open"), ("--op",), ("--clean",), ("--clean", "--open")]:
                 with self.assertRaises(SystemExit):
                     self.run_cli(target, *flags)
             self.assertFalse(target.exists())
@@ -135,16 +202,17 @@ class PlanProposalTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory) / "round.html"
             command = [sys.executable, SCRIPT, target]
-            invalid = subprocess.run(command, input=b"{}", capture_output=True)
+            env = dict(os.environ, TMPDIR=directory, TEMP=directory, TMP=directory)
+            invalid = subprocess.run(command, input=b"{}", capture_output=True, env=env)
             self.assertNotEqual(invalid.returncode, 0)
             self.assertFalse(target.exists())
 
             data = json.dumps({"title": "Retry policy", "items": [self.item]}).encode()
-            result = subprocess.run(command, input=data, capture_output=True, check=True)
+            result = subprocess.run(command, input=data, capture_output=True, check=True, env=env)
             self.assertEqual(Path(result.stdout.decode().strip()), target.resolve())
             self.assertIn("<title>Retry policy</title>", target.read_text(encoding="utf-8"))
 
             target.write_bytes(b"local edits")
-            repeat = subprocess.run(command, input=data, capture_output=True)
+            repeat = subprocess.run(command, input=data, capture_output=True, env=env)
             self.assertNotEqual(repeat.returncode, 0)
             self.assertEqual(target.read_bytes(), b"local edits")

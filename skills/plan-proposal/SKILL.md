@@ -20,17 +20,19 @@ Keep the project unchanged. Only create a private presentation outside the proje
 
 Use the user's language. Respect explicit delivery preferences first. For chat only, use text without creating a file or launching a browser. Otherwise choose the first usable format based on this session's capabilities:
 
-1. **Inline first.** If the chat can run the plan's JavaScript so users can select cards and draft replies, use `--fragment` and embed once. Stop there, even on a desktop. Skip browser launch and reopen instructions.
-2. **Local browser.** If inline interaction is unavailable (including static previews), use `--open` on the user's desktop when permitted. This includes local terminals. Never launch a browser separately.
+1. **Inline first.** If the chat can run the plan's JavaScript, use `--fragment` without a path. Embed the HTML from stdout once. Skip browser launch and reopen instructions.
+2. **Local browser.** If inline interaction is unavailable (including static previews), use `--open` without a path on the user's desktop when permitted. The renderer manages the temporary page. Never launch a browser separately.
 3. **File only.** Omit both flags for a requested file or a host-provided attachment. In remote, headless or uncertain environments, never use `--open`. Only share a file the user can access.
 4. **Text.** If rendering or delivery is unavailable, show each question with the same full codes as the page (e.g. `2A` recommended, `2B` alternative). Mark the recommendation explicitly. Invite custom answers by question number.
 
 ### Render an interactive plan
 
-Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) using the bundled [template](assets/plan.html). Use Python 3.10+ and a fresh output path in a private temporary or host presentation directory. Keep secrets and raw project data out of the presentation.
+Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) using Python 3.10+ and the bundled [template](assets/plan.html). Keep secrets and raw project data out of the presentation. Choose one command per round.
 
 ```text
-python3 scripts/render_plan.py [--fragment | --open] /path/to/new/round.html
+python3 scripts/render_plan.py --fragment
+python3 scripts/render_plan.py --open
+python3 scripts/render_plan.py /path/to/new/round.html
 ```
 
 Run from the skill directory or use the script's absolute path. Translate all text including the label values into the user's language. The renderer assigns codes in order and adds a custom answer field to each question.
@@ -39,7 +41,9 @@ Run from the skill directory or use the script's absolute path. Translate all te
 {"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
 ```
 
-Check the questions and option order before rendering. The renderer validates the input, saves the page and prints its absolute path before any browser launch. Verify the path and codes. If rendering fails, switch to text.
+Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
+
+Use an explicit new path only for a requested copy or host attachment. The renderer leaves explicit paths alone during cleanup. Each successful render removes managed temporary pages older than seven days. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
 
 ### Deliver a standalone page
 

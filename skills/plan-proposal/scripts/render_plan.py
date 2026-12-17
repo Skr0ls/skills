@@ -2,13 +2,20 @@
 
 import argparse
 import json
+import os
+import re
+import secrets
+import stat
 import sys
+import tempfile
+import time
 import webbrowser
 from html import escape
 from pathlib import Path
 from string import Template
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "plan.html"
+RETENTION_SECONDS = 7 * 24 * 60 * 60
 
 
 def plain(value: object, field: str) -> str:
@@ -82,25 +89,109 @@ def render(data: object, *, fragment: bool) -> str:
     )
 
 
+def plan_directory(*, create: bool) -> Path | None:
+    name = f"plan-proposal-{os.getuid()}" if os.name == "posix" else "plan-proposal"
+    folder = Path(tempfile.gettempdir()) / name
+    if create:
+        folder.mkdir(mode=0o700, exist_ok=True)
+
+    try:
+        info = folder.lstat()
+    except FileNotFoundError:
+        return None
+
+    if not stat.S_ISDIR(info.st_mode) or is_reparse_point(info):
+        raise OSError(f"Unsafe plan directory: {folder}")
+    if os.name == "posix" and (info.st_uid != os.getuid() or info.st_mode & 0o077):
+        raise OSError(f"Plan directory must be private: {folder}")
+    return folder
+
+
+def is_reparse_point(info: os.stat_result) -> bool:
+    return os.name == "nt" and bool(info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
+
+
+def marker(path: Path) -> bytes:
+    return f"<!-- plan-proposal: {path.name} -->\n".encode("ascii")
+
+
+def clean_pages(*, all_pages: bool) -> int:
+    folder = plan_directory(create=False)
+    if folder is None:
+        return 0
+
+    cutoff = time.time() - RETENTION_SECONDS
+    removed = 0
+    for path in folder.iterdir():
+        if not re.fullmatch(r"plan-[0-9a-f]{32}\.html", path.name):
+            continue
+        try:
+            info = path.lstat()
+            if not stat.S_ISREG(info.st_mode) or is_reparse_point(info):
+                continue
+            if not all_pages and info.st_mtime >= cutoff:
+                continue
+
+            expected = marker(path)
+            with path.open("rb") as page:
+                if page.read(len(expected)) != expected:
+                    continue
+            path.unlink()
+            removed += 1
+        except FileNotFoundError:
+            continue  # Another renderer may have removed the same page.
+    return removed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?", help="save a permanent copy at a new path")
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--fragment", action="store_true", help="write an embeddable fragment")
-    mode.add_argument("--open", action="store_true", help="open the saved page in the default browser")
+    mode.add_argument("--fragment", action="store_true", help="write inline HTML to stdout or output")
+    mode.add_argument("--open", action="store_true", help="open a temporary or explicitly saved page")
+    mode.add_argument("--clean", action="store_true", help="remove all managed temporary pages")
     args = parser.parse_args()
 
-    if args.open and args.output.suffix.lower() not in {".html", ".htm"}:
+    if args.clean:
+        if args.output is not None:
+            parser.error("--clean takes no output path")
+        try:
+            print(f"Removed {clean_pages(all_pages=True)} temporary plan(s).")
+        except OSError as error:
+            parser.error(str(error))
+        return
+
+    if args.output is None and not (args.open or args.fragment):
+        parser.error("provide an output path, --open, or --fragment")
+    if args.open and args.output is not None and args.output.suffix.lower() not in {".html", ".htm"}:
         parser.error("--open requires an .html or .htm output file")
 
     try:
         data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
         html = render(data, fragment=args.fragment).encode("utf-8")
-        with args.output.open("xb") as target:
-            target.write(html)
-        path = args.output.resolve()
+        path = args.output
+        if args.open and path is None:
+            folder = plan_directory(create=True)
+            if folder is None:
+                raise OSError("Temporary plan directory disappeared")
+            path = folder / f"plan-{secrets.token_hex(16)}.html"
+            html = marker(path) + html
+
+        if path is not None:
+            with path.open("xb") as target:
+                target.write(html)
+            path = path.resolve()
     except (OSError, ValueError) as error:
         parser.error(str(error))
+
+    try:
+        clean_pages(all_pages=False)
+    except OSError as error:
+        print(f"Temporary plan cleanup skipped: {error}", file=sys.stderr)
+
+    if path is None:
+        sys.stdout.buffer.write(html)
+        return
 
     print(path, flush=True)
     if args.open:
