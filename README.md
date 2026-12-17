@@ -112,7 +112,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [assumption-check](skills/assumption-check/SKILL.md) | Identify which assumptions a decision depends on and what evidence would change it. | [Try it](docs/examples.md#try-assumption-check) |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
 | [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
-| [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, or update a ticket with acceptance criteria where the project tracks work. | [Try it](docs/examples.md#try-work-item-writer) |
+| [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, update, or comment on a ticket as requirements and design decisions settle. | [Try it](docs/examples.md#try-work-item-writer) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
 | [task-decomposition](skills/task-decomposition/SKILL.md) | Break an agreed change into small, independently reviewable PRs and identify what can run in parallel. | [Try it](docs/examples.md#try-task-decomposition) |
