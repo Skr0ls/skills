@@ -45,7 +45,6 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 
 | Candidate | What to test before adding a skill |
 | --- | --- |
-| `scope-creep-audit` | Trace extra behavior in a completed change to the original request. Check whether [implementation-verification](skills/implementation-verification/SKILL.md) already distinguishes necessary work from unrelated additions. |
 | `solution-comparison` | Evaluate viable options against the same constraints before picking a favorite. Check whether [plan-proposal](skills/plan-proposal/SKILL.md) gives alternatives a fair comparison. |
 | `reproduction-first` | Capture the smallest failing case before attempting a fix. Try this as a first step in [root-cause-analysis](skills/root-cause-analysis/SKILL.md). |
 | `debug-instrumentation` | Identify the smallest temporary observation that distinguishes competing explanations and how to remove it. Try extending [root-cause-analysis](skills/root-cause-analysis/SKILL.md) first. |
@@ -55,6 +54,7 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 
 | Skill | When to revisit |
 | --- | --- |
+| `scope-creep-audit` | Use [implementation-verification](docs/examples.md#try-implementation-verification) for changes beyond the agreement. Revisit if real PRs repeatedly hide unrequested behavior or reviewers flag necessary supporting changes as extra work. |
 | `pr-description`, `release-notes`, `changelog-writer` | Keep project-specific templates and automation local. Revisit when several projects share a recurring gap in PR summaries, upgrade guidance, or change history. |
 | `context-budget` | When we can measure both context savings and missed evidence across agents. |
 | `commit-message` | When drafting messages for staged changes needs a workflow beyond [commit-split](docs/examples.md#try-commit-split). |

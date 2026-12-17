@@ -237,6 +237,12 @@ Give your agent the [implementation-verification directory](../skills/implementa
 
 The agent traces each criterion across the merged changes. A CLI that still posts to `/report` can pass isolated tests with a mocked server and fail against the integrated API. If only separate branches are available, the combined result remains unverified.
 
+To check for scope creep, give the agent the original request, accepted changes, and a baseline for comparison.
+
+> Compare this patch with ROLE-17. We asked for an empty list with no focus when a search finds no roles. We later agreed to trim surrounding spaces. Report only changes beyond that agreement and what we could leave out.
+
+Suppose the patch also adds a `count` field to the response. Both requirements can pass while that field still needs a decision. Ask who needs it before expanding the contract. Keep the empty-result guard and its regression test together. Sorting that already existed in the baseline falls outside this review.
+
 If the team chose a cache to prevent duplicate notifications but shipped a database constraint instead, the agent tests the retry guarantee and reports the design change separately. If the cache itself was mandatory, the missing cache also fails that requirement.
 
 If the owner changes a threshold after the handoff, the agent rechecks the affected cases against the applicable revision. It distinguishes an approved correction from a later suggestion and flags stale instructions. A rule change may require a guide update while leaving the decision about which module owns the rule intact.
