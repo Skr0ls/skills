@@ -1,27 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256" role="img" aria-labelledby="title">
-  <title id="title">Portable Skills</title>
-  <defs>
-    <linearGradient id="ink" x2="0.35" y2="1">
-      <stop stop-color="#232642"/>
-      <stop offset="1" stop-color="#0C0D20"/>
-    </linearGradient>
-    <linearGradient id="top" x2="1" y2="0.2">
-      <stop stop-color="#5EECC1"/>
-      <stop offset="1" stop-color="#C5FFDB"/>
-    </linearGradient>
-    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="84" y1="103" x2="172" y2="153">
-      <stop stop-color="#11757F"/>
-      <stop offset="0.4" stop-color="#2ACDC3"/>
-      <stop offset="0.6" stop-color="#41DBE2"/>
-      <stop offset="1" stop-color="#2265AC"/>
-    </linearGradient>
-    <linearGradient id="bottom" x2="0.9" y2="0.4">
-      <stop stop-color="#86E9FF"/>
-      <stop offset="1" stop-color="#5287FF"/>
-    </linearGradient>
-  </defs>
-  <rect width="256" height="256" rx="56" fill="url(#ink)"/>
-  <path fill="url(#fold)" d="M40 89 84 77 216 153V167L172 179 40 103Z"/>
-  <path fill="url(#top)" d="M40 103V82Q40 77 45 74L123 29Q128 26 133 29L216 77 172 102 128 77 62 115.67Z"/>
-  <path fill="url(#bottom)" d="M216 153V174Q216 179 211 182L133 227Q128 230 123 227L40 179 84 154 128 179 194 140.33Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 16 16" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+  <title id="name">Portable Skills — Pixel runner</title>
+  <path fill="#15876d" d="M3 4h12v1h1v7h-1v1H4v-1H3Z"/>
+  <path fill="#2bce99" d="M4 3h10v1h1v7h-1v1H3v-1H2V4h2Z"/>
+  <path fill="#7cf5c1" d="M3 3h9v1H3v5H2V4h1Z"/>
+  <path fill="#112735" d="M4 5h9v5H4Z"/>
+  <path fill="#f3ffda" d="M5 6h1v1H5zm1 1h1v1H6zM5 8h1v1H5zm3 0h3v1H8Z"/>
+  <path fill="#ff9a19" d="M2 12h2v1h3v1H3v-1H2zm8 1h2v1h2v1h-4Z"/>
+  <path fill="#ffb02e" d="M13 0h1v2h2v1h-2v2h-1V3h-2V2h2ZM0 6h2v1H0zm1 3h1v1H1Z"/>
 </svg>
