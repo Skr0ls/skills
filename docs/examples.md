@@ -186,6 +186,14 @@ Give your agent the [implementation-verification directory](../skills/implementa
 
 > Check the current handoff helper against these requirements. Saving twice with the same topic must preserve both files. Each success must print exactly one line starting with `Resume from` and pointing to the file just created. A failed save must produce no resume prompt.
 
+> Did PRs 10–12 together deliver TASK-8 on main? Both the web app and CLI must submit reports through `POST /reports`.
+
+The agent traces each criterion across the merged changes. A CLI that still posts to `/report` can pass isolated tests with a mocked server and fail against the integrated API. If only separate branches are available, the combined result remains unverified.
+
+If the team chose a cache to prevent duplicate notifications but shipped a database constraint instead, the agent tests the retry guarantee and reports the design change separately. If the cache itself was mandatory, the missing cache also fails that requirement.
+
+If the owner changes a threshold after the handoff, the agent rechecks the affected cases against the applicable revision. It distinguishes an approved correction from a later suggestion and flags stale instructions. A rule change may require a guide update while leaving the decision about which module owns the rule intact.
+
 For an [OpenSpec](../skills/implementation-verification/references/openspec.md) project, name the change and ask the agent to check its requirements and scenarios. The report cites the source of each requirement separately from the evidence that the implementation satisfies it. A checked task alone cannot establish that the behavior works. The skill leaves code and specifications untouched.
 
 ## Try overengineering-audit
