@@ -1,0 +1,177 @@
+# How to combine skills
+
+Start with the next decision you need to make. Each skill works on its own. Replace the sample details with your own, send one prompt at a time, and review the result before continuing.
+
+| What do you know so far? | Start here |
+| --- | --- |
+| Someone has proposed a feature. I need to decide whether to build it. | [Test an idea](#test-an-idea) |
+| I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
+| The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
+| I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
+| My local changes pass the tests. I want a second opinion before opening a PR. | [Prepare a PR](#prepare-a-pr) |
+| A reviewer has proposed a fix. I need to decide whether to apply it. | [Triage review feedback](#triage-review-feedback) |
+
+## Test an idea
+
+Suppose support asks for a bulk role editor. Give [idea-validation](examples.md#try-idea-validation) a few recent requests and the current procedure.
+
+```text
+Use idea-validation to check whether admins need bulk role changes.
+Compare a new editor with the existing CLI and a saved command.
+What evidence would make us drop the editor? Leave the project unchanged.
+```
+
+If most tickets concern finding the right role, investigate search first. If repeated changes really are the bottleneck, decide what happens when one update fails.
+
+```text
+Use grill-me on this proposal. Apply each role change independently
+and let admins retry failed rows. Start with a timeout after some
+updates succeeded. Ask one question at a time.
+```
+
+Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challenge. If several designs still look viable, ask [plan-proposal](examples.md#try-plan-proposal) for the trade-offs before choosing one.
+
+## Fix a small bug
+
+Suppose the role picker crashes when a search has no matches. The expected behavior is an empty list. If the cause is unclear, start with [root-cause-analysis](examples.md#try-root-cause-analysis).
+
+```text
+Use root-cause-analysis on the role picker crash. Compare a search with
+no matches to one with a single match. Find where the empty result
+first causes a failure. Leave the code unchanged.
+```
+
+If you already know the cause, go straight to the fix.
+
+```text
+Fix the empty result crash. Add a regression test and show that a single
+match still appears. Keep the change local to the picker.
+```
+
+Review the diff and both outcomes. If the fix also changes which roles a user may see, pause and settle the permission rule. Otherwise one PR is enough.
+
+**TDD is optional.** For any implementation step, request [tdd](examples.md#try-tdd) if you want to work test-first, or follow the project's TDD rule. To review a business rule before implementation, add “Show me the failing test and wait for my approval before changing production code.”
+
+## Deliver a feature across PRs
+
+Suppose AUTH-42 lets administrators change roles through the web console and CLI. Every successful change must have an audit record. Keep the acceptance criteria in the original ticket, spec, or conversation.
+
+### Agree on behavior
+
+The ticket says what happens on success. Ask for [concrete examples](examples.md#try-behavior-specification) of what happens on failure.
+
+```text
+Use behavior-specification on AUTH-42. Show what the administrator sees
+and what gets stored if the audit write fails. Flag any open questions.
+```
+
+**Ask the owner.** Should the request fail immediately or stay pending for a retry? Suppose the owner chooses immediate failure. If you can edit the acceptance criteria, add the agreed rule there. Otherwise, [draft a comment](examples.md#try-work-item-writer) for the team.
+
+If the mechanism is still open, use [plan-proposal](examples.md#try-plan-proposal) to compare options. If you already have a design, [grill-me](examples.md#try-grill-me) can challenge it. Skip both when the choice is settled. Share the agreed design [where the team can access it](examples.md#carry-one-decision-through-delivery) if someone else needs it.
+
+### Decide what can ship separately
+
+```text
+Use task-decomposition for AUTH-42. Show what a reviewer can verify
+in each PR and what would happen if we stopped after merging it.
+```
+
+Start with one PR. In this [example split](examples.md#try-task-decomposition), the API can ship before either client. Shipping audit logging later would leave a window for unrecorded changes, so it belongs with the API.
+
+```mermaid
+flowchart TD
+    A{"Can the API ship safely alone?"}
+    A -->|No| D["Keep one PR with both clients"]
+    A -->|Yes| B["Review API, permissions, audit and tests"]
+    B --> E["Web console and tests"]
+    B --> F["CLI and tests"]
+    D --> G["Verify both clients against the integrated API"]
+    E --> G
+    F --> G
+```
+
+**Review the order separately from the design.** If the API can ship first, ask for that change explicitly.
+
+```text
+Implement the API change only. Test a successful update, a denied
+request, and a failed audit write. Both failures must return an error
+and leave the role unchanged. Show the resulting role and audit records
+in each case. Stop for review.
+```
+
+If the edits are already mixed together, [commit-split](examples.md#try-commit-split) can suggest how to group them. Use [code-review](examples.md#try-code-review) on the diff. If feedback conflicts with the agreed rule, use [review-triage](examples.md#try-review-triage) to check the claim before applying it.
+
+Once the API passes review, the clients can proceed in parallel if they share no pending edits or fixtures. On rejection, check that the console still shows the old role and the CLI returns a failure status.
+
+### Check the combined result
+
+```text
+Use implementation-verification on AUTH-42 against the merged revision.
+Trace a role change from each client to its audit record. Check a denied
+request and a failed audit write. Identify any missing evidence.
+```
+
+An API test can pass while the CLI still uses an older endpoint. Give the verifier the current requirements and the integrated revision. If you switch sessions, use [context-handoff](examples.md#try-context-handoff) to carry the remaining checks forward.
+
+If operators now need different instructions, [update the affected guide](examples.md#try-docs-writer). Record a lasting architectural decision in an [ADR](examples.md#try-adr-writer) when the rationale will matter later. A routine change may need neither.
+
+## Refactor unfamiliar code
+
+Suppose you want to extract a shared role check. Start with [architecture-discovery](examples.md#try-architecture-discovery) if you cannot yet trace the callers.
+
+```text
+Use architecture-discovery to follow a denied role change from the web
+console and CLI. Show where each path checks permissions, writes state,
+and returns an error.
+```
+
+Use [refactoring-safety](examples.md#try-refactoring-safety) to turn that trace into a before-and-after check.
+
+```text
+Use refactoring-safety before extracting the shared role check.
+What could change even if both clients still report “access denied”?
+Show how to detect a role write or a missing audit event.
+```
+
+**Your decision.** If the clients log denials differently, establish whether either behavior is required. Keep any intentional policy change separate. Once you know what must stay the same, request the refactor and compare both paths from equivalent starting states.
+
+## Prepare a PR
+
+Suppose your working tree contains the role update and an unrelated CLI cleanup. Start with [code-review](examples.md#try-code-review). If a test looks reassuring but its assertions are unclear, follow up with [test-gap-analysis](examples.md#try-test-gap-analysis).
+
+```text
+Use code-review on my uncommitted changes. Can a failed audit write
+leave the new role in place? If the tests look green, use
+test-gap-analysis to identify which assertion would catch that fault.
+Flag unrelated edits. Leave the working tree and index untouched.
+```
+
+An assertion on the error response alone leaves the stored role unchecked. Close that gap before deciding what belongs together.
+
+```text
+Use commit-split to propose commits for the current changes. Keep the
+role update and its regression test together. Could the CLI cleanup
+ship separately? Show the plan only.
+```
+
+Skip [commit-split](examples.md#try-commit-split) if the change already answers one review question. Give a separate instruction to create commits.
+
+## Triage review feedback
+
+Give [review-triage](examples.md#try-review-triage) the original comment, the revision it refers to, and the current diff. A reviewer can spot a real bug and suggest a fix that breaks a requirement.
+
+```text
+Use review-triage on this comment from the previous revision of AUTH-42.
+“A slow audit write holds up role changes. Save the role first and
+write the audit record in the background.”
+Check the delay and the proposed fix separately against the current
+revision. Leave the code and review thread unchanged.
+```
+
+The delay needs measurements. If a failed audit write must leave the role unchanged, a separate background write would break that rule. Decide whether the delay warrants further work. If you approve a fix, ask for it separately, then check the revised behavior.
+
+```text
+Use implementation-verification on the updated diff. Show evidence
+that a failed audit write leaves the old role in place. Report the
+latency measurements separately and flag any missing evidence.
+```
