@@ -150,6 +150,14 @@ Give your agent the [dependency-audit directory](../skills/dependency-audit/) an
 
 The agent maps the package to the modules it provides and checks which tools use them. Here, the skill validator imports `yaml` from PyYAML. The audit reports its evidence and leaves the environment unchanged.
 
+## Try dependency-boundary-audit
+
+Give your agent the [dependency-boundary-audit directory](../skills/dependency-boundary-audit/) and the rule or boundary to inspect.
+
+> Billing may import orders.api but must never import orders.internal directly. Our architecture test passes. Does it cover the new billing jobs?
+
+Suppose the test checks `billing/*.py`. A direct import of `orders.internal` in `billing/jobs/retry.py` violates the rule and falls outside the scan. A call through `orders.api` remains allowed even if that API calls the same implementation. The agent reports both paths and suggests extending the existing check to nested modules. It leaves the test unchanged.
+
 ## Try grill-me
 
 Give your agent access to the [grill-me directory](../skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
