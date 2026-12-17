@@ -31,12 +31,6 @@ Use [task-decomposition](docs/examples.md#try-task-decomposition) once the direc
 
 The smallest useful PR has a clear review question, an observable check, and a safe stopping point after merge. Keep behavior and its tests together. Try a target of 300 changed lines and 10 files, reconsidering the split above 500 lines or 15 files. Local conventions take precedence. Calibrate these guidelines against real review effort, including small changes with high risk.
 
-## Next skills to test
-
-### `backward-compatibility-audit`
-
-Run an old consumer against a changed API, CLI, data format, or default behavior. Compare with the pre-change analysis in [change-impact-analysis](skills/change-impact-analysis/SKILL.md).
-
 ## Improvements to existing skills
 
 - Try Mermaid or PlantUML diagrams in `plan-proposal` and `grill-me` when a sequence or state transition makes a decision easier to inspect. Pair ambiguous branches with concrete examples.
@@ -66,6 +60,7 @@ Run an old consumer against a changed API, CLI, data format, or default behavior
 
 ## Field checks
 
+- Compare [backward-compatibility-audit](docs/examples.md#try-backward-compatibility-audit) on a real release with the predictions from [change-impact-analysis](skills/change-impact-analysis/SKILL.md). Replay an unchanged client and check for silent changes in defaults. Record which upgrade and rollback paths were actually tested.
 - Try [work-item-writer](docs/examples.md#try-work-item-writer) in projects with different trackers. Check destination discovery, handling of ambiguous matches, preservation of unrelated edits, and verification after a write. Compare a draft with the project's own template.
 - Try [assumption-check](docs/examples.md#try-assumption-check) on a real integration decision. Compare with a plain request. Check whether the agent distinguishes client tests from provider guarantees and changes its conclusion when given new evidence.
 - Try [behavior-specification](docs/examples.md#try-behavior-specification) on overlapping business rules. Change one decision and verify that the agent updates only the affected cases and carries the agreed examples into a test-first task without inventing policy.

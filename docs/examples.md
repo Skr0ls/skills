@@ -46,6 +46,21 @@ Suppose the test uses an in-memory fake. The provider treats IDs as new ten minu
 
 The agent reports the evidence in chat. For an interactive challenge to the plan, use [grill-me](#try-grill-me). To decide whether the feature is worth building, use [idea-validation](#try-idea-validation).
 
+## Try backward-compatibility-audit
+
+Give your agent the [backward-compatibility-audit directory](../skills/backward-compatibility-audit/), the versions to compare, and an old client, command, or data sample when available.
+
+> We changed the report CLI in this PR. Does the invoice script shipped with 1.8 still calculate the right total? Check the default invocation and an explicit row limit. Leave the project unchanged.
+
+Suppose the invoices are 12 and 14. The old script sums the returned rows and ignores extra JSON fields.
+
+| Old script invocation | Release 1.8 | PR build | Result |
+| --- | --- | --- | --- |
+| No limit supplied | 26 | 12 | Both commands succeed, but the new default drops the second invoice. |
+| Limit of two | 26 | 26 | The script ignores the new `total` field and still sums both rows. |
+
+The agent gives a way to reproduce the difference and suggests keeping the old default. If the change is still a proposal, use [change-impact-analysis](#try-change-impact-analysis) to identify affected consumers and plan checks.
+
 ## Try behavior-specification
 
 Give your agent the [behavior-specification directory](../skills/behavior-specification/) and the rules you want to check. Ask for examples, a decision table, or a diagram.
