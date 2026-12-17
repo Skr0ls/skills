@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "portable-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "description": "Plan changes, review code, test behavior, and document decisions across technology stacks.",
   "author": { "name": "Skr0ls" },
@@ -13,7 +13,7 @@
         "longDescription": "Use Portable Skills to turn a design question into a decision, review a change against its requirements, or find a regression that existing tests would miss. Ask for a critical interview or choose between implementation options before editing code. Save the decisions and remaining work for a new session.\n\nThe skills work with the project files you provide. Some tasks can write files or create local commits when requested. Interactive plans and file-based handoffs use Python 3.10 or later. You can also ask for text in chat.",
         "developerName": "Skr0ls",
         "category": "Developer Tools",
-        "websiteURL": "https://github.com/Skr0ls/skills",
+        "websiteURL": "https://skr0ls.github.io/skills/",
         "supportURL": "https://github.com/Skr0ls/skills/issues",
         "defaultPrompt": [
           "Grill me on retrying CSV imports after a timeout. Ask one question at a time.",

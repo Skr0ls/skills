@@ -1,8 +1,8 @@
 {
   "name": "portable-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "displayName": "Portable Skills",
-  "documentationUrl": "https://github.com/Skr0ls/skills#quick-start",
+  "documentationUrl": "https://skr0ls.github.io/skills/getting-started/",
   "supportUrl": "https://github.com/Skr0ls/skills/issues",
   "icon": "./assets/icon.png",
   "license": "MIT",
