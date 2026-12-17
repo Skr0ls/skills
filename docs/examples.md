@@ -187,6 +187,18 @@ If the CLI is the only supported entry point and the documented commands still w
 
 The generated reference may list both formats but omit that the importer requires CSV. In that case the agent adds the missing instruction and a way to check the header, leaving the full option list in the reference.
 
+## Try domain-glossary
+
+Give your agent the [domain-glossary directory](../skills/domain-glossary/) and the project sources that use the terms.
+
+> Does Account mean the same thing in Identity and Billing? Can we use Customer instead?
+
+Suppose two sign-in profiles can access the same billing ledger, and one customer can own several ledgers. The agent explains each use of Account with that example and cites the relevant agreements. The explanation stays in chat.
+
+> Add Account and Wallet to the Billing section of our glossary.
+
+If the team has agreed on Account but uses Wallet for both the ledger and its prepaid balance, only Account goes into the glossary. Expect a question such as “Does a ledger without a prepaid balance still have a Wallet?” The Identity entry stays intact.
+
 ## Try grill-me
 
 Give your agent access to the [grill-me directory](../skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
