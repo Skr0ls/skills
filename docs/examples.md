@@ -293,7 +293,11 @@ One possible breakdown follows if the project can ship an API before its clients
 | 2. Web console and tests | Does a rejected update leave the displayed role unchanged? | Review of PR 1 |
 | 3. CLI and tests | Does a rejected update return a failure status? | Review of PR 1 |
 
-The clients can proceed in parallel if they share no pending edits or fixtures. Finally, change a role through each client and verify both records. For a small fix, expect one PR with a regression check. The breakdown stays in chat and creates no tickets.
+The clients can proceed in parallel if they share no pending edits or fixtures. Finally, change a role through each client and verify both records. For a small fix, expect one PR with a regression check. The breakdown stays in chat by default.
+
+> I approve this split. Save it under Delivery plan in AUTH-42. Keep the existing web ticket and its progress.
+
+Only the agreed plan is updated, using [work-item-writer](#try-work-item-writer) when available. You can instead specify a comment, a shared planning document, or a new local file. The agent can suggest a separate ticket for an independently tracked outcome. It creates no branches, PRs, or child tickets.
 
 Use [plan-proposal](#try-plan-proposal) for open design choices and [commit-split](#try-commit-split) to organize existing edits into commits.
 
