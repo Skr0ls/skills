@@ -30,6 +30,12 @@ Select relevant checks from the diff. Follow each independent risk even after fi
 
 Try to disprove each concern. Find a reachable input or sequence, check upstream guards and downstream recovery, and compare the old result with the new one. Drop refuted concerns and unrelated pre-existing issues. Separate material uncertainty from demonstrated failures.
 
+## Assess review effort
+
+For a full change review, state the main question a human must verify. Check whether each responsibility belongs to it. Count changed files and additions plus deletions when available, separating generated or mechanical volume. Use project limits first. Otherwise aim for 300 changed lines and 10 files. Above 500 lines or 15 files, look for a safe split. Size alone is never a defect.
+
+Explain what makes review hard, such as unrelated behavior, interleaved formatting, or a small change spanning several trust boundaries. Suggest a cut only where both sides can be verified and the first can ship safely with its tests and safeguards. If tightly coupled work must stay together, give a short reading order instead.
+
 ## Read the changed code as a maintainer
 
 Make this pass even when you found a blocking defect. Read the resulting function in order, including unchanged context.
@@ -45,6 +51,7 @@ Lead with the most consequential finding. Cite the changed file and line or symb
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
 - **Maintainability** — Keep design, test, and readability suggestions separate from defects. Show the exact dependency, assertion, boundary, expression, or name and why the smallest useful edit helps.
+- **Review effort** — For a full review, give the review question, known size, and a concise assessment of cohesion. Include a split or reading order when useful.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
 If nothing material surfaced, say so. State what was checked and any important limits. Never imply that unrun tests passed.

@@ -126,7 +126,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 
 | Skill | Use it to | Example |
 | --- | --- | --- |
-| [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, and code that is hard to follow. | [Try it](docs/examples.md#try-code-review) |
+| [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, readability, and review effort. | [Try it](docs/examples.md#try-code-review) |
 | [backward-compatibility-audit](skills/backward-compatibility-audit/SKILL.md) | Check whether older clients, scripts, or saved data still work with a changed implementation. | [Try it](docs/examples.md#try-backward-compatibility-audit) |
 | [review-triage](skills/review-triage/SKILL.md) | Check existing review comments against the code and decide which fixes are justified. | [Try it](docs/examples.md#try-review-triage) |
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivered behavior against the agreed requirements and identify missing evidence. | [Try it](docs/examples.md#try-implementation-verification) |

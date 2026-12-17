@@ -92,7 +92,7 @@ Give your reviewer the [code-review directory](../skills/code-review/), the chan
 
 > Review this change before merge. Retrying a booking must preserve its original position in the queue.
 
-The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged.
+The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged. A full review also covers size and cohesion. A small unrelated billing change may warrant its own PR even when a large set of booking fixtures belongs with the fix.
 
 For an independent review, start a fresh session with the original task, constraints, and changes. Leave out the author's conclusions.
 
