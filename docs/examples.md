@@ -342,3 +342,13 @@ The agent checks project guidance and existing tickets before creating one. If t
 > Update the retry ticket's acceptance criteria. Clarify that uploading the same CSV under a new ID starts a separate import. Keep everything else intact.
 
 If several tickets match, the agent asks which one to edit. After a verified change, it returns the link or path. If access is unavailable, you get the proposed text and the reason it could not be applied.
+
+The ticket can start without a design. After the team settles the approach, update the same item.
+
+> Add the agreed design to IMP-7. The import ID must survive a retry. We chose to store the first result keyed by that ID. Keep the existing acceptance criteria.
+
+The agent checks recent edits and linked work before updating Technical design. It distinguishes the required stable ID from the storage choice. If another developer already implemented a conflicting design, the agent shows the conflict before writing. There is no separate spec file to maintain.
+
+> The lead owns the description. Post our agreed design as one comment on IMP-7. Keep the question about retention open.
+
+The agent verifies the target and audience, checks for duplicate notes, and returns a reference to the saved comment. If commenting is unavailable, you get a draft. The description stays untouched.
