@@ -180,6 +180,8 @@ Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the 
 
 Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
+Ask for a diagram beside the relevant choices. A flowchart can compare routing paths, a sequence diagram can show a lost reply, and an ER diagram can explain ownership. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds an SVG image in the page. The viewer needs no Mermaid library or external service. If a diagram cannot render, its caption and source remain visible.
+
 Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
 
 **Copy reply** combines the selected codes and custom answers. Paste the result in chat to confirm. For example, this accepts the recommendation for question 1, leaves question 2 open and proposes a different approach for question 3.
@@ -196,6 +198,10 @@ Inline rendering writes HTML to stdout without creating a page on disk. Browser 
 To delete **all** managed browser pages across projects, including recent ones, run `python3 scripts/render_plan.py --clean` from the [skill directory](../skills/plan-proposal/). Reopen commands for deleted pages will stop working.
 
 Remote sessions without interactive chat use a downloadable file or labeled choices in chat. Ask for chat only to skip both the file and browser. Approval leaves the project unchanged.
+
+> Summarize our agreed design with the final retry sequence. Keep my custom answer for question 3.
+
+The summary names the chosen behavior and mechanism without relying on option codes. The editable diagram shows the agreed path. Open questions stay separate. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
 
 ## Try readme-audit
 

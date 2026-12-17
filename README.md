@@ -62,7 +62,7 @@ Expect a focused question and a recommendation before any implementation.
 
 ![Plan preview with recommendation 1A and alternative 2B selected. The reply reads 1A, 2B.](assets/plan-proposal.png)
 
-Select a card or write your own answer for each question. **Copy reply** copies your choices locally. Send `1A, 2B` in chat to reuse the import ID and let the user click **Retry**. The agent records the agreement and waits for an implementation request.
+Select a card or write your own answer for each question. **Copy reply** copies your choices locally. Send `1A, 2B` in chat to reuse the import ID and let the user click **Retry**. The agent summarizes the agreed design in chat and waits for an implementation request.
 
 When the cards work in chat, the plan stays there. Otherwise, on your computer, the renderer opens the plan in your default browser when permitted. Ask for **chat only** to use the same codes in text without creating a file or launching a browser.
 
@@ -96,7 +96,7 @@ Resume from /path/to/csv-demo/.ai/handoffs/csv-retries.md
 
 </details>
 
-The interactive plan renderer and handoff helpers use Python 3.10+ and the standard library. The skills also support text-only output.
+The interactive plan renderer and handoff helpers use Python 3.10+ and the standard library. The plan renderer can optionally use a local Mermaid CLI (`mmdc`) to embed SVG diagrams. The skills also support text-only output.
 
 ## Skill catalog
 

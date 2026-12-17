@@ -1,11 +1,13 @@
 """Render a JSON decision round as a self-contained page or inline fragment."""
 
 import argparse
+import base64
 import json
 import os
 import re
 import secrets
 import stat
+import subprocess
 import sys
 import tempfile
 import time
@@ -13,6 +15,7 @@ import webbrowser
 from html import escape
 from pathlib import Path
 from string import Template
+from xml.etree import ElementTree
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "plan.html"
 RETENTION_SECONDS = 7 * 24 * 60 * 60
@@ -24,7 +27,44 @@ def plain(value: object, field: str) -> str:
     return escape(value.strip())
 
 
-def render_item(item: object, seen: set[int], recommended: str, custom: str) -> str:
+def mermaid_svg(source: str) -> str:
+    if re.search(
+        r"%%|^\s*---|<[/!?a-z]|://|@\{|\burl\(|(?:^|;)\s*(?:click|links?|style|classDef)\b",
+        source, re.I | re.M,
+    ):
+        raise ValueError("use plain diagram syntax without links, markup, or directives")
+
+    result = subprocess.run(
+        ["mmdc", "-q", "-i", "-", "-o", "-", "-e", "svg", "--no-font-embed"],
+        input=source.encode("utf-8"), capture_output=True, check=True, timeout=20,
+    )
+    root = ElementTree.fromstring(result.stdout)
+    if root.tag != "{http://www.w3.org/2000/svg}svg":
+        raise ValueError("expected SVG output")
+    return base64.b64encode(result.stdout).decode("ascii")
+
+
+def diagram(item: dict[str, object], *, mermaid: bool) -> str:
+    if "mermaid" not in item:
+        return ""
+
+    source = item["mermaid"]
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("mermaid must be nonempty text")
+    caption = plain(item.get("caption"), "caption")
+    content = f"<pre>{escape(source.strip())}</pre>"
+
+    if mermaid:
+        try:
+            data = mermaid_svg(source)
+            content = f'<img src="data:image/svg+xml;base64,{data}" alt="{caption}">'
+        except (OSError, ValueError, ElementTree.ParseError, subprocess.SubprocessError) as error:
+            print(f"Diagram {item['id']} shown as text ({error}).", file=sys.stderr)
+
+    return f"<figure>{content}<figcaption>{caption}</figcaption></figure>"
+
+
+def render_item(item: object, seen: set[int], recommended: str, custom: str, *, mermaid: bool) -> str:
     if not isinstance(item, dict):
         raise ValueError("each item must be an object")
 
@@ -51,14 +91,14 @@ def render_item(item: object, seen: set[int], recommended: str, custom: str) -> 
     )
     return (
         f'<details id="p{number}" open><summary>{number}. {question}</summary>'
-        f'{buttons}'
+        f'{diagram(item, mermaid=mermaid)}{buttons}'
         f'<button type="button" aria-expanded="false" aria-controls="custom{number}">{custom}</button>'
         f'<textarea id="custom{number}" name="{number}" aria-label="{number}. {custom}" '
         f'rows="3" hidden></textarea></details>'
     )
 
 
-def render(data: object, *, fragment: bool) -> str:
+def render(data: object, *, fragment: bool, mermaid: bool = False) -> str:
     if not isinstance(data, dict):
         raise ValueError("expected an object with title and items")
     title = plain(data.get("title"), "title")
@@ -74,7 +114,7 @@ def render(data: object, *, fragment: bool) -> str:
     copy = plain(labels.get("copy", "Copy reply"), "copy")
 
     seen: set[int] = set()
-    rows = "\n".join(render_item(item, seen, recommended, custom) for item in items)
+    rows = "\n".join(render_item(item, seen, recommended, custom, mermaid=mermaid) for item in items)
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
     content = template.substitute(title=title, rows=rows, total=len(items), copy=copy)
     if fragment:
@@ -146,6 +186,7 @@ def clean_pages(*, all_pages: bool) -> int:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("output", type=Path, nargs="?", help="save a permanent copy at a new path")
+    parser.add_argument("--mermaid", action="store_true", help="render trusted diagrams with local mmdc")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--fragment", action="store_true", help="write inline HTML to stdout or output")
     mode.add_argument("--open", action="store_true", help="open a temporary or explicitly saved page")
@@ -168,7 +209,7 @@ def main() -> None:
 
     try:
         data = json.loads(sys.stdin.buffer.read().decode("utf-8"))
-        html = render(data, fragment=args.fragment).encode("utf-8")
+        html = render(data, fragment=args.fragment, mermaid=args.mermaid).encode("utf-8")
         path = args.output
         if args.open and path is None:
             folder = plan_directory(create=True)
