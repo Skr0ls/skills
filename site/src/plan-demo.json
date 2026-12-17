@@ -1,0 +1,19 @@
+{
+  "title": "Retrying timed-out imports",
+  "items": [
+    {
+      "id": 1,
+      "question": "How should the server recognize a retry?",
+      "proposal": "Reuse the original import ID.",
+      "why": "Users can import the same file twice on purpose. The client must retain the ID.",
+      "alternatives": ["Match the file hash. This can block intentional repeat imports."]
+    },
+    {
+      "id": 2,
+      "question": "Who should start the next attempt?",
+      "proposal": "Retry once automatically.",
+      "why": "A brief outage needs no user action, but the server may still be busy.",
+      "alternatives": ["Show a Retry button. Users control the timing and must return to the import."]
+    }
+  ]
+}
