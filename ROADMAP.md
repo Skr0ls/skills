@@ -38,7 +38,7 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 ## Documentation and guides
 
 - **Domain language.** Use [domain-glossary](docs/examples.md#try-domain-glossary) when teams use the same word differently or disagree about synonyms. Resolve ambiguity with a domain expert before recording a disputed meaning.
-- **Workflow guide.** After reviewing the diagram, illustrate a small fix, a feature spanning PRs, and work in an existing codebase. Show where a person makes a decision and which steps can be skipped. Keep every skill usable on its own.
+- **Workflow guide.** Try the [workflow recipes](docs/workflow.md) on real changes. Check whether readers can skip unnecessary steps, identify the next human decision, and verify the outcome without running every skill.
 - **Documentation scope.** Capture knowledge readers would struggle to recover from code, such as a business exception, a cross-service failure path, or a recovery procedure. Prefer an existing guide, a short example, a decision table, or a diagram. Keep generated reference material in its existing source.
 
 ## Other candidates and possible extensions
