@@ -4,9 +4,18 @@ The [GitHub marketplace commands](../README.md#install-the-plugin) work independ
 
 ## Check the release
 
-1. Match the name and version in [the portable manifest](../plugin.json) and [the Claude manifest](../.claude-plugin/plugin.json). Increase both versions for a new release.
-2. Run [the project checks](../README.md#check-your-work) and inspect the files in the release commit. Use a clean checkout so ignored files stay out of plugin caches.
-3. Test the two clients using the [local marketplace instructions](../README.md#installation-options) in disposable profiles. From a separate project, compare the loaded skills with `skills/`. Check that `skill-test` and `skill-overlap` stay out of the plugin inventory.
+Match the name and version in [the portable manifest](../plugin.json) and [the Claude manifest](../.claude-plugin/plugin.json). Increase both versions for a new release and commit the changes before testing.
+
+Clients can cache ignored files even when `git status` is clean. From the repository root, activate the [Python environment](../README.md#add-a-skill) and extract only the committed files into a fresh directory. Keep the environment outside the extracted tree.
+
+```sh
+stage=$(mktemp -d) &&
+  git archive --format=tar --prefix=source/ --output="$stage/source.tar" HEAD &&
+  tar -xf "$stage/source.tar" -C "$stage" &&
+  (cd "$stage/source" && python -B scripts/validate_skills.py && python -B -m unittest discover)
+```
+
+After the checks pass, inspect `"$stage/source"`. Run the [local marketplace installation](../README.md#installation-options) from that directory in disposable Codex and Claude Code profiles. From a separate project, compare the loaded skills with `"$stage/source/skills"`. Check that `skill-test` and `skill-overlap` stay out of the plugin inventory and that neither cache contains local handoffs, temporary files, or a virtual environment.
 
 ## OpenAI
 
@@ -23,7 +32,7 @@ In the [Plugins dashboard](https://platform.openai.com/plugins), choose the publ
 
 ## Anthropic
 
-Use the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and run these commands from a clean checkout of the intended revision.
+Use the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and run these commands from the [extracted release directory](#check-the-release) (`"$stage/source"`).
 
 ```sh
 claude plugin validate --strict --profile directory .

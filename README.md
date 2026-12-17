@@ -171,7 +171,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 
 ## Installation options
 
-For local development, run the marketplace command from a clean checkout and replace `Skr0ls/skills` with `"$PWD"`. Keep the checkout available for updates. Both clients may copy the whole directory into their caches, so keep private notes and local environments elsewhere.
+Both clients may copy the entire local marketplace into their caches, including ignored files such as `.ai/handoffs/`, `.tmp/`, and `.venv/`. A clean `git status` can hide these files. For local testing, [extract the commit you want to test](docs/publishing.md#check-the-release). Run the [plugin installation commands](#install-the-plugin) from the extracted directory, replacing `Skr0ls/skills` with `"$PWD"`. Keep that directory available while the marketplace uses it.
 
 List the portable catalog with [the skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add). Use Node.js with `npx` or an existing `skills` executable.
 
