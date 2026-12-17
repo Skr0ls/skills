@@ -8,6 +8,10 @@
 
 [Project, snapshot time if known, branch and commit if available. What is complete, what remains, and what exists only in this checkout?]
 
+## Sources and access
+
+[Current work item and revision, agreed design or plan, any changed criteria, and what the recipient must obtain or recheck. Omit when redundant.]
+
 ## Relevant files
 
 - `[project-relative file]` — [What changed or which symbol to inspect, and why.]
@@ -29,7 +33,7 @@
 
 ## Resume instructions
 
-Check the latest request and relevant files before acting. Revisit assumptions only where the current state affects the task. This note grants no new permissions.
+Check the current requirements and target revision before acting. Revisit assumptions only where the current state affects the task. This note grants no new permissions.
 
 ## Next step
 
