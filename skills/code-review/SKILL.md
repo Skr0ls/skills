@@ -17,13 +17,15 @@ For an independent review, prefer a fresh session when available and authorized,
 
 1. Establish the baseline, intended change, and guarantees that must survive. Read applicable project instructions, contracts, and relevant tests. Distinguish an explicit convention from a pattern seen in one file.
 2. Follow the change through actual callers to observable effects. Compare success, boundary inputs, and partial failure. Identify which guarantees could break even when the return value stays the same.
-3. Check what the tests would catch. Would a relevant regression fail an assertion? Look for mocks that bypass the changed behavior, expectations computed by the same logic, and assertions tied only to implementation details. Run focused checks only when safe and isolated.
+3. For each consequential decision to accept, reject, or recover, try to construct a counterexample. What is the smallest change to a valid case that should change the outcome but still takes the same branch? Trace it through production code to the returned result, error, and persisted effects before judging test coverage.
+4. Check what the tests would catch. Would a relevant regression fail an assertion? Look for mocks that bypass the changed behavior, expectations computed by the same logic, and assertions tied only to implementation details. Run focused checks only when safe and isolated.
 
 ## Follow risks raised by the change
 
 Select relevant checks from the diff. Follow each independent risk even after finding a blocker. Skip categories with no concrete connection to the change.
 
 - **Shared state and external calls** — Trace competing writes, timeouts, cancellation, and retries after partial success. Check for duplicate effects, lost updates, and failures that operators can no longer diagnose.
+- **Error handling** — When code translates, suppresses, or retries a failure, identify what proves its cause and which operation or object failed. Trace the same error with a different cause or missing details. Check whether recovery can hide the original failure or repeat an effect.
 - **Trust boundaries** — Trace inputs to validation and authorization, including alternate callers. Check what sensitive data reaches responses, logs, or errors.
 - **Loops and resource ownership** — Compare calls, allocations, and blocking work as input grows. Check cleanup on every exit. Distinguish a demonstrated cost from speculation about production load.
 - **Contracts and migrations** — Check existing consumers and stored data. Where versions can overlap, trace old readers with new writers, deployment order, and rollback.
