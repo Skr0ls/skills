@@ -45,7 +45,7 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 
 | Skill | When to revisit |
 | --- | --- |
-| `implement-task` | Try the [delegation prompt](docs/workflow.md#decide-what-can-ship-separately) first. Revisit if implementers across models repeatedly miss a required guarantee or silently change an agreed behavior when a proposed approach fails. |
+| [`implement-task`](experimental/implement-task.md) | Experimental and unstable. Revisit if implementers across models repeatedly miss a required guarantee or silently change agreed behavior despite the [delegation prompt](docs/workflow.md#decide-what-can-ship-separately). |
 | `release-readiness` | Use the project's release checklist and [implementation-verification](skills/implementation-verification/SKILL.md) to check the exact candidate. Revisit if real releases repeatedly miss blockers across build artifacts, rollout order or recovery despite these checks. |
 | `reproduction-first` | Ask [root-cause-analysis](docs/examples.md#try-root-cause-analysis) for a reproducer alone. Revisit if other developers repeatedly cannot replay the supplied steps from a clean start. |
 | `debug-instrumentation` | Use [root-cause-analysis](docs/examples.md#try-root-cause-analysis) for local traces. Revisit if real failures repeatedly require temporary source edits beyond a debugger or one-shot wrapper. |
