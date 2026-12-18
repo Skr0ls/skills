@@ -34,7 +34,17 @@ Try to disprove each concern. Find a reachable input or sequence, check upstream
 
 ## Assess review effort
 
-For a full change review, state the main question a human must verify. Check whether each responsibility belongs to it. Count changed files and additions plus deletions when available, separating generated or mechanical volume. Use project limits first. Otherwise aim for 300 changed lines and 10 files. Above 500 lines or 15 files, look for a safe split. Size alone is never a defect.
+For a full change review, state the main question a human must verify. Check whether each responsibility belongs to it.
+
+Copy file, addition, and deletion counts from the review platform or a successful tool summary for the exact change. Name the source. When permitted, run Git at the repository root or outside any checkout for a standalone patch.
+
+- PR from its merge base — `git diff --shortstat --no-ext-diff --no-textconv <base>...<head> --`. For a direct comparison, use two separate revisions.
+- Local tracked changes — use the same command with `HEAD` alone for the net staged and unstaged diff. Flag untracked files separately.
+- Single unified patch — read the last line of `git apply --stat -- <patch>`. This only displays statistics. Never apply the patch.
+
+If counts are unavailable or the input is partial, state the limit and omit unverified totals. Never estimate from visible hunks or sum commits. Use a tool to add insertions and deletions. Distinguish binary files and generated or mechanical changes where relevant.
+
+Use project limits first. Otherwise aim for 300 changed lines and 10 files. Above 500 lines or 15 files, look for a safe split. Size alone is never a defect.
 
 Explain what makes review hard, such as unrelated behavior, interleaved formatting, or a small change spanning several trust boundaries. Suggest a cut only where both sides can be verified and the first can ship safely with its tests and safeguards. If tightly coupled work must stay together, give a short reading order instead.
 
@@ -53,7 +63,7 @@ Lead with the most consequential finding. Cite the changed file and line or symb
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
 - **Maintainability** — Keep design, test, and readability suggestions separate from defects. Show the exact dependency, assertion, boundary, expression, or name and why the smallest useful edit helps.
-- **Review effort** — For a full review, give the review question, known size, and a concise assessment of cohesion. Include a split or reading order when useful.
+- **Review effort** — For a full review, give the review question, measured size and source or measurement limit, and a concise assessment of cohesion. Include a split or reading order when useful.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
 If nothing material surfaced, say so. State what was checked and any important limits. Never imply that unrun tests passed.
