@@ -179,7 +179,7 @@ class PlanProposalTests(unittest.TestCase):
         self.run_cli(explicit)
         other = old.with_name("unrelated.html")
         other.write_bytes(old.read_bytes())
-        now = 2_000_000_000
+        now = 1_700_000_000
         cutoff = now - 7 * 86400
         for path in (old, explicit, other):
             os.utime(path, (cutoff - 1, cutoff - 1))
@@ -191,6 +191,26 @@ class PlanProposalTests(unittest.TestCase):
         self.assertTrue(recent.exists())
         self.assertIn("Removed 1", self.run_cli(None, "--clean")[0])
         self.assertEqual(set(old.parent.iterdir()), {explicit, other})
+
+    def test_cleanup_preserves_replaced_edited_and_legacy_pages(self) -> None:
+        with patch("webbrowser.get"):
+            replaced, edited, legacy = (Path(self.run_cli(None, "--open")[0]) for _ in range(3))
+
+        copy = self.temp / "copy.html"
+        copy.write_bytes(replaced.read_bytes())
+        copy.replace(replaced)
+        edited.write_bytes(edited.read_bytes().replace(b"Retry policy", b"Local policy"))
+        self.assertIn(b"Local policy", edited.read_bytes())
+        legacy.write_bytes(f"<!-- plan-proposal: {legacy.name} -->\nold page".encode())
+
+        expected = {p: p.read_bytes() for p in (replaced, edited, legacy)}
+        for path in expected:
+            os.utime(path, (1, 1))
+
+        self.run_cli(None, "--fragment")
+        self.assertEqual({p: p.read_bytes() for p in expected}, expected)
+        self.assertIn("Removed 0", self.run_cli(None, "--clean")[0])
+        self.assertEqual({p: p.read_bytes() for p in expected}, expected)
 
     @unittest.skipUnless(os.name == "posix", "requires POSIX symlink and mode support")
     def test_cleanup_refuses_links_and_shared_directories(self) -> None:

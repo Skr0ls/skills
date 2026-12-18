@@ -59,7 +59,7 @@ Add `--mermaid` to the chosen command when a trusted local `mmdc` is available a
 
 Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
 
-Use an explicit new path only for a requested copy or host attachment. The renderer leaves explicit paths alone during cleanup. Each successful render removes managed temporary pages older than seven days. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
+Use an explicit new path only for a requested copy or host attachment. Each successful render removes unchanged managed pages older than seven days. Cleanup skips explicit paths, edited or replaced pages, and legacy pages without a verifiable file identity. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
 
 ### Deliver a standalone page
 

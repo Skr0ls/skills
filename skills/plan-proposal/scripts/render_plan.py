@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import re
@@ -151,8 +152,11 @@ def is_reparse_point(info: os.stat_result) -> bool:
     return os.name == "nt" and bool(info.st_file_attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT)
 
 
-def marker(path: Path) -> bytes:
-    return f"<!-- plan-proposal: {path.name} -->\n".encode("ascii")
+def marker(path: Path, info: os.stat_result, checksum: str) -> bytes:
+    # Bind the marker to the original file and content without exposing filesystem IDs.
+    identity = f"{path.name}:{info.st_dev}:{info.st_ino}:{checksum}"
+    fingerprint = hashlib.sha256(identity.encode("ascii")).hexdigest()
+    return f"<!-- plan-proposal-v2: {fingerprint} -->\n".encode("ascii")
 
 
 def clean_pages(*, all_pages: bool) -> int:
@@ -172,10 +176,19 @@ def clean_pages(*, all_pages: bool) -> int:
             if not all_pages and info.st_mtime >= cutoff:
                 continue
 
-            expected = marker(path)
             with path.open("rb") as page:
-                if page.read(len(expected)) != expected:
+                header = page.readline(128)
+                if not info.st_ino or not header.startswith(b"<!-- plan-proposal-v2: "):
                     continue
+                digest = hashlib.sha256()
+                for block in iter(lambda: page.read(65536), b""):
+                    digest.update(block)
+                if header != marker(path, info, digest.hexdigest()):
+                    continue
+
+            current = path.lstat()
+            if not os.path.samestat(info, current) or current.st_mtime_ns != info.st_mtime_ns:
+                continue
             path.unlink()
             removed += 1
         except FileNotFoundError:
@@ -216,10 +229,11 @@ def main() -> None:
             if folder is None:
                 raise OSError("Temporary plan directory disappeared")
             path = folder / f"plan-{secrets.token_hex(16)}.html"
-            html = marker(path) + html
 
         if path is not None:
             with path.open("xb") as target:
+                if args.open and args.output is None:
+                    target.write(marker(path, path.lstat(), hashlib.sha256(html).hexdigest()))
                 target.write(html)
             path = path.resolve()
     except (OSError, ValueError) as error:

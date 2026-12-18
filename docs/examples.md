@@ -278,7 +278,7 @@ Choose **My own answer** to write a different proposal. Switching to a card keep
 
 The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. If the chat can run the interactive cards, the agent uses `--fragment` and shows the plan there without opening a browser. If the chat only shows static previews or text, a local agent uses `--open` when permitted to save the page and launch your default browser in one call. If the browser fails to start, you still get the file path and the choices in chat.
 
-Inline rendering writes HTML to stdout without creating a page on disk. Browser pages are temporary. Each successful render removes managed pages older than seven days from the same temporary directory. Ask for a saved copy to keep a plan. The renderer excludes explicit output paths and older, unmanaged files from cleanup.
+Inline rendering writes HTML to stdout without creating a page on disk. Browser pages are temporary. Each successful render removes unchanged managed pages older than seven days from the same temporary directory. Ask for a saved copy to keep a plan. Both automatic and manual cleanup skip explicit copies, edited or replaced files, and pages from older versions that lack a verifiable file identity.
 
 To delete **all** managed browser pages across projects, including recent ones, run `python3 scripts/render_plan.py --clean` from the [skill directory](../skills/plan-proposal/). Reopen commands for deleted pages will stop working.
 
