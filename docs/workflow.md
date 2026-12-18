@@ -99,6 +99,17 @@ and leave the role unchanged. Show the resulting role and audit records
 in each case. Stop for review.
 ```
 
+**When delegating**, give the implementer the agreed behavior and stopping point above. Name any required skill in the assignment. For example, add “Use [tdd](examples.md#try-tdd)” if the team chose test-first development. A skill available to the lead may never be selected by the implementer.
+
+```text
+Preserve existing guarantees and test what must stay unchanged.
+Explain any deviation from the proposed approach. If a guarantee
+blocks part of the task, finish independent work and ask the owner
+one concrete question with a recommendation.
+```
+
+For example, if the proposed audit queue can reject a write after the role has changed, the implementer can choose an existing atomic write path. If no supported path can keep that guarantee, bring the decision back to the owner before changing what success means.
+
 If the edits are already mixed together, [commit-split](examples.md#try-commit-split) can suggest how to group them. Use [code-review](examples.md#try-code-review) on the diff. If feedback conflicts with the agreed rule, use [review-triage](examples.md#try-review-triage) to check the claim before applying it.
 
 Once the API passes review, the clients can proceed in parallel if they share no pending edits or fixtures. On rejection, check that the console still shows the old role and the CLI returns a failure status.
