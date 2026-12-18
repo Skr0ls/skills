@@ -336,6 +336,14 @@ Give your agent the [root-cause-analysis directory](../skills/root-cause-analysi
 
 The agent reports what it could confirm, which explanations remain plausible, and the next check or correction. It leaves the project unchanged. A local reproduction can establish a bug even when the logs cannot tie it to the incident.
 
+> Give me only the smallest reproduction for the ticket. Stop before diagnosis.
+
+For example, request the English title and then the German title on the same worker. Compare the second response with a German request on a fresh worker. The agent reports the exact steps, expected and actual titles, and how often the failure repeated from a clean start.
+
+> Trace whether the second request hits the cache or reaches the translator. Keep page contents private.
+
+The agent checks the call sequence with a temporary local trace. It compares results before, during and after tracing and reports if the symptom disappeared under observation.
+
 ## Try skill-audit
 
 Give your agent the [skill-audit directory](../skills/skill-audit/) and the skill you want reviewed, including its helpers. If available, include an original request and the result you received.

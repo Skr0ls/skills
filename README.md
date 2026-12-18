@@ -138,7 +138,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [implementation-verification](skills/implementation-verification/SKILL.md) | Check delivery against requirements and distinguish failures from design deviations. | [Try it](docs/examples.md#try-implementation-verification) |
 | [test-gap-analysis](skills/test-gap-analysis/SKILL.md) | Find regressions the current tests could miss and the smallest checks that would catch them. | [Try it](docs/examples.md#try-test-gap-analysis) |
 | [test-writer](skills/test-writer/SKILL.md) | Write or strengthen automated tests that catch specific regressions in observable behavior. | [Try it](docs/examples.md#try-test-writer) |
-| [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Trace a failure to its cause or identify the check that would distinguish the remaining explanations. | [Try it](docs/examples.md#try-root-cause-analysis) |
+| [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Reproduce a failure for a ticket or trace it locally to distinguish competing causes. | [Try it](docs/examples.md#try-root-cause-analysis) |
 
 ### Simplify a codebase
 
