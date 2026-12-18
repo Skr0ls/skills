@@ -41,16 +41,11 @@ At delivery, use [implementation-verification](docs/examples.md#try-implementati
 - **Workflow guide.** Try the [workflow recipes](docs/workflow.md) on real changes. Check whether readers can skip unnecessary steps, identify the next human decision, and verify the outcome without running every skill.
 - **Documentation scope.** Capture knowledge readers would struggle to recover from code, such as a business exception, a cross-service failure path, or a recovery procedure. Prefer an existing guide, a short example, a decision table, or a diagram. Keep generated reference material in its existing source.
 
-## Other candidates and possible extensions
-
-| Candidate | What to test before adding a skill |
-| --- | --- |
-| `release-readiness` | Check whether a release has unresolved blockers across checks, compatibility, migrations, artifacts, and rollback. Compare with a project-specific release checklist. |
-
 ## Deferred candidates
 
 | Skill | When to revisit |
 | --- | --- |
+| `release-readiness` | Use the project's release checklist and [implementation-verification](skills/implementation-verification/SKILL.md) to check the exact candidate. Revisit if real releases repeatedly miss blockers across build artifacts, rollout order or recovery despite these checks. |
 | `reproduction-first` | Ask [root-cause-analysis](docs/examples.md#try-root-cause-analysis) for a reproducer alone. Revisit if other developers repeatedly cannot replay the supplied steps from a clean start. |
 | `debug-instrumentation` | Use [root-cause-analysis](docs/examples.md#try-root-cause-analysis) for local traces. Revisit if real failures repeatedly require temporary source edits beyond a debugger or one-shot wrapper. |
 | `scope-creep-audit` | Use [implementation-verification](docs/examples.md#try-implementation-verification) for changes beyond the agreement. Revisit if real PRs repeatedly hide unrequested behavior or reviewers flag necessary supporting changes as extra work. |
