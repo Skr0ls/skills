@@ -11,6 +11,8 @@ description: >-
 
 Review only. Leave the project, Git state, and external services untouched. Honor the requested scope and focus. For local changes, include staged, unstaged, and relevant untracked files. If the target is unclear, ask which change to review.
 
+Start every full review by measuring the exact change as described under **Assess review effort**, even when the diff looks small. Keep the numbers internal unless you recommend splitting the PR.
+
 For an independent review, prefer a fresh session when available and authorized, especially if you wrote the change. Pass the original request, constraints, baseline, and access to the actual changes and tests. Leave out the implementation conversation and the author's verdict. Check the evidence yourself. If you share the author's context, disclose that limit when independence matters. Do not delegate again as the assigned reviewer.
 
 ## Compare behavior
@@ -36,13 +38,13 @@ Try to disprove each concern. Find a reachable input or sequence, check upstream
 
 For a full change review, state the main question a human must verify. Check whether each responsibility belongs to it.
 
-Copy file, addition, and deletion counts from the review platform or a successful tool summary for the exact change. Name the source. When permitted, run Git at the repository root or outside any checkout for a standalone patch.
+Use the review platform's counts or a successful tool summary. When permitted, run Git at the repository root or outside any checkout for a standalone patch.
 
 - PR from its merge base — `git diff --shortstat --no-ext-diff --no-textconv <base>...<head> --`. For a direct comparison, use two separate revisions.
 - Local tracked changes — use the same command with `HEAD` alone for the net staged and unstaged diff. Flag untracked files separately.
 - Single unified patch — read the last line of `git apply --stat -- <patch>`. This only displays statistics. Never apply the patch.
 
-If counts are unavailable or the input is partial, state the limit and omit unverified totals. Never estimate from visible hunks or sum commits. Use a tool to add insertions and deletions. Distinguish binary files and generated or mechanical changes where relevant.
+If counts are unavailable or the input is partial, omit unverified totals. Never estimate from visible hunks or sum commits. Use a tool to add insertions and deletions. Distinguish binary files and generated or mechanical changes where relevant.
 
 Use project limits first. Otherwise aim for 300 changed lines and 10 files. Above 500 lines or 15 files, look for a safe split. Size alone is never a defect.
 
@@ -63,7 +65,7 @@ Lead with the most consequential finding. Cite the changed file and line or symb
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
 - **Maintainability** — Keep design, test, and readability suggestions separate from defects. Show the exact dependency, assertion, boundary, expression, or name and why the smallest useful edit helps.
-- **Review effort** — For a full review, give the review question, measured size and source or measurement limit, and a concise assessment of cohesion. Include a split or reading order when useful.
+- **Review effort** — Report the review question and any useful guidance on cohesion or reading order. Include measured file and line counts with their source only when recommending a concrete split. Otherwise omit size, its source, and measurement caveats.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
 If nothing material surfaced, say so. State what was checked and any important limits. Never imply that unrun tests passed.

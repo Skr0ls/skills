@@ -103,7 +103,7 @@ Give your reviewer the [code-review directory](../skills/code-review/), the chan
 
 The reviewer compares behavior across revisions, checks each concern against callers and tests, and reads the changed code for clarity. It reports concrete defects separately from readability suggestions and leaves the project unchanged. A full review also covers size and cohesion. A small unrelated billing change may warrant its own PR even when a large set of booking fixtures belongs with the fix.
 
-For exact counts, provide the PR, its base and head revisions, or a single complete patch. The reviewer cites the platform or Git summary. If you share only an excerpt, the reviewer explains what it could assess and omits unverified totals.
+The reviewer checks size in the background. Only a concrete recommendation to split the PR includes verified counts and their source, when available.
 
 For an independent review, start a fresh session with the original task, constraints, and changes. Leave out the author's conclusions.
 
