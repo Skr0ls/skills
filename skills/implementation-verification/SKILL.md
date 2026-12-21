@@ -25,9 +25,9 @@ description: >-
 
 ## Follow one task across PRs
 
-When several PRs contribute to the task, identify the requested integration target and the relevant changes from each PR. Verify what actually reached that target, including squash merges, later edits, and reversions. Distinguish pending changes from delivered behavior. Do not merge branches to manufacture evidence.
-
-Map each criterion once across the contributing PRs. Check the handoff between components on the integrated revision, including a failure path where relevant. Green checks on separate branches cannot prove that the combined flow works. If no combined result is available, mark dependent outcomes **Unverified** and name the integration check needed. A confirmed missing part on the requested target still counts as a gap.
+1. For each outcome touched more than once, trace the PR that established it through later changes to the requested integration target. Account for squashes, reversions and pending changes. At component boundaries, follow the version actually consumed. Do not merge branches to manufacture evidence.
+2. Recheck the same observable case on the earlier revision and the target. Include a boundary or failure case that distinguishes the two, such as existing data after an upgrade. Check whether the original test would catch the difference. Passing checks on separate branches cannot establish combined behavior.
+3. If the outcome regressed, cite the last confirmed working behavior, the change that broke it and the target evidence together. If attribution is uncertain, report the confirmed gap without guessing the culprit. If the combined result is unavailable, mark dependent outcomes **Unverified** and name the missing integration check.
 
 ## Check each outcome
 
@@ -52,7 +52,7 @@ Split independently testable cases when their verdicts differ. Keep unknown beha
 
 Lead with the overall result and the most consequential gap. Report **incomplete** for any failed or partial requirement, **inconclusive** for unresolved verification gaps alone, and **complete** only when every applicable requirement is verified.
 
-Identify the target and use one row per outcome. For work spanning PRs, cite contributing PRs and integrated evidence together. Keep the reason an outcome is required separate from proof of its implementation.
+Identify the target and use one row per outcome. For work spanning PRs, include the relevant PRs and the decisive target check in the same row. Keep the reason an outcome is required separate from proof of its implementation.
 
 | Requirement | Source | Verdict | Implementation evidence | Remaining action |
 | --- | --- | --- | --- | --- |
