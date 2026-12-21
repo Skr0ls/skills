@@ -16,13 +16,14 @@ Report in chat. Keep files, Git, trackers, and live systems unchanged. Ask for t
 
 1. State the decision and what would have to be true for it to work. Include implicit assumptions. Drop a claim if reversing it would change neither the action nor its scope, risk, or timing.
 2. Separate requirements and preferences from factual claims. A requirement to prevent duplicate deliveries does not establish that the receiver deduplicates them.
-3. Split claims that need different evidence. For example, a client might reuse an ID while the receiver ignores it, or the receiver might remember it for only part of the retry window.
+3. Split claims that need different evidence. For a consequential failure, assess separately whether the trigger can occur in the target environment and how the system behaves if it does.
 
 ## Check the evidence
 
 - Inspect the strongest relevant sources available. Cite a contract clause, code path, test assertion, dated observation, or explicit user statement. Trace repeated claims back to their origin.
 - Match the evidence to the exact conditions of the decision. Check scope, version, environment, and time window where relevant. A fake provider demonstrates the client's behavior only within that setup.
 - Look for a counterexample or competing explanation. If sources disagree, show which conditions each covers. Keep the claim open if the conflict cannot be resolved.
+- When deployment evidence is missing, still trace the conditional behavior. Give the smallest local example with the trigger and an observable result that would expose a wrong decision. Cite the rule behind the expected result or flag it as unresolved. A simulated trigger alone cannot establish production exposure.
 - Use a small, safe local check when it can settle a claim. Distinguish observed results from inference. A failed search or an unrun test cannot disprove a claim.
 
 # Output

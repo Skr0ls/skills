@@ -53,6 +53,8 @@ Suppose the test uses an in-memory fake. The provider treats IDs as new ten minu
 | A completed request is protected for 30 minutes. | Contradicted by the ten-minute limit. | A retry 11 minutes after completion can deliver a second report. |
 | Retrying while the first request is running is safe. | Unverified. The test only covers sequential calls. | Check the provider's concurrent request guarantee before relying on even a shorter retry window. |
 
+Even without production retry settings, the agent can propose a local check. Simulate a lost response after delivery, advance the clock 11 minutes, then retry with the same ID. A second delivery under the provider's expiration rule would disprove the 30-minute guarantee. Whether production retries that late remains open.
+
 The agent reports the evidence in chat. For an interactive challenge to the plan, use [grill-me](#try-grill-me). To decide whether the feature is worth building, use [idea-validation](#try-idea-validation).
 
 ## Try backward-compatibility-audit
