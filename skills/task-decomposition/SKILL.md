@@ -19,7 +19,12 @@ For a save-only request, check the agreed breakdown against current progress and
 - Read the issue, ticket, spec, or conversation and the accepted decisions. Preserve requirement IDs and reuse any task list, including OpenSpec tasks. Distinguish required behavior from suggested implementation details.
 - Use an agreed technical design to identify shared contracts, ordering constraints, and failure paths. A missing design section is fine. Check current progress, linked PRs, and child items before proposing more work. Keep completed work visible and split only what remains.
 - Inspect project guidance, affected entry points, consumers, and tests. Identify constraints that must hold after every merge, including permissions, compatibility, and data integrity.
-- If an open decision changes the split, ask one focused question and mark affected work blocked. Keep independent work visible.
+
+## Resolve only material gaps
+
+- If competing interpretations change an acceptance check or a safe PR boundary, use `behavior-specification` when available. With or without it, show the smallest pair of contrasting cases. Keep known outcomes intact and mark only the disputed result open.
+- Ask one focused question and wait before proposing PRs for the affected work. Keep independent work visible. For other decisions that block the split, ask directly.
+- Once resolved, carry the examples into the relevant PR checks. Agreement on behavior alone does not approve the split. When the rules are clear, go straight to the breakdown without a confirmation round.
 
 ## Find reviewable changes
 

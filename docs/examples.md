@@ -388,6 +388,8 @@ The clients can proceed in parallel if they share no pending edits or fixtures. 
 
 Only the agreed plan is updated, using [work-item-writer](#try-work-item-writer) when available. You can instead specify a comment, a shared planning document, or a new local file. The agent can suggest a separate ticket for an independently tracked outcome. It creates no branches, PRs, or child tickets.
 
+If the ticket says to audit only successful changes but an example also logs denied attempts, expect a question before the agent splits that work. The agent contrasts the two cases using [behavior-specification](#try-behavior-specification) when available and carries your answer into the PR checks. Clear requirements go straight to the breakdown.
+
 Use [plan-proposal](#try-plan-proposal) for open design choices and [commit-split](#try-commit-split) to organize existing edits into commits.
 
 ## Try tdd
