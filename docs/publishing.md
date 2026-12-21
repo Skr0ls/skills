@@ -21,9 +21,13 @@ After the checks pass, inspect `"$stage/source"`. Run the [local marketplace ins
 
 Run `bun test tests/opencode.test.js` in the extracted source. Use [local installation](../README.md#installation-options) in disposable profiles. Start the clients in an unrelated directory so the repository's maintainer skills cannot mask discovery errors.
 
-- In OpenCode 2, check that `portable-skills` is active. Compare `opencode api skill.list` with the catalog. Give the project its own `code-review` and verify that it still wins. Check `npm pack --dry-run --ignore-scripts` for the plugin entry point and skill resources.
+- In OpenCode 2, check that `portable-skills` is active. Compare `opencode api skill.list` with the catalog excluding `ps-design`, which appears in `opencode api command.list` instead. Give the project its own `code-review` and verify that it still wins. Check `npm pack --dry-run --ignore-scripts` for the plugin entry point and skill resources.
 - In Kimi Code, check `/plugins info portable-skills` and try `/skill:portable-skills:grill-me` with a sample plan. Verify that only the public catalog appears under this plugin.
 - In both installations, render a sample `plan-proposal` fragment using the installed helper and template. Check the [public commands](../README.md#install-the-plugin) after publishing. OpenCode reads the Git package. Kimi uses the repository archive at the release tag.
+
+## Check the design workflow
+
+Try [the workflow command](../README.md#optional-design-workflow) in each of the four clients with the [audit example](examples.md#try-ps-design). Check that the task reaches the same session, the agent can load both stages, and a settled decision ends the conversation without starting implementation. Use the interactive OpenCode client for slash commands.
 
 ## OpenAI
 
@@ -34,7 +38,7 @@ git archive --format=zip --output=../portable-skills.zip HEAD plugin.json LICENS
 unzip -l ../portable-skills.zip
 ```
 
-Check that `plugin.json` sits at the ZIP root and every skill includes its resources. Exclude project tools, workflows, and local configuration. Compare the listing fields and icon against [OpenAI's package checks](https://developers.openai.com/plugins/deploy/submission-errors).
+Check that `plugin.json` sits at the ZIP root and every skill includes its resources, including `ps-design/agents/openai.yaml`. Exclude project tools, GitHub Actions workflows, and local configuration. Compare the listing fields and icon against [OpenAI's package checks](https://developers.openai.com/plugins/deploy/submission-errors).
 
 In the [Plugins dashboard](https://platform.openai.com/plugins), choose the publishing organization and verified identity. Upload the ZIP, check the imported metadata, and review automated findings for every skill. Confirm attestations only after reviewing them. Review approval and publication are separate steps.
 

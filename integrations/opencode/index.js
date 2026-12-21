@@ -22,10 +22,25 @@ export default {
       .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
       .map(entry => readSkill(entry.name));
 
+    const design = skills.find(skill => skill.id === 'ps-design');
     await ctx.skill.transform(editor => {
       for (const skill of skills) {
-        if (!editor.get(skill.id)) editor.add(skill);
+        if (skill !== design && !editor.get(skill.id)) editor.add(skill);
       }
+    });
+
+    if (!design) return;
+    await ctx.command.transform(editor => {
+      editor.add({
+        name: design.id,
+        description: design.description,
+        async execute({ sessionID, prompt, delivery }) {
+          await ctx.session.prompt({
+            ...prompt, sessionID, delivery,
+            text: design.content + '\n\nExplicit request for ps-design: ' + (prompt.text ?? ''),
+          });
+        },
+      });
     });
   },
 };

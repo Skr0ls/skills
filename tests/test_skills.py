@@ -58,6 +58,16 @@ class PluginTests(unittest.TestCase):
         self.assertIn("skills", package["files"])
         self.assertNotIn(".agents", package["files"])
 
+    def test_design_workflow_is_opt_in_and_ships_both_stages(self) -> None:
+        skills = ROOT / "skills"
+        design = skills / "ps-design"
+        policy = yaml.safe_load((design / "agents/openai.yaml").read_text(encoding="utf-8"))
+        self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
+        instructions = (design / "SKILL.md").read_text(encoding="utf-8")
+        for stage in ("grill-me", "plan-proposal"):
+            self.assertIn(stage, instructions)
+            self.assertTrue((skills / stage / "SKILL.md").is_file())
+
 
 class CatalogTests(unittest.TestCase):
     def test_portable_skills_match_catalog_and_examples(self) -> None:
@@ -202,6 +212,18 @@ class SkillToolTests(unittest.TestCase):
         self.entry.write_text(SAMPLE, encoding="utf-8")
         (self.folder / "vendor").mkdir()
         self.assertIn("vendor", self.validate(False))
+
+    def test_checks_agent_metadata_layout(self) -> None:
+        self.folder.mkdir()
+        self.entry.write_text(SAMPLE, encoding="utf-8")
+        agents = self.folder / "agents"
+        agents.mkdir()
+        policy = agents / "openai.yaml"
+        self.assertIn("agents/", self.validate(False))
+        policy.write_text("policy: {allow_implicit_invocation: false}", encoding="utf-8")
+        self.validate(True)
+        (agents / "extra.yaml").touch()
+        self.assertIn("agents/", self.validate(False))
 
     def test_rejects_incomplete_or_invalid_documents(self) -> None:
         documents = {

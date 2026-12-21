@@ -22,6 +22,7 @@ function siteLinks(text: string) {
   return text
     .replace(/\]\((?:docs\/examples\.md|examples\.md)?#try-([\w-]+)\)/g, '](' + base + 'catalog/$1/)')
     .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
+    .replaceAll('](../README.md#optional-design-workflow)', '](' + base + 'getting-started/#optional-design-workflow)')
     .replaceAll('](../README.md#', '](' + repo + '#')
     .replace(/\]\((?:\.\.\/)?skills\/([^)]+)\)/g, (_, path) => {
       const view = path.endsWith('/') ? 'tree' : 'blob';
@@ -71,7 +72,8 @@ export const collections = {
             const demo = name === 'plan-proposal'
               ? '[Try the interactive import plan](' + base + 'getting-started/#plan-proposal)'
               : '';
-            const install = '```sh\nnpx skills add Skr0ls/skills/skills --skill ' + name + '\n```';
+            const selection = name === 'ps-design' ? 'ps-design grill-me plan-proposal' : name;
+            const install = '```sh\nnpx skills add Skr0ls/skills/skills --skill ' + selection + '\n```';
             await page('catalog/' + name, name, [
               summary, demo, '## Example', examples.get('Try ' + name), '## Install this skill', install,
               '[Full plugin](' + base + 'getting-started/) · [Skill instructions](' + repo + '/blob/main/skills/' + name + '/SKILL.md)',

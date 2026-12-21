@@ -292,6 +292,18 @@ Remote sessions without interactive chat use a downloadable file or labeled choi
 
 The summary explains how the proposed update preserves local edits and keeps the previous version available. It identifies the unresolved choice separately. If you requested a diagram, it shows the proposed flow in editable form. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
 
+## Try ps-design
+
+Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#optional-design-workflow) or ask by name.
+
+> Use ps-design. We change a role, then write an audit entry. Both writes can share a SQL transaction. We also have a background worker. What if the audit write fails? Keep this in chat.
+
+Expect one question about whether an unaudited change may take effect. Try replying with a constraint alone.
+
+> The old role must stay in effect if audit fails. The admin can check the result later.
+
+The agent can now compare an immediate result with a pending request. Both must commit the role and audit together. A useful check forces an audit failure and verifies that the old role still applies. If you already settled on a synchronous rollback, the agent should summarize it and stop. Approval covers the design only.
+
 ## Try readme-audit
 
 Give your agent the [readme-audit directory](../skills/readme-audit/) and the checkout or release the README describes.

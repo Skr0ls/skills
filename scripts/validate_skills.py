@@ -66,6 +66,11 @@ def check_skill(folder: Path) -> str:
     for child in folder.iterdir():
         if child.name in {"SKILL.md", ".DS_Store"}:
             continue
+        if child.name == "agents" and child.is_dir() and not child.is_symlink():
+            policy = child / "openai.yaml"
+            if list(child.iterdir()) != [policy] or policy.is_symlink() or not policy.is_file():
+                raise ValueError("agents/ may contain only a local openai.yaml")
+            continue
         if child.is_symlink() or child.name not in RESOURCES or not child.is_dir():
             raise ValueError(f"unexpected entry {child.name}")
     return check_document(entry)

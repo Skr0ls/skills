@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 33 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 34 skills work across languages and frameworks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -66,6 +66,23 @@ Start a fresh session in your project. In Codex or Claude Code, look for `portab
 > Grill me on this plan. If a CSV import times out, the client will send the file again automatically.
 
 Expect a focused question and a recommendation before any implementation.
+
+### Optional design workflow
+
+Use [ps-design](docs/examples.md#try-ps-design) to challenge a proposal and compare the remaining options in one conversation. Append your proposal to the command in your agent.
+
+| Full plugin | Start the workflow |
+| --- | --- |
+| Codex | `$portable-skills:ps-design` |
+| Claude Code | `/portable-skills:ps-design` |
+| OpenCode 2 interactive session | `/ps-design` |
+| Kimi Code | `/skill:portable-skills:ps-design` |
+
+With a selective install, include all three skills and ask the agent to use `ps-design` by name. OpenCode's slash command requires the native plugin and its interactive client.
+
+```sh
+npx skills add Skr0ls/skills/skills --skill ps-design grill-me plan-proposal
+```
 
 ## One task, three skills
 
@@ -137,6 +154,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
 | [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, update, or comment on a ticket as requirements and design decisions settle. | [Try it](docs/examples.md#try-work-item-writer) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
+| [ps-design](skills/ps-design/SKILL.md) | Challenge a proposed design with grill-me, then compare viable alternatives with plan-proposal when a choice remains. | [Try it](docs/examples.md#try-ps-design) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
 | [task-decomposition](skills/task-decomposition/SKILL.md) | Break an agreed change into small, independently reviewable PRs and identify what can run in parallel. | [Try it](docs/examples.md#try-task-decomposition) |
 
@@ -333,6 +351,8 @@ python scripts/new_skill.py docs-link-audit
 The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md) and refuses to overwrite an existing directory. Replace every `[TODO: ...]` marker. Describe when the skill applies, what it may change, and how to verify its output.
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
+
+For an optional workflow, name the skills it needs and include them in the selective installation example on the site. [ps-design](skills/ps-design/SKILL.md) uses [agents/openai.yaml](skills/ps-design/agents/openai.yaml) to require explicit invocation in Codex. Its portable instructions also state when to skip it.
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
 

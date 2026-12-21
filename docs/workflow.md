@@ -1,10 +1,11 @@
 # How to combine skills
 
-Start with the next decision you need to make. Each skill works on its own. Replace the sample details with your own, send one prompt at a time, and review the result before continuing.
+Start with the next decision you need to make. Replace the sample details with your own, send one prompt at a time, and review the result before continuing.
 
 | What do you know so far? | Start here |
 | --- | --- |
 | Someone has proposed a feature. I need to decide whether to build it. | [Test an idea](#test-an-idea) |
+| I have a design with unresolved risks and want to choose a way forward. | [Agree on a design](#agree-on-a-design) |
 | I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
 | The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
 | I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
@@ -30,6 +31,16 @@ updates succeeded. Ask one question at a time.
 ```
 
 Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challenge. If several designs still look viable, ask [plan-proposal](examples.md#try-plan-proposal) for the trade-offs before choosing one.
+
+## Agree on a design
+
+For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#optional-design-workflow). The full plugin includes both supporting skills.
+
+1. If a risk changes which approaches are viable, `grill-me` asks one question and waits for your answer. Ask to pause after the interview if you want to review the constraints first.
+2. With two or more viable options, the agent moves to `plan-proposal` automatically. Check how each option handles the failure and what would demonstrate that the safeguard works. You can answer only part of the proposal.
+3. If you have already made the decision, the agent summarizes it without another vote. Approval ends at the design. Ask separately for a delivery order or implementation.
+
+Skip the interview by using `plan-proposal` directly when you already know the constraints.
 
 ## Fix a small bug
 
@@ -67,7 +78,15 @@ and what gets stored if the audit write fails. Flag any open questions.
 
 **Ask the owner.** Should the request fail immediately or stay pending for a retry? Suppose the owner chooses immediate failure. If you can edit the acceptance criteria, add the agreed rule there. Otherwise, [draft a comment](examples.md#try-work-item-writer) for the team.
 
-If the mechanism is still open, use [plan-proposal](examples.md#try-plan-proposal) to compare options. If you already have a design, [grill-me](examples.md#try-grill-me) can challenge it. Skip both when the choice is settled. Share the agreed design [where the team can access it](examples.md#carry-one-decision-through-delivery) if someone else needs it.
+Pick the next step that fits your team. These examples work with a single skill, a plugin, or a task in your existing planning process.
+
+| What do you already have? | What could you ask? |
+| --- | --- |
+| A rule, with several ways to implement it | Use [plan-proposal](examples.md#try-plan-proposal) to compare ways to keep the role change and its audit record consistent. |
+| A proposed design you want to challenge | Use [grill-me](examples.md#try-grill-me) on our plan to send the audit event after saving the role. What happens if the process stops between those steps? |
+| An approved design and a small, agreed task | Implement the API change in AUTH-42 with its regression test. Leave the CLI untouched. |
+
+If the work already fits one PR, you can skip the breakdown below. Share the agreed design [where the team can access it](examples.md#carry-one-decision-through-delivery) if someone else needs it.
 
 ### Decide what can ship separately
 
