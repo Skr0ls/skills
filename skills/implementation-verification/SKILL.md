@@ -37,6 +37,12 @@ description: >-
 4. Compare the implementation with the agreed design. For a different approach, test the guarantee the design was meant to protect. A different mechanism alone does not fail a requirement. A violated guarantee or mandatory mechanism does.
 5. Check coverage both ways. Account for each applicable criterion or scenario, then look for material changes without a matching requirement. Report those separately with evidence and any uncertainty about attribution. Exclude unrelated pre-existing edits and work needed to deliver the requirement.
 
+## Check for implicit behavior changes
+
+When a change moves where a value is read, state is kept or an effect occurs, compare the affected caller on the baseline and the target. Look beyond a successful first call. For example, change a setting between two operations in the same process, or fail partway through and inspect what the next attempt sees. Follow the actual lifetime and wiring.
+
+If the agreement protects the behavior, include it in the verdict. Otherwise flag a material difference separately as a compatibility risk and name the decision needed. A mechanism change alone is insufficient. If the baseline is unavailable, state what remains unknown.
+
 ## Classify the evidence
 
 | Verdict | Use when |
@@ -57,6 +63,8 @@ Identify the target and use one row per outcome. For work spanning PRs, include 
 | Requirement | Source | Verdict | Implementation evidence | Remaining action |
 | --- | --- | --- | --- | --- |
 | [Expected outcome] | [Exact origin] | [Verdict] | [Observed behavior or evidence gap] | [Smallest check, correction, or none] |
+
+For each material compatibility risk, give one concrete counterexample in the report. Choose inputs that force different outcomes, state what stays alive between steps and predict what the caller sees on each version. Label predictions separately from observed results.
 
 Report material design deviations separately with the agreed approach, actual mechanism, evidence of impact, and any decision still needed. Include scope additions and checks skipped with reasons.
 
