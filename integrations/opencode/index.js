@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../skills/', import.meta.url));
+const workflowIds = new Set(['ps-design', 'ps-review']);
 
 function readSkill(id) {
   const path = join(root, id, 'SKILL.md');
@@ -22,25 +23,27 @@ export default {
       .filter(entry => entry.isDirectory() && !entry.name.startsWith('.'))
       .map(entry => readSkill(entry.name));
 
-    const design = skills.find(skill => skill.id === 'ps-design');
     await ctx.skill.transform(editor => {
       for (const skill of skills) {
-        if (skill !== design && !editor.get(skill.id)) editor.add(skill);
+        if (!workflowIds.has(skill.id) && !editor.get(skill.id)) editor.add(skill);
       }
     });
 
-    if (!design) return;
     await ctx.command.transform(editor => {
-      editor.add({
-        name: design.id,
-        description: design.description,
-        async execute({ sessionID, prompt, delivery }) {
-          await ctx.session.prompt({
-            ...prompt, sessionID, delivery,
-            text: design.content + '\n\nExplicit request for ps-design: ' + (prompt.text ?? ''),
-          });
-        },
-      });
+      for (const skill of skills) {
+        if (!workflowIds.has(skill.id)) continue;
+
+        editor.add({
+          name: skill.id,
+          description: skill.description,
+          async execute({ sessionID, prompt, delivery }) {
+            await ctx.session.prompt({
+              ...prompt, sessionID, delivery,
+              text: skill.content + '\n\nExplicit request for ' + skill.id + ': ' + (prompt.text ?? ''),
+            });
+          },
+        });
+      }
     });
   },
 };

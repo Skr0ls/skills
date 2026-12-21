@@ -294,7 +294,7 @@ The summary explains how the proposed update preserves local edits and keeps the
 
 ## Try ps-design
 
-Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#optional-design-workflow) or ask by name.
+Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#optional-workflows) or ask by name.
 
 > Use ps-design. We change a role, then write an audit entry. Both writes can share a SQL transaction. We also have a background worker. What if the audit write fails? Keep this in chat.
 
@@ -303,6 +303,16 @@ Expect one question about whether an unaudited change may take effect. Try reply
 > The old role must stay in effect if audit fails. The admin can check the result later.
 
 The agent can now compare an immediate result with a pending request. Both must commit the role and audit together. A useful check forces an audit failure and verifies that the old role still applies. If you already settled on a synchronous rollback, the agent should summarize it and stop. Approval covers the design only.
+
+## Try ps-review
+
+Start [ps-review](../skills/ps-review/) with the [command for your client](../README.md#optional-workflows) or ask by name. It runs [code-review](#try-code-review) on the change and [implementation-verification](#try-implementation-verification) on the delivery target.
+
+> Use ps-review on this branch against main. EXP-5 requires a CSV header even for an empty export, both in the API and in the console. The API can ship first. Check the branch tip and tell me whether we can merge this PR and close EXP-5.
+
+If the API returns the header and the console still calls the old endpoint, the report can recommend merging a sound API change while keeping EXP-5 open. It should show the console call and identify the remaining check for an empty export.
+
+If the ticket is unavailable, the agent can still review the diff. It asks for the missing criteria and leaves delivery unverified. It never edits files, merges the PR or closes the ticket.
 
 ## Try readme-audit
 

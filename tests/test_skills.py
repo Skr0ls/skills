@@ -58,15 +58,22 @@ class PluginTests(unittest.TestCase):
         self.assertIn("skills", package["files"])
         self.assertNotIn(".agents", package["files"])
 
-    def test_design_workflow_is_opt_in_and_ships_both_stages(self) -> None:
+    def test_workflows_are_opt_in_and_ship_both_stages(self) -> None:
         skills = ROOT / "skills"
-        design = skills / "ps-design"
-        policy = yaml.safe_load((design / "agents/openai.yaml").read_text(encoding="utf-8"))
-        self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
-        instructions = (design / "SKILL.md").read_text(encoding="utf-8")
-        for stage in ("grill-me", "plan-proposal"):
-            self.assertIn(stage, instructions)
-            self.assertTrue((skills / stage / "SKILL.md").is_file())
+        workflows = {
+            "ps-design": ("grill-me", "plan-proposal"),
+            "ps-review": ("code-review", "implementation-verification"),
+        }
+        for name, stages in workflows.items():
+            with self.subTest(workflow=name):
+                workflow = skills / name
+                policy = yaml.safe_load((workflow / "agents/openai.yaml").read_text(encoding="utf-8"))
+                self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
+
+                instructions = (workflow / "SKILL.md").read_text(encoding="utf-8")
+                for stage in stages:
+                    self.assertIn(stage, instructions)
+                    self.assertTrue((skills / stage / "SKILL.md").is_file())
 
 
 class CatalogTests(unittest.TestCase):

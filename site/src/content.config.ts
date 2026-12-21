@@ -5,6 +5,11 @@ import { renderMermaidSVG } from 'beautiful-mermaid';
 import { base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
 import planDemo from './plan-demo.json';
 
+const workflowInstalls: Record<string, string> = {
+  'ps-design': 'ps-design grill-me plan-proposal',
+  'ps-review': 'ps-review code-review implementation-verification',
+};
+
 function interactivePlan() {
   // Use the pure renderer. The CLI also cleans up old plans on the user's machine.
   const fragment = execFileSync(process.platform === 'win32' ? 'python' : 'python3', [
@@ -22,7 +27,7 @@ function siteLinks(text: string) {
   return text
     .replace(/\]\((?:docs\/examples\.md|examples\.md)?#try-([\w-]+)\)/g, '](' + base + 'catalog/$1/)')
     .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
-    .replaceAll('](../README.md#optional-design-workflow)', '](' + base + 'getting-started/#optional-design-workflow)')
+    .replaceAll('](../README.md#optional-workflows)', '](' + base + 'getting-started/#optional-workflows)')
     .replaceAll('](../README.md#', '](' + repo + '#')
     .replace(/\]\((?:\.\.\/)?skills\/([^)]+)\)/g, (_, path) => {
       const view = path.endsWith('/') ? 'tree' : 'blob';
@@ -72,7 +77,7 @@ export const collections = {
             const demo = name === 'plan-proposal'
               ? '[Try the interactive import plan](' + base + 'getting-started/#plan-proposal)'
               : '';
-            const selection = name === 'ps-design' ? 'ps-design grill-me plan-proposal' : name;
+            const selection = workflowInstalls[name] ?? name;
             const install = '```sh\nnpx skills add Skr0ls/skills/skills --skill ' + selection + '\n```';
             await page('catalog/' + name, name, [
               summary, demo, '## Example', examples.get('Try ' + name), '## Install this skill', install,

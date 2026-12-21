@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 34 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 35 skills work across languages and frameworks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -67,21 +67,25 @@ Start a fresh session in your project. In Codex or Claude Code, look for `portab
 
 Expect a focused question and a recommendation before any implementation.
 
-### Optional design workflow
+### Optional workflows
 
-Use [ps-design](docs/examples.md#try-ps-design) to challenge a proposal and compare the remaining options in one conversation. Append your proposal to the command in your agent.
+Each workflow is a shortcut for two skills in the same conversation. You can still use either skill on its own.
 
-| Full plugin | Start the workflow |
-| --- | --- |
-| Codex | `$portable-skills:ps-design` |
-| Claude Code | `/portable-skills:ps-design` |
-| OpenCode 2 interactive session | `/ps-design` |
-| Kimi Code | `/skill:portable-skills:ps-design` |
+- Use [ps-design](docs/examples.md#try-ps-design) with a proposal to challenge assumptions and compare the remaining options.
+- Use [ps-review](docs/examples.md#try-ps-review) with a diff, the task and the revision to check. Get separate answers to “Can we merge this PR?” and “Can we close the task?”
 
-With a selective install, include all three skills and ask the agent to use `ps-design` by name. OpenCode's slash command requires the native plugin and its interactive client.
+| Full plugin | Design | Review |
+| --- | --- | --- |
+| Codex | `$portable-skills:ps-design` | `$portable-skills:ps-review` |
+| Claude Code | `/portable-skills:ps-design` | `/portable-skills:ps-review` |
+| OpenCode 2 interactive session | `/ps-design` | `/ps-review` |
+| Kimi Code | `/skill:portable-skills:ps-design` | `/skill:portable-skills:ps-review` |
+
+Append your request to the command. For a selective install, run the line for your workflow and ask the agent to use it by name. OpenCode's slash commands require the native plugin and its interactive client.
 
 ```sh
 npx skills add Skr0ls/skills/skills --skill ps-design grill-me plan-proposal
+npx skills add Skr0ls/skills/skills --skill ps-review code-review implementation-verification
 ```
 
 ## One task, three skills
@@ -169,6 +173,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | Skill | Use it to | Example |
 | --- | --- | --- |
 | [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, readability, and review effort. | [Try it](docs/examples.md#try-code-review) |
+| [ps-review](skills/ps-review/SKILL.md) | Combine code-review and implementation-verification to assess merge risks and task completion in one report. | [Try it](docs/examples.md#try-ps-review) |
 | [dependency-boundary-audit](skills/dependency-boundary-audit/SKILL.md) | Check dependencies against agreed boundaries and see what architecture tests miss. | [Try it](docs/examples.md#try-dependency-boundary-audit) |
 | [backward-compatibility-audit](skills/backward-compatibility-audit/SKILL.md) | Check whether older clients, scripts, or saved data still work with a changed implementation. | [Try it](docs/examples.md#try-backward-compatibility-audit) |
 | [review-triage](skills/review-triage/SKILL.md) | Check existing review comments against the code and decide which fixes are justified. | [Try it](docs/examples.md#try-review-triage) |
@@ -352,7 +357,7 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
-For an optional workflow, name the skills it needs and include them in the selective installation example on the site. [ps-design](skills/ps-design/SKILL.md) uses [agents/openai.yaml](skills/ps-design/agents/openai.yaml) to require explicit invocation in Codex. Its portable instructions also state when to skip it.
+For an [optional workflow](#optional-workflows), name the supporting skills and include them in the selective install commands here and on the site. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and register the command in the [OpenCode plugin](integrations/opencode/index.js).
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
 

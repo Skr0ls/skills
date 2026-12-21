@@ -10,6 +10,7 @@ Start with the next decision you need to make. Replace the sample details with y
 | The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
 | I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
 | My local changes pass the tests. I want a second opinion before opening a PR. | [Prepare a PR](#prepare-a-pr) |
+| I need to decide whether to merge a PR and whether to close the task. | [Check the combined result](#check-the-combined-result) |
 | A reviewer has proposed a fix. I need to decide whether to apply it. | [Triage review feedback](#triage-review-feedback) |
 
 ## Test an idea
@@ -34,7 +35,7 @@ Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challeng
 
 ## Agree on a design
 
-For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#optional-design-workflow). The full plugin includes both supporting skills.
+For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#optional-workflows). The full plugin includes both supporting skills.
 
 1. If a risk changes which approaches are viable, `grill-me` asks one question and waits for your answer. Ask to pause after the interview if you want to review the constraints first.
 2. With two or more viable options, the agent moves to `plan-proposal` automatically. Check how each option handles the failure and what would demonstrate that the safeguard works. You can answer only part of the proposal.
@@ -134,6 +135,18 @@ If the edits are already mixed together, [commit-split](examples.md#try-commit-s
 Once the API passes review, the clients can proceed in parallel if they share no pending edits or fixtures. On rejection, check that the console still shows the old role and the CLI returns a failure status.
 
 ### Check the combined result
+
+When you need both a PR review and a decision about the whole task, use [ps-review](examples.md#try-ps-review). Give it the diff range and the revision that represents delivery. These can cover different amounts of work.
+
+```text
+Use ps-review on the CLI changes in main...HEAD. Check AUTH-42 on HEAD,
+including the API and console changes already merged into main.
+Can we merge the CLI change? Can we close AUTH-42?
+```
+
+The report separates defects introduced by the CLI change from unmet requirements elsewhere. If a later PR broke a previously working case, expect evidence from both revisions. You decide whether to merge or close the task.
+
+For a delivery check alone, use [implementation-verification](examples.md#try-implementation-verification).
 
 ```text
 Use implementation-verification on AUTH-42 against the merged revision.

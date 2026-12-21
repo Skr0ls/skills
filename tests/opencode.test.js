@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import plugin from '../integrations/opencode/index.js';
 
+const workflows = ['ps-design', 'ps-review'];
+
 test('registers portable skills once and keeps existing definitions', async () => {
   const skills = new Map();
   const editor = {
@@ -21,7 +23,7 @@ test('registers portable skills once and keeps existing definitions', async () =
 
   const root = fileURLToPath(new URL('../skills/', import.meta.url));
   const ids = readdirSync(root, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && entry.name !== 'ps-design')
+    .filter(entry => entry.isDirectory() && !workflows.includes(entry.name))
     .map(entry => entry.name);
   expect([...skills.keys()].sort()).toEqual(ids.sort());
 
@@ -40,7 +42,7 @@ test('registers portable skills once and keeps existing definitions', async () =
   expect(skills.get(local.id)).toBe(local);
 });
 
-test('exposes ps-design as an explicit command in the current session', async () => {
+test('exposes workflows as explicit commands in the current session', async () => {
   const commands = [];
   const prompts = [];
   await plugin.setup({
@@ -49,16 +51,20 @@ test('exposes ps-design as an explicit command in the current session', async ()
     session: { prompt: prompt => prompts.push(prompt) },
   });
 
-  expect(commands.map(command => command.name)).toEqual(['ps-design']);
-  const source = readFileSync(new URL('../skills/ps-design/SKILL.md', import.meta.url), 'utf8');
-  const [, header, ...body] = source.split(/^---\r?$/m);
-  expect(commands[0].description).toBe(Bun.YAML.parse(header).description.trim());
+  expect(commands.map(command => command.name).sort()).toEqual(workflows);
   expect(prompts).toHaveLength(0);
 
-  const text = 'Review AUTH-42\nKeep this in chat.';
-  await commands[0].execute({ sessionID: 'here', prompt: { text, agent: 'plan' }, delivery: 'queue' });
-  expect(prompts).toEqual([{
-    sessionID: 'here', agent: 'plan', delivery: 'queue',
-    text: body.join('---').trim() + '\n\nExplicit request for ps-design: ' + text,
-  }]);
+  for (const [index, command] of commands.entries()) {
+    const source = readFileSync(new URL(`../skills/${command.name}/SKILL.md`, import.meta.url), 'utf8');
+    const [, header, ...body] = source.split(/^---\r?$/m);
+    expect(command.description).toBe(Bun.YAML.parse(header).description.trim());
+
+    const text = 'Review AUTH-42\nKeep this in chat.';
+    await command.execute({ sessionID: 'here', prompt: { text, agent: 'plan' }, delivery: 'queue' });
+    expect(prompts).toHaveLength(index + 1);
+    expect(prompts[index]).toEqual({
+      sessionID: 'here', agent: 'plan', delivery: 'queue',
+      text: body.join('---').trim() + '\n\nExplicit request for ' + command.name + ': ' + text,
+    });
+  }
 });
