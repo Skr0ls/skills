@@ -5,10 +5,14 @@ import { renderMermaidSVG } from 'beautiful-mermaid';
 import { base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
 import planDemo from './plan-demo.json';
 
-const workflowInstalls: Record<string, string> = {
-  'ps-design': 'ps-design grill-me plan-proposal',
-  'ps-review': 'ps-review code-review implementation-verification',
-};
+function installCommand(name: string) {
+  const command = 'npx skills add Skr0ls/skills/skills --skill ' + name;
+  if (!name.startsWith('ps-')) return command;
+
+  const line = chapters.get('Quick start').split('\n').find((line: string) => line.startsWith(command + ' '));
+  if (!line) throw new Error('Missing workflow install command for ' + name);
+  return line;
+}
 
 function interactivePlan() {
   // Use the pure renderer. The CLI also cleans up old plans on the user's machine.
@@ -77,8 +81,7 @@ export const collections = {
             const demo = name === 'plan-proposal'
               ? '[Try the interactive import plan](' + base + 'getting-started/#plan-proposal)'
               : '';
-            const selection = workflowInstalls[name] ?? name;
-            const install = '```sh\nnpx skills add Skr0ls/skills/skills --skill ' + selection + '\n```';
+            const install = '```sh\n' + installCommand(name) + '\n```';
             await page('catalog/' + name, name, [
               summary, demo, '## Example', examples.get('Try ' + name), '## Install this skill', install,
               '[Full plugin](' + base + 'getting-started/) · [Skill instructions](' + repo + '/blob/main/skills/' + name + '/SKILL.md)',

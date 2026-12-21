@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 35 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 39 skills work across languages and frameworks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -69,23 +69,35 @@ Expect a focused question and a recommendation before any implementation.
 
 ### Optional workflows
 
-Each workflow is a shortcut for two skills in the same conversation. You can still use either skill on its own.
+A macro runs related skills in the same conversation when you ask for it by name. Each step uses the previous result. You can always run a single skill instead.
 
-- Use [ps-design](docs/examples.md#try-ps-design) with a proposal to challenge assumptions and compare the remaining options.
-- Use [ps-review](docs/examples.md#try-ps-review) with a diff, the task and the revision to check. Get separate answers to “Can we merge this PR?” and “Can we close the task?”
-
-| Full plugin | Design | Review |
+| Macro | Start with | Where it stops |
 | --- | --- | --- |
-| Codex | `$portable-skills:ps-design` | `$portable-skills:ps-review` |
-| Claude Code | `/portable-skills:ps-design` | `/portable-skills:ps-review` |
-| OpenCode 2 interactive session | `/ps-design` | `/ps-review` |
-| Kimi Code | `/skill:portable-skills:ps-design` | `/skill:portable-skills:ps-review` |
+| [ps-design](docs/examples.md#try-ps-design) | A proposed design | Asks about blocking constraints, then compares the remaining options. You choose. |
+| [ps-debug](docs/examples.md#try-ps-debug) | A failure and the expected behavior | Drafts a regression check. Ask explicitly to write tests or fix the bug. |
+| [ps-refactor](docs/examples.md#try-ps-refactor) | A boundary you want to move | Maps affected callers to checks and proposes the first safe step. |
+| [ps-review](docs/examples.md#try-ps-review) | A diff, task and delivery target | Reports merge risk and task completion separately. |
+| [ps-feedback](docs/examples.md#try-ps-feedback) | Review comments and the current revision | Waits for approval, then applies and verifies only agreed fixes. |
+| [ps-ship](docs/examples.md#try-ps-ship) | Local changes and their acceptance criteria | Stops on blockers or proposes commits. Never stages or publishes. |
 
-Append your request to the command. For a selective install, run the line for your workflow and ask the agent to use it by name. OpenCode's slash commands require the native plugin and its interactive client.
+Replace `ps-review` with the macro you want and append your request.
+
+| Full plugin | Example command |
+| --- | --- |
+| Codex | `$portable-skills:ps-review` |
+| Claude Code | `/portable-skills:ps-review` |
+| OpenCode 2 interactive session | `/ps-review` |
+| Kimi Code | `/skill:portable-skills:ps-review` |
+
+For a selective install, run one line below to include the supporting skills, then ask for the macro by name. OpenCode slash commands require the native plugin and its interactive client.
 
 ```sh
 npx skills add Skr0ls/skills/skills --skill ps-design grill-me plan-proposal
+npx skills add Skr0ls/skills/skills --skill ps-debug root-cause-analysis test-writer
+npx skills add Skr0ls/skills/skills --skill ps-refactor change-impact-analysis refactoring-safety
 npx skills add Skr0ls/skills/skills --skill ps-review code-review implementation-verification
+npx skills add Skr0ls/skills/skills --skill ps-feedback review-triage implementation-verification
+npx skills add Skr0ls/skills/skills --skill ps-ship code-review implementation-verification commit-split
 ```
 
 ## One task, three skills
@@ -158,7 +170,6 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
 | [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, update, or comment on a ticket as requirements and design decisions settle. | [Try it](docs/examples.md#try-work-item-writer) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |
-| [ps-design](skills/ps-design/SKILL.md) | Challenge a proposed design with grill-me, then compare viable alternatives with plan-proposal when a choice remains. | [Try it](docs/examples.md#try-ps-design) |
 | [change-impact-analysis](skills/change-impact-analysis/SKILL.md) | Trace which consumers a proposed change would affect and how to check compatibility. | [Try it](docs/examples.md#try-change-impact-analysis) |
 | [task-decomposition](skills/task-decomposition/SKILL.md) | Break an agreed change into small, independently reviewable PRs and identify what can run in parallel. | [Try it](docs/examples.md#try-task-decomposition) |
 
@@ -173,7 +184,6 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | Skill | Use it to | Example |
 | --- | --- | --- |
 | [code-review](skills/code-review/SKILL.md) | Review a change for defects, regressions, readability, and review effort. | [Try it](docs/examples.md#try-code-review) |
-| [ps-review](skills/ps-review/SKILL.md) | Combine code-review and implementation-verification to assess merge risks and task completion in one report. | [Try it](docs/examples.md#try-ps-review) |
 | [dependency-boundary-audit](skills/dependency-boundary-audit/SKILL.md) | Check dependencies against agreed boundaries and see what architecture tests miss. | [Try it](docs/examples.md#try-dependency-boundary-audit) |
 | [backward-compatibility-audit](skills/backward-compatibility-audit/SKILL.md) | Check whether older clients, scripts, or saved data still work with a changed implementation. | [Try it](docs/examples.md#try-backward-compatibility-audit) |
 | [review-triage](skills/review-triage/SKILL.md) | Check existing review comments against the code and decide which fixes are justified. | [Try it](docs/examples.md#try-review-triage) |
@@ -210,6 +220,17 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | --- | --- | --- |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. | [Try it](docs/examples.md#try-commit-split) |
 | [context-handoff](skills/context-handoff/SKILL.md) | Pass the state of one task to another chat, agent, or teammate across checkouts or machines. | [Try it](docs/examples.md#try-context-handoff) |
+
+### Workflow macros
+
+| Skill | Use it to | Example |
+| --- | --- | --- |
+| [ps-design](skills/ps-design/SKILL.md) | Challenge a proposed design with grill-me, then compare viable alternatives with plan-proposal when a choice remains. | [Try it](docs/examples.md#try-ps-design) |
+| [ps-debug](skills/ps-debug/SKILL.md) | Trace a failure to a regression check and verify a fix when requested. | [Try it](docs/examples.md#try-ps-debug) |
+| [ps-refactor](skills/ps-refactor/SKILL.md) | Identify affected consumers and plan checks to preserve behavior during a refactor. | [Try it](docs/examples.md#try-ps-refactor) |
+| [ps-review](skills/ps-review/SKILL.md) | Combine code-review and implementation-verification to assess merge risks and task completion in one report. | [Try it](docs/examples.md#try-ps-review) |
+| [ps-feedback](skills/ps-feedback/SKILL.md) | Triage review comments, apply approved fixes and verify the result. | [Try it](docs/examples.md#try-ps-feedback) |
+| [ps-ship](skills/ps-ship/SKILL.md) | Check merge risk and task delivery before proposing a local commit split. | [Try it](docs/examples.md#try-ps-ship) |
 
 ## Installation options
 
@@ -357,7 +378,7 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
-For an [optional workflow](#optional-workflows), name the supporting skills and include them in the selective install commands here and on the site. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and register the command in the [OpenCode plugin](integrations/opencode/index.js).
+Reserve the `ps-` prefix for [optional workflows](#optional-workflows). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and check that the [OpenCode plugin](integrations/opencode/index.js) exposes it as a command.
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
 

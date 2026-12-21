@@ -3,7 +3,6 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../skills/', import.meta.url));
-const workflowIds = new Set(['ps-design', 'ps-review']);
 
 function readSkill(id) {
   const path = join(root, id, 'SKILL.md');
@@ -25,13 +24,13 @@ export default {
 
     await ctx.skill.transform(editor => {
       for (const skill of skills) {
-        if (!workflowIds.has(skill.id) && !editor.get(skill.id)) editor.add(skill);
+        if (!skill.id.startsWith('ps-') && !editor.get(skill.id)) editor.add(skill);
       }
     });
 
     await ctx.command.transform(editor => {
       for (const skill of skills) {
-        if (!workflowIds.has(skill.id)) continue;
+        if (!skill.id.startsWith('ps-')) continue;
 
         editor.add({
           name: skill.id,

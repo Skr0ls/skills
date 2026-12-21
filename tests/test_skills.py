@@ -58,12 +58,21 @@ class PluginTests(unittest.TestCase):
         self.assertIn("skills", package["files"])
         self.assertNotIn(".agents", package["files"])
 
-    def test_workflows_are_opt_in_and_ship_both_stages(self) -> None:
+    def test_workflows_are_opt_in_and_install_all_stages(self) -> None:
         skills = ROOT / "skills"
         workflows = {
             "ps-design": ("grill-me", "plan-proposal"),
+            "ps-debug": ("root-cause-analysis", "test-writer"),
+            "ps-refactor": ("change-impact-analysis", "refactoring-safety"),
             "ps-review": ("code-review", "implementation-verification"),
+            "ps-feedback": ("review-triage", "implementation-verification"),
+            "ps-ship": ("code-review", "implementation-verification", "commit-split"),
         }
+        self.assertCountEqual(workflows, [p.parent.name for p in skills.glob("ps-*/SKILL.md")])
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        installs = re.findall(r"^npx skills add Skr0ls/skills/skills --skill (ps-.*)$", readme, re.M)
+        self.assertCountEqual(installs, [" ".join((name, *stages)) for name, stages in workflows.items()])
+
         for name, stages in workflows.items():
             with self.subTest(workflow=name):
                 workflow = skills / name

@@ -292,6 +292,18 @@ Remote sessions without interactive chat use a downloadable file or labeled choi
 
 The summary explains how the proposed update preserves local edits and keeps the previous version available. It identifies the unresolved choice separately. If you requested a diagram, it shows the proposed flow in editable form. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
 
+## Try ps-debug
+
+Use [ps-debug](../skills/ps-debug/) to carry a failing case from [root-cause-analysis](#try-root-cause-analysis) into [test-writer](#try-test-writer).
+
+> Use ps-debug. An empty CSV download returns zero bytes. EXP-5 requires a header even with no rows. Show me the regression check first.
+
+Expect the agent to compare empty and populated downloads, trace where the header disappears and draft a check in chat. If the failure already has a test, reuse it.
+
+> Fix the bug and add the regression test. Check that a populated download keeps its row order.
+
+Look for the same failing case before and after the edit, plus the populated case. If the failure cannot be reproduced, expect a concrete next check.
+
 ## Try ps-design
 
 Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#optional-workflows) or ask by name.
@@ -304,6 +316,26 @@ Expect one question about whether an unaudited change may take effect. Try reply
 
 The agent can now compare an immediate result with a pending request. Both must commit the role and audit together. A useful check forces an audit failure and verifies that the old role still applies. If you already settled on a synchronous rollback, the agent should summarize it and stop. Approval covers the design only.
 
+## Try ps-feedback
+
+Give [ps-feedback](../skills/ps-feedback/) the comments and the version under review. It starts with [review-triage](#try-review-triage).
+
+> Use ps-feedback on the current diff. C1 says empty exports lose the header. C2 says to delete the audit call because the export records the count twice. EXP-5 requires one count per export.
+
+Expect a verdict for each comment. If the code records exactly one count, the agent should reject C2. Review the proposed corrections before approving any edits.
+
+> Fix C1 only, with a regression test. Preserve the audit count even for zero rows.
+
+The agent applies the approved fix and uses [implementation-verification](#try-implementation-verification) to check both the header and the count. The review threads stay open.
+
+## Try ps-refactor
+
+Use [ps-refactor](../skills/ps-refactor/) to connect [change-impact-analysis](#try-change-impact-analysis) to [refactoring-safety](#try-refactoring-safety).
+
+> Use ps-refactor before extracting the shared CSV formatter. Downloads return bytes and the nightly job writes to storage. What should we compare?
+
+Expect checks at both entry points. Compare downloaded bytes and stored content for the same input. A second audit event should halt the extraction even if the CSV is identical. The agent proposes the first move and leaves the code alone.
+
 ## Try ps-review
 
 Start [ps-review](../skills/ps-review/) with the [command for your client](../README.md#optional-workflows) or ask by name. It runs [code-review](#try-code-review) on the change and [implementation-verification](#try-implementation-verification) on the delivery target.
@@ -313,6 +345,14 @@ Start [ps-review](../skills/ps-review/) with the [command for your client](../RE
 If the API returns the header and the console still calls the old endpoint, the report can recommend merging a sound API change while keeping EXP-5 open. It should show the console call and identify the remaining check for an empty export.
 
 If the ticket is unavailable, the agent can still review the diff. It asks for the missing criteria and leaves delivery unverified. It never edits files, merges the PR or closes the ticket.
+
+## Try ps-ship
+
+Use [ps-ship](../skills/ps-ship/) for the checks in [ps-review](#try-ps-review) followed by a [commit-split](#try-commit-split) plan. It uses [code-review](#try-code-review) and [implementation-verification](#try-implementation-verification) directly, so a separate review command is optional.
+
+> Use ps-ship on the local EXP-5 changes against HEAD. Check the working tree for a header and one audit count even on empty exports. Leave the unrelated README edit out.
+
+If the header test passes but the zero count is missing, expect a blocker and no commit plan. After the fix, expect a proposed commit grouping the correction with its regression test. The agent leaves files untouched and never stages or commits changes.
 
 ## Try readme-audit
 

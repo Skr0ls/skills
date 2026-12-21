@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import plugin from '../integrations/opencode/index.js';
 
-const workflows = ['ps-design', 'ps-review'];
+const workflows = ['ps-debug', 'ps-design', 'ps-feedback', 'ps-refactor', 'ps-review', 'ps-ship'];
 
 test('registers portable skills once and keeps existing definitions', async () => {
   const skills = new Map();

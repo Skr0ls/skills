@@ -13,6 +13,21 @@ Start with the next decision you need to make. Replace the sample details with y
 | I need to decide whether to merge a PR and whether to close the task. | [Check the combined result](#check-the-combined-result) |
 | A reviewer has proposed a fix. I need to decide whether to apply it. | [Triage review feedback](#triage-review-feedback) |
 
+## When to use a macro
+
+If you want several steps in one conversation, [call a macro by name](../README.md#optional-workflows). The agent carries evidence between steps. You still decide what to change. Use an individual skill when you already have the inputs for that step.
+
+| Your next decision | Macro | What carries forward |
+| --- | --- | --- |
+| Which design should we build? | [ps-design](examples.md#try-ps-design) | Constraints from the interview narrow the choices in the proposal. |
+| Can we prove the bug is fixed? | [ps-debug](examples.md#try-ps-debug) | The failing input becomes a regression check. Ask for a fix to replay it after editing. |
+| What must survive this refactor? | [ps-refactor](examples.md#try-ps-refactor) | Each affected caller gets a check before the first move. |
+| Can we merge this PR and close the task? | [ps-review](examples.md#try-ps-review) | The diff and delivery target support two separate verdicts. |
+| Which review comments should we act on? | [ps-feedback](examples.md#try-ps-feedback) | Approved findings become checks on the corrected code. |
+| How should we commit this work? | [ps-ship](examples.md#try-ps-ship) | Review blockers stop the split. A safe change gets a commit plan. |
+
+For example, after `ps-review` finds a bug, give the finding to `ps-debug` and ask for a fix with tests. When you run `ps-ship`, the agent must recheck the edited code. If nothing changed since the review, it can reuse the findings. Give a separate instruction to create commits.
+
 ## Test an idea
 
 Suppose support asks for a bulk role editor. Give [idea-validation](examples.md#try-idea-validation) a few recent requests and the current procedure.
