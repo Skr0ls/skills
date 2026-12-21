@@ -4,7 +4,7 @@ The [GitHub marketplace commands](../README.md#install-the-plugin) work independ
 
 ## Check the release
 
-Match the name and version in [the portable manifest](../plugin.json) and [the Claude manifest](../.claude-plugin/plugin.json). Increase both versions for a new release and commit the changes before testing.
+Update the version together in [the portable manifest](../plugin.json), [Claude Code](../.claude-plugin/plugin.json), [Kimi Code](../.kimi-plugin/plugin.json) and [OpenCode](../package.json). Commit the changes before testing.
 
 Clients can cache ignored files even when `git status` is clean. From the repository root, activate the [Python environment](../README.md#add-a-skill) and extract only the committed files into a fresh directory. Keep the environment outside the extracted tree.
 
@@ -16,6 +16,14 @@ stage=$(mktemp -d) &&
 ```
 
 After the checks pass, inspect `"$stage/source"`. Run the [local marketplace installation](../README.md#installation-options) from that directory in disposable Codex and Claude Code profiles. From a separate project, compare the loaded skills with `"$stage/source/skills"`. Check that `skill-test` and `skill-overlap` stay out of the plugin inventory and that neither cache contains local handoffs, temporary files, or a virtual environment.
+
+## OpenCode and Kimi Code
+
+Run `bun test tests/opencode.test.js` in the extracted source. Use [local installation](../README.md#installation-options) in disposable profiles. Start the clients in an unrelated directory so the repository's maintainer skills cannot mask discovery errors.
+
+- In OpenCode 2, check that `portable-skills` is active. Compare `opencode api skill.list` with the catalog. Give the project its own `code-review` and verify that it still wins. Check `npm pack --dry-run --ignore-scripts` for the plugin entry point and skill resources.
+- In Kimi Code, check `/plugins info portable-skills` and try `/skill:portable-skills:grill-me` with a sample plan. Verify that only the public catalog appears under this plugin.
+- In both installations, render a sample `plan-proposal` fragment using the installed helper and template. Check the [public commands](../README.md#install-the-plugin) after publishing. OpenCode reads the Git package. Kimi uses the repository archive at the release tag.
 
 ## OpenAI
 

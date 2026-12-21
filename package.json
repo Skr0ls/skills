@@ -1,0 +1,12 @@
+{
+  "name": "opencode-portable-skills",
+  "version": "0.4.1",
+  "private": true,
+  "description": "Portable Skills for OpenCode",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./integrations/opencode/index.js"
+  },
+  "files": ["integrations/opencode/index.js", "skills"]
+}

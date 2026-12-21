@@ -30,9 +30,15 @@ Report each stale command with the README line and supporting evidence.
 class PluginTests(unittest.TestCase):
     def test_clients_share_plugin_identity_and_version(self) -> None:
         codex = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-        claude = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
-        self.assertEqual(codex["version"], claude["version"])
-        self.assertEqual(codex["name"], claude["name"])
+        for folder in (".claude-plugin", ".kimi-plugin"):
+            with self.subTest(folder=folder):
+                manifest = json.loads((ROOT / folder / "plugin.json").read_text(encoding="utf-8"))
+                self.assertEqual(codex["version"], manifest["version"])
+                self.assertEqual(codex["name"], manifest["name"])
+
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        self.assertEqual(package["version"], codex["version"])
+        self.assertEqual(package["name"], f"opencode-{codex['name']}")
 
         for folder in (".agents/plugins", ".claude-plugin"):
             with self.subTest(folder=folder):
@@ -40,6 +46,17 @@ class PluginTests(unittest.TestCase):
                 marketplace = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(marketplace["name"], "skr0ls")
                 self.assertIn(codex["name"], [p["name"] for p in marketplace["plugins"]])
+
+    def test_native_plugins_ship_the_portable_catalog(self) -> None:
+        kimi = json.loads((ROOT / ".kimi-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(Path(kimi["skills"]), Path("skills"))
+
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        entry = Path(package["exports"]["."])
+        self.assertTrue((ROOT / entry).is_file())
+        self.assertIn(entry.as_posix(), package["files"])
+        self.assertIn("skills", package["files"])
+        self.assertNotIn(".agents", package["files"])
 
 
 class CatalogTests(unittest.TestCase):

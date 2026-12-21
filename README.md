@@ -14,7 +14,7 @@ Give your coding agent a specific job, from challenging a design to checking a p
 
 ### Install the plugin
 
-Install the full catalog once per client. Run the commands for your client from any directory.
+Choose your client to install the full catalog. Use individual skills directly or try an optional combination from the [workflow guide](https://skr0ls.github.io/skills/workflows/).
 
 **[Codex](https://developers.openai.com/plugins/build/plugins)**
 
@@ -32,6 +32,25 @@ claude plugin install portable-skills@skr0ls
 claude plugin details portable-skills@skr0ls
 ```
 
+**[OpenCode 2](https://opencode.ai/docs/plugins/)** (tested with 2.3.0)
+
+Run in a terminal. The native plugin registers the bundled skills by their ordinary names and skips IDs already registered by your project or another source. If the first listing is empty, check again after OpenCode finishes loading plugins.
+
+```sh
+opencode plugin add github:Skr0ls/skills
+opencode plugin list
+```
+
+**[Kimi Code](https://moonshotai.github.io/kimi-code/en/customization/plugins.html)** (tested with 2.9.1)
+
+Run these commands inside Kimi Code, one at a time. Use a release that includes the Kimi manifest (v0.4.1 or later).
+
+```text
+/plugins install https://github.com/Skr0ls/skills
+/reload
+/plugins info portable-skills
+```
+
 ### Install selected skills
 
 For OpenCode or another [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), use Node.js with `npx`. This example installs two skills for your user account. Check the destinations before confirming. [Some clients share a directory](#global-installation).
@@ -42,7 +61,7 @@ npx skills add Skr0ls/skills/skills --global --agent opencode --skill grill-me p
 
 ### Try it
 
-Start a fresh session in your project. With the plugin, look for `portable-skills:grill-me`. With a selective install, look for `grill-me`. You can also give an agent the [skill directory](skills/grill-me/) directly.
+Start a fresh session in your project. In Codex or Claude Code, look for `portable-skills:grill-me`. In Kimi Code, type `/skill:portable-skills:grill-me` followed by your plan. In OpenCode or after a selective install, ask the agent to use `grill-me`. You can also give an agent the [skill directory](skills/grill-me/) directly.
 
 > Grill me on this plan. If a CSV import times out, the client will send the file again automatically.
 
@@ -171,7 +190,9 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 
 ## Installation options
 
-Both clients may copy the entire local marketplace into their caches, including ignored files such as `.ai/handoffs/`, `.tmp/`, and `.venv/`. A clean `git status` can hide these files. For local testing, [extract the commit you want to test](docs/publishing.md#check-the-release). Run the [plugin installation commands](#install-the-plugin) from the extracted directory, replacing `Skr0ls/skills` with `"$PWD"`. Keep that directory available while the marketplace uses it.
+Clients may cache the entire local plugin directory, including ignored files such as `.ai/handoffs/`, `.tmp/`, and `.venv/`. For local testing, [extract the commit you want to test](docs/publishing.md#check-the-release). For Codex and Claude Code, run the [plugin installation commands](#install-the-plugin) from the extracted directory, replacing `Skr0ls/skills` with `"$PWD"`. Keep that directory available while the marketplace uses it.
+
+For OpenCode 2, append the absolute path of the extracted directory to the `plugins` array in `opencode.json`. Remove that entry to uninstall a local copy. For Kimi Code, use `/plugins install /absolute/path/to/source` inside the client. Kimi copies the directory at install time. Point both clients at the directory containing `skills/`. The skills-only ZIP attached to releases omits the native OpenCode and Kimi plugins.
 
 List the portable catalog with [the skills CLI](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add). Use Node.js with `npx` or an existing `skills` executable.
 
@@ -261,6 +282,21 @@ claude plugin details portable-skills@skr0ls
 ```
 
 Run `/reload-plugins` in Claude Code or restart it. To [enable automatic updates](https://code.claude.com/docs/en/plugins/install#turn-auto-update-on-or-off-for-a-marketplace), open `/plugin` → **Marketplaces** → **skr0ls** and turn on auto-update. Claude Code leaves it off by default for third-party marketplaces.
+
+### OpenCode plugin
+
+For the GitHub installation, use the same package target you installed. Start a fresh session and ask the agent to load `plan-proposal`. If an older copy wins, check your project and shared skill directories for the same ID.
+
+```sh
+opencode plugin update github:Skr0ls/skills
+opencode plugin list
+```
+
+To uninstall, run `opencode plugin remove github:Skr0ls/skills`.
+
+### Kimi Code plugin
+
+Repeat the [installation commands](#install-the-plugin) inside Kimi Code and check the version in `/plugins info portable-skills`. To uninstall, run `/plugins remove portable-skills`, confirm removal and use `/reload`.
 
 ### Update individual skills
 
