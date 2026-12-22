@@ -8,6 +8,12 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 - Read `README.md` for repository setup or documentation work. Avoid scanning unrelated skills.
 - Use `SKILL_TEMPLATE.md` when creating a skill. Keep drafts and technology-specific ideas outside `skills/`.
 
+## Confidentiality
+
+- Treat this repository and its history as public. Keep private code, patches, transcripts, logs, and raw trial artifacts outside the checkout.
+- Build examples and evals from scratch using synthetic data. Preserve only the general behavior under test. Remove identifying names, paths, links, incident details, and distinctive business rules. If the source could still be inferred, keep the case private.
+- Before committing or publishing, check the actual diff, commit messages, tag annotations, and any distributed files for private material.
+
 ## Authoring
 
 - Name the exact action and result in kebab-case (up to 64 characters). Check for overlap with existing skills.
