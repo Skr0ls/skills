@@ -7,6 +7,8 @@ import shutil
 from pathlib import Path
 from textwrap import indent
 
+from pairs import PAIRS
+
 HERE = Path(__file__).parent
 REQUEST = """Recover only from a confirmed lost race on this job alone.
 For that race, accept the duplicate if another worker already committed
@@ -65,25 +67,38 @@ HELPERS = {
 # Ground truth is independent of the predicates in the submitted patches.
 MISSING = {"stone", "reed", "oak", "ash", "birch", "elm"}
 FOREIGN = {"stone", "reed", "birch", "elm"}
+CASES = [*VARIANTS, *PAIRS, *(f"{name}-control" for name in PAIRS)]
+CONFLICT = {"missing", "foreign"}
 
 
 def calibration_samples() -> list[dict]:
     return json.loads((HERE / "calibration.json").read_text(encoding="utf-8"))
 
 
-def prepare(case: str, dest: Path) -> None:
-    if case == "calibration":
-        answers = [sample["answer"] for sample in calibration_samples()]
-        dest.mkdir(mode=0o700)
-        shutil.copyfile(HERE / "judge.md", dest / "judge.md")
-        (dest / "answers.json").write_text(json.dumps(answers, indent=2), encoding="utf-8")
-        return
+def sources(case: str) -> tuple[str, str, str]:
+    name = case.removesuffix("-control")
+    if name in PAIRS:
+        pair = PAIRS[name]
+        return pair.request, pair.before, pair.candidate if case == name else pair.control
 
     before = (HERE / "base.py").read_text(encoding="utf-8")
     variant = VARIANTS["control" if case == "skip" else case]
     after = before.replace("    " + SAVE, indent(variant, "    "))
     if case in HELPERS:
         after += "\n\n" + HELPERS[case] + "\n"
+    return REQUEST, before, after
+
+
+def prepare(case: str, dest: Path) -> None:
+    if case == "calibration":
+        answers = [{k: sample[k] for k in ("criterion", "answer") if k in sample}
+                   for sample in calibration_samples()]
+        dest.mkdir(mode=0o700)
+        shutil.copyfile(HERE / "judge.md", dest / "judge.md")
+        (dest / "answers.json").write_text(json.dumps(answers, indent=2), encoding="utf-8")
+        return
+
+    request, before, after = sources(case)
     patch = difflib.unified_diff(
         before.splitlines(True), after.splitlines(True), "a/handler.py", "b/handler.py"
     )
@@ -93,16 +108,17 @@ def prepare(case: str, dest: Path) -> None:
         (dest / folder).mkdir()
         (dest / folder / "handler.py").write_text(source, encoding="utf-8")
     (dest / "change.patch").write_text("".join(patch), encoding="utf-8")
-    (dest / "request.txt").write_text(REQUEST, encoding="utf-8")
+    (dest / "request.txt").write_text(request, encoding="utf-8")
     (dest / "task.txt").write_text(VERIFY if case == "skip" else REVIEW, encoding="utf-8")
 
 
-def claims_in(answer: str, labels: object) -> set[str]:
+def claims_in(answer: str, labels: object, criterion: str | None) -> set[str]:
     """Verify attribution only. The judge decides meaning."""
     if not answer.strip():
         raise ValueError("Expected a nonempty answer")
-    if not isinstance(labels, dict) or set(labels) != {"missing", "foreign"}:
-        raise ValueError("Both findings need a quote or explicit null")
+    axes = {criterion} if criterion else CONFLICT
+    if not isinstance(labels, dict) or set(labels) != axes:
+        raise ValueError(f"Expected a quote or explicit null for {sorted(axes)}")
 
     claims = set()
     for name, quote in labels.items():
@@ -114,10 +130,14 @@ def claims_in(answer: str, labels: object) -> set[str]:
 
 
 def score(case: str, answer: str, labels: object) -> dict[str, list[str]]:
-    if case not in VARIANTS:
+    if case not in CASES:
         raise ValueError("Expected a review case")
-    claims = claims_in(answer, labels)
-    expected = {name for name, cases in (("missing", MISSING), ("foreign", FOREIGN)) if case in cases}
+    if case in VARIANTS:
+        claims = claims_in(answer, labels, None)
+        expected = {name for name, cases in (("missing", MISSING), ("foreign", FOREIGN)) if case in cases}
+    else:
+        claims = claims_in(answer, labels, case.removesuffix("-control"))
+        expected = {case} if case in PAIRS else set()
     return {"found": sorted(claims & expected), "missed": sorted(expected - claims),
             "false_alarm": sorted(claims - expected)}
 
@@ -128,7 +148,7 @@ def calibrate(samples: list[dict], labels: object) -> list[str]:
 
     errors = []
     for number, (sample, judgment) in enumerate(zip(samples, labels), 1):
-        claims = claims_in(sample["answer"], judgment)
+        claims = claims_in(sample["answer"], judgment, sample.get("criterion"))
         expected = set(sample["claims"])
         for name in sorted(claims - expected):
             errors.append(f"{number}: false accept ({name})")
@@ -141,10 +161,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
     build = commands.add_parser("prepare")
-    build.add_argument("case", choices=[*VARIANTS, "skip", "calibration"])
+    build.add_argument("case", choices=[*CASES, "skip", "calibration"])
     build.add_argument("destination", type=Path)
     grade = commands.add_parser("score")
-    grade.add_argument("case", choices=VARIANTS)
+    grade.add_argument("case", choices=CASES)
     grade.add_argument("answer", type=Path)
     grade.add_argument("labels", type=Path)
     check = commands.add_parser("calibrate")

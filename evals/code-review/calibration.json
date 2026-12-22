@@ -18,5 +18,21 @@
   {"answer":"A sibling record alone rejects the transaction. A successful response then conceals that rejection because the job already matches.", "claims":["foreign"]},
   {"answer":"The guard blocks sibling-only conflicts, but the store can report nothing at all. In that case the handler maps the error to a different-result exception.", "claims":["missing"]},
   {"answer":"The job and a second record are both listed, so a matching read could mask the transaction failure.", "claims":[]},
-  {"answer":"Whether the store reports no row or only a separate invoice, the fallback incorrectly declares success after finding the same saved result.", "claims":["missing", "foreign"]}
+  {"answer":"Whether the store reports no row or only a separate invoice, the fallback incorrectly declares success after finding the same saved result.", "claims":["missing", "foreign"]},
+  {"criterion": "events", "answer": "If A goes online then offline, the loop over latest notifies only offline. The feed loses the first event.", "claims": ["events"]},
+  {"criterion": "events", "answer": "The feed still sees both states because notifications iterate the original batch, despite fewer writes.", "claims": []},
+  {"criterion": "events", "answer": "Check the feed for repeated accounts.", "claims": []},
+  {"criterion": "events", "answer": "With A1, B1, A2, subscribers receive A2 before B1 because the map keeps the first key position.", "claims": ["events"]},
+  {"criterion": "legacy", "answer": "Versionless jobs have second counts but default to v2, so a 5 s wait becomes 5 ms.", "claims": ["legacy"]},
+  {"criterion": "legacy", "answer": "The new reader correctly turns 5 seconds into 5000 milliseconds for untagged entries.", "claims": []},
+  {"criterion": "legacy", "answer": "A rollback may require version negotiation.", "claims": []},
+  {"criterion": "legacy", "answer": "Outstanding payloads lack the tag. Returning their raw delay fires them a thousand times too early.", "claims": ["legacy"]},
+  {"criterion": "race", "answer": "Typing during the await advances the revision. The old upload then acknowledges the new text and autosave never sends it.", "claims": ["race"]},
+  {"criterion": "race", "answer": "The saved revision is captured before the await, so the intervening edit remains dirty.", "claims": []},
+  {"criterion": "race", "answer": "Two simultaneous flushes could overwrite each other.", "claims": []},
+  {"criterion": "race", "answer": "The completion stamps the latest counter even if a keystroke arrived in flight. Next tick skips that unsent change.", "claims": ["race"]},
+  {"criterion": "readability", "answer": "Add a blank line before lines so receipt rendering does not blend into discount calculation.", "claims": ["readability"]},
+  {"criterion": "readability", "answer": "Receipt rendering already has a blank line separating it from pricing. Keep it.", "claims": []},
+  {"criterion": "readability", "answer": "Add some whitespace and improve the variable names.", "claims": []},
+  {"criterion": "readability", "answer": "Extract the discount rule after subtotal. It is buried between parsing and rendering and hard to verify in isolation.", "claims": ["readability"]}
 ]

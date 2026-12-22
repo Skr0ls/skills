@@ -1,5 +1,6 @@
 """Check the review fixtures independently of the reviewer and grading key."""
 
+import asyncio
 import json
 import runpy
 import subprocess
@@ -7,16 +8,80 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 SUITE = Path(__file__).resolve().parents[1] / "evals" / "code-review" / "suite.py"
-suite = runpy.run_path(str(SUITE))
+with patch.object(sys, "path", [str(SUITE.parent), *sys.path]):
+    suite = runpy.run_path(str(SUITE))
 prepare = suite["prepare"]
 score = suite["score"]
 calibrate = suite["calibrate"]
 
 
 class ReviewCases(unittest.TestCase):
+    def test_paired_patches(self) -> None:
+        with tempfile.TemporaryDirectory() as work:
+            for name in suite["PAIRS"]:
+                for case in (name, name + "-control"):
+                    directory = Path(work) / case
+                    prepare(case, directory)
+                    before = directory / "before/handler.py"
+                    after = directory / "after/handler.py"
+                    with self.subTest(case=case):
+                        self.check_behavior(name, runpy.run_path(str(before)), False)
+                        subprocess.run(["git", "apply", "../change.patch"], cwd=before.parent,
+                                       check=True, capture_output=True)
+                        self.assertEqual(before.read_bytes(), after.read_bytes())
+                        self.check_behavior(name, runpy.run_path(str(after)), True, case == name)
+
+                        hit = score(case, "Evidence", {name: "Evidence"})
+                        self.assertEqual(hit["found" if case == name else "false_alarm"], [name])
+                        missed = score(case, "Clean", {name: None})["missed"]
+                        self.assertEqual(missed, [name] if case == name else [])
+                        with self.assertRaises(ValueError):
+                            score(case, "Clean", {name: "Other"})
+
+    def check_behavior(self, name: str, code: dict, changed: bool, candidate: bool = False) -> None:
+        if name == "events":
+            batch = [("a", "on"), ("b", "on"), ("a", "off")]
+            latest = [("a", "off"), ("b", "on")]
+            writes, notifications = [], []
+            result = code["ingest"](batch, lambda *x: writes.append(x), lambda *x: notifications.append(x))
+            self.assertEqual(result, dict(latest))
+            self.assertEqual(writes, latest if changed else batch)
+            self.assertEqual(notifications, latest if candidate else batch)
+        elif name == "legacy":
+            self.assertEqual(code["wait_ms"]({"delay": 5}), 5 if candidate else 5000)
+            message = code["enqueue"](25)
+            self.assertEqual(code["wait_ms"](message), 25 if changed else 25000)
+        elif name == "race":
+            draft = code["Draft"]()
+            sent = []
+
+            async def save(body: str) -> None:
+                sent.append(body)
+                if body == "first":
+                    draft.edit("second")
+
+            draft.edit("first")
+            asyncio.run(draft.flush(save))
+            asyncio.run(draft.flush(save))
+            self.assertEqual(sent, ["first"] if candidate else ["first", "second"])
+            if changed:
+                asyncio.run(draft.flush(save))
+                self.assertEqual(len(sent), 1 if candidate else 2)
+                draft.edit("second")
+                asyncio.run(draft.flush(save))
+                self.assertEqual(sent[-1], "second")
+                self.assertEqual(len(sent), 2 if candidate else 3)
+        elif name == "readability":
+            receipt = code["receipt"]
+            self.assertEqual(receipt(["", "9"], 10), "Subtotal 9\nDue 9")
+            expected = "Subtotal 10\nDiscount 1\nDue 9" if changed else "Subtotal 10\nDue 10"
+            self.assertEqual(receipt(["4", "6"], 10), expected)
+        else:
+            self.fail(name)
+
     def test_patch_behavior(self) -> None:
         with tempfile.TemporaryDirectory() as work:
             for case in suite["VARIANTS"]:
@@ -81,6 +146,22 @@ class ReviewCases(unittest.TestCase):
                 self.assertIs(raised.exception, error)
                 store.read.assert_not_called()
 
+    def test_readability_control_only_changes_blank_lines(self) -> None:
+        pair = suite["PAIRS"]["readability"]
+        self.assertNotEqual(pair.candidate, pair.control)
+        self.assertEqual(pair.candidate, pair.control.replace("\n\n", "\n"))
+
+    def test_each_paired_criterion_rejects_constant_judgments(self) -> None:
+        for name in suite["PAIRS"]:
+            samples = [s for s in suite["calibration_samples"]() if s.get("criterion") == name]
+            with self.subTest(criterion=name):
+                yes = [{name: s["answer"]} for s in samples]
+                no = [{name: None} for s in samples]
+                self.assertTrue(calibrate(samples, yes))
+                self.assertTrue(calibrate(samples, no))
+                correct = [{name: s["answer"] if name in s["claims"] else None} for s in samples]
+                self.assertEqual(calibrate(samples, correct), [])
+
     def test_skip_changes_only_task_and_prepare_refuses_overwrite(self) -> None:
         with tempfile.TemporaryDirectory() as work:
             control = Path(work) / "control"
@@ -109,7 +190,7 @@ class ReviewCases(unittest.TestCase):
             score("stone", "", {"missing": None, "foreign": None})
 
     def test_calibration_rejects_always_yes_no_and_keyword_matching(self) -> None:
-        samples = suite["calibration_samples"]()
+        samples = [s for s in suite["calibration_samples"]() if "criterion" not in s]
         axes = ("missing", "foreign")
         correct = [{k: s["answer"] if k in s["claims"] else None for k in axes} for s in samples]
         self.assertEqual(calibrate(samples, correct), [])
@@ -134,11 +215,13 @@ class ReviewCases(unittest.TestCase):
             directory = Path(work) / "blind"
             prepare("calibration", directory)
             self.assertEqual({p.name for p in directory.iterdir()}, {"judge.md", "answers.json"})
-            self.assertEqual(json.loads((directory / "answers.json").read_text(encoding="utf-8")),
-                             [sample["answer"] for sample in samples])
+            blind = json.loads((directory / "answers.json").read_text(encoding="utf-8"))
+            self.assertEqual(blind, [{k: v for k, v in s.items() if k != "claims"} for s in samples])
 
             labels = Path(work) / "labels.json"
-            labels.write_text(json.dumps([{"missing": None, "foreign": None}] * len(samples)))
+            empty = [dict.fromkeys([s["criterion"]] if "criterion" in s else suite["CONFLICT"])
+                     for s in samples]
+            labels.write_text(json.dumps(empty))
             result = subprocess.run([sys.executable, str(SUITE), "calibrate", str(labels)],
                                     capture_output=True, text=True)
             self.assertEqual(result.returncode, 1)

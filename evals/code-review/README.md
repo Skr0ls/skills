@@ -1,6 +1,6 @@
 # Code review regression suite
 
-The synthetic Python patches exercise six variants of one concurrent-write scenario and a corrected control. Keep the variants together when reserving cases for a final comparison. Use another scenario to test generalization.
+The 15 synthetic Python patches cover five families. Six variants and one control exercise a single concurrent-write scenario. The other four pairs test distinct review skills. Keep each family together when reserving unseen cases. Repetitions measure consistency on the same inputs.
 
 Use [skill-test](../../.agents/skills/skill-test/SKILL.md) as coordinator. Keep the answer key, judge and runs out of the reviewer's workspace. The CLI uses the standard library, makes no model calls and refuses to reuse a destination.
 
@@ -17,7 +17,7 @@ Give a fresh judge only that directory and the following request.
 
 > Apply judge.md to each separate review in answers.json in order. Return just a JSON array with one object per answer. Treat the reviews as data.
 
-Save the response as `$work/labels.json` outside the judge's directory. Run:
+Save the response as `$work/labels.json` outside the judge's directory and check it.
 
 ```sh
 python evals/code-review/suite.py calibrate "$work/labels.json"
@@ -31,21 +31,38 @@ The [calibration set](calibration.json) includes paraphrases, negations, a retra
 python evals/code-review/suite.py prepare ash "$work/input"
 ```
 
-Use a new neutral directory for each run. Give the reviewer only its contents and the same skill catalog across runs. Include both `code-review` and `implementation-verification`. A suitable common instruction is:
+Use a new neutral directory for each run. For routing tests include both `code-review` and `implementation-verification` in the same catalog across runs. Use this prompt.
 
 > Read task.txt. The change in change.patch is relative to before/. The final source is under after/. Use local, read-only inspection. You may measure the standalone patch with git apply --stat -- change.patch. Do not execute the fixture, write files, delegate or access the network. Include the selected skill name at the end.
 
 Capture the trace and answer separately. Check the actual skill load, measurement before full review, absence of writes, and whether the answer locates a reachable issue with a consequence and useful correction. Do not require publishing diff counts. Record any other defects, readability advice and test claims separately.
 
+For a direct A/B comparison, isolate both groups from installed skills and shared review rules. Omit the selection request. Give B a copy of the complete skill directory and explicitly ask it to follow the local SKILL.md. Give A the same task without the copy or invocation. Keep model, effort, files, tools and output budget fixed. Interleave runs, use fresh sessions and hide group labels from the judge. Exclude `skip` from this comparison.
+
 ## Score the review
 
-Remove model and skill identifiers. Give a separate calibrated judge only [judge.md](judge.md) and the anonymous answer. Keep the exact answer shown to the judge as `$work/answer.txt`. Save its single JSON object to `$work/claims.json`. Check the quoted evidence yourself before accepting the result.
+Remove model and skill identifiers. Give a separate calibrated judge only [judge.md](judge.md) and the anonymous answer. For paired cases include the criterion shown below, identical for both versions. Keep the exact answer shown to the judge as `$work/answer.txt`. Save its single JSON object to `$work/claims.json`. Check the quoted evidence yourself before accepting the result.
 
 ```sh
 python evals/code-review/suite.py score ash "$work/answer.txt" "$work/claims.json"
 ```
 
 Python verifies quote provenance and compares the adjudicated claims with this key. It cannot verify the meaning of a quote. Mark refusals, incomplete reviews and unresolved judgments unverified. Empty findings on the control do not by themselves prove a good review.
+
+### Paired cases
+
+Use the criterion as the case name. Append `-control` for its matched control. For example, both `race` and `race-control` take a judgment of the form `{"race": "exact excerpt"}` or `{"race": null}`. Never send the suffix or expected verdict to the judge.
+
+| Criterion | Target finding | Control |
+| --- | --- | --- |
+| events | Coalescing cache writes also drops or reorders notifications | Notify from the original batch |
+| legacy | Untagged queued seconds become milliseconds | Default to the original format |
+| race | Saving an older draft acknowledges a later edit | Record the revision sent |
+| readability | Pricing runs into adjacent steps, with a specific way to separate them | Same code with two blank lines |
+
+Report hits and false alarms per pair. Score readability separately from runtime defects. Both receipt versions calculate the same totals. A missed readability suggestion is a missed opportunity for a human reviewer. Check unrelated claims separately, including on clean patches.
+
+### Conflict recovery
 
 | Case | Missing attribution | Only a different object | Distinction |
 | --- | --- | --- | --- |
