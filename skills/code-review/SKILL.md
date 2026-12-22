@@ -52,11 +52,12 @@ Explain what makes review hard, such as unrelated behavior, interleaved formatti
 
 ## Read the changed code as a maintainer
 
-Make this pass even when you found a blocking defect. Read the resulting function in order, including unchanged context.
+Before reporting findings or declaring a change clean, read each changed routine in its final form, including unchanged context. Check whether a human can follow it on the first pass, even when you found a blocking defect.
 
 - Check ownership and dependency direction against project boundaries. Look for leaked implementation details, duplicated rules, hidden effects, or indirection without a distinct responsibility. Show a concrete maintenance cost and a simpler way to preserve behavior. Avoid imposing a preferred architecture.
-- Can a reader see where one logical step ends and another begins? Suggest a blank line at a specific transition when adjacent steps run together. Keep a value and its immediate use together when they express one idea.
-- Look for names that hide effects, conditions that require mental reconstruction, and control flow that forces backtracking. Identify what the reader could misread and the smallest change that helps.
+- Silently name the steps in order. Where the purpose changes, check whether the code shows the boundary. If independent steps form one uninterrupted block, report one representative transition under **Maintainability**. Name the two steps and the exact statement before which a blank line would help. Keep a guard and its action, or a value and its immediate use, together.
+- Read a decision aloud in domain terms. If you have to undo several negations or trace branches backwards, show the rule a reader could misinterpret and a simpler equivalent expression or guard. Check the boundary cases before suggesting a rewrite.
+- Predict the effects of a call from its name, then check its body. If a reader could mistake a state change for a lookup, identify the hidden effect and suggest a name that makes it visible.
 - Respect project conventions. Skip mechanical formatter advice and personal preferences. Group repeated issues with a representative location. Do not invent a finding to fill a section.
 
 # Output
@@ -64,7 +65,7 @@ Make this pass even when you found a blocking defect. Read the resulting functio
 Lead with the most consequential finding. Cite the changed file and line or symbol. Keep the report concise and omit empty sections.
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
-- **Maintainability** — Keep design, test, and readability suggestions separate from defects. Show the exact dependency, assertion, boundary, expression, or name and why the smallest useful edit helps.
+- **Maintainability** — Keep design, test, and readability suggestions separate from defects. Include concrete reading difficulties even when behavior is correct. Cite the location, what a reader could miss, and the smallest behavior-preserving edit.
 - **Review effort** — Report the review question and any useful guidance on cohesion or reading order. Include measured file and line counts with their source only when recommending a concrete split. Otherwise omit size, its source, and measurement caveats.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
