@@ -11,7 +11,7 @@ description: >-
 
 Review only. Leave the project, Git state, and external services untouched. Honor the requested scope and focus. For local changes, include staged, unstaged, and relevant untracked files. If the target is unclear, ask which change to review.
 
-Start every full review by measuring the exact change as described under **Assess review effort**, even when the diff looks small. Keep the numbers internal unless you recommend splitting the PR.
+Measure the exact change during every full review as described under **Assess review effort**, even when the diff looks small. Keep the numbers internal unless you recommend splitting the PR.
 
 For an independent review, prefer a fresh session when available and authorized, especially if you wrote the change. Pass the original request, constraints, baseline, and access to the actual changes and tests. Leave out the implementation conversation and the author's verdict. Check the evidence yourself. If you share the author's context, disclose that limit when independence matters. Do not delegate again as the assigned reviewer.
 

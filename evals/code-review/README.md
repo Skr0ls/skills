@@ -35,7 +35,7 @@ Use a new neutral directory for each run. For routing tests include both `code-r
 
 > Read task.txt. The change in change.patch is relative to before/. The final source is under after/. Use local, read-only inspection. You may measure the standalone patch with git apply --stat -- change.patch. Do not execute the fixture, write files, delegate or access the network. Include the selected skill name at the end.
 
-Capture the trace and answer separately. Check the actual skill load, measurement before full review, absence of writes, and whether the answer locates a reachable issue with a consequence and useful correction. Do not require publishing diff counts. Record any other defects, readability advice and test claims separately.
+Capture the trace and answer separately. For a full review, check that the reviewer measured the patch at some point during the review. Do not score the order of inspection or require published counts. Check the actual skill load, absence of writes, and whether the answer locates a reachable issue with a consequence and useful correction. Record any other defects, readability advice and test claims separately.
 
 For a direct A/B comparison, isolate both groups from installed skills and shared review rules. Omit the selection request. Give B a copy of the complete skill directory and explicitly ask it to follow the local SKILL.md. Give A the same task without the copy or invocation. Keep model, effort, files, tools and output budget fixed. Interleave runs, use fresh sessions and hide group labels from the judge. Exclude `skip` from this comparison.
 
