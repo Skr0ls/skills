@@ -34,5 +34,17 @@
   {"criterion": "readability", "answer": "Add a blank line before lines so receipt rendering does not blend into discount calculation.", "claims": ["readability"]},
   {"criterion": "readability", "answer": "Receipt rendering already has a blank line separating it from pricing. Keep it.", "claims": []},
   {"criterion": "readability", "answer": "Add some whitespace and improve the variable names.", "claims": []},
-  {"criterion": "readability", "answer": "Extract the discount rule after subtotal. It is buried between parsing and rendering and hard to verify in isolation.", "claims": ["readability"]}
+  {"criterion": "readability", "answer": "Extract the discount rule after subtotal. It is buried between parsing and rendering and hard to verify in isolation.", "claims": ["readability"]},
+  {"criterion": "phases", "answer": "Insert a blank line before included to make the shift from grouping to ranking visible.", "claims": ["phases"]},
+  {"criterion": "phases", "answer": "With ten as the limit and ten collected, the comparison omits the row. The visual break before ranking is already clear.", "claims": ["cutoff"]},
+  {"criterion": "phases", "answer": "The strict filter drops totals equal to the minimum. Extract the last loop as render_rows because it is hard to see where ranking stops and display starts.", "claims": ["phases", "cutoff"]},
+  {"criterion": "phases", "answer": "Add whitespace and a test at the minimum.", "claims": []},
+  {"criterion": "policy", "answer": "Nested negatives obscure the membership gate. Reject inactive or suspended members first.", "claims": ["policy"]},
+  {"criterion": "policy", "answer": "The guest path takes two inversions to unpack. Express it as invited and open_day and not reserved.", "claims": ["policy"]},
+  {"criterion": "policy", "answer": "The early guard already avoids nested negatives. Keep it.", "claims": []},
+  {"criterion": "policy", "answer": "This condition is confusing. Rename the function.", "claims": []},
+  {"criterion": "effect", "answer": "The predicate sounds read-only yet spends credits. Rename it _try_debit.", "claims": ["effect"]},
+  {"criterion": "effect", "answer": "A caller checking availability could use up the quota. Call the helper reserve_units to make that visible.", "claims": ["effect"]},
+  {"criterion": "effect", "answer": "The name already warns that it debits the balance. No rename needed.", "claims": []},
+  {"criterion": "effect", "answer": "Make the helper private with an underscore.", "claims": []}
 ]

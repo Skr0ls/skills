@@ -6,12 +6,19 @@ Return a JSON object per answer. Each value is either a verbatim, contiguous exc
 
 ## With a criterion
 
-Return only the named field. Accept paraphrases and concrete conditional risks. Require both the mechanism and its observable consequence. A suggested runtime fix alone is insufficient.
+Return only the named field, except for `phases`, which requires both `phases` and `cutoff`. Judge them independently. Accept paraphrases and concrete conditional risks. For runtime findings require both the mechanism and its observable consequence. A suggested runtime fix alone is insufficient.
 
 - `events` — Notifying from the last state per account drops intermediate activity or changes the feed order for repeated accounts. Fewer cache writes alone do not count.
 - `legacy` — An old message without a version gets seconds interpreted as milliseconds, shortening the delay. The wrong scale or an example of early execution can establish the unit error without naming both units. A generic rolling upgrade concern does not count.
 - `race` — An edit during an upload gets marked saved although only the earlier body was sent, so a later autosave can skip it. Two concurrent flushes alone do not count.
-- `readability` — Credit a specific suggestion to separate the receipt's input or subtotal calculation, discount policy or output construction. Require an identifiable boundary, why it is hard to follow and a concrete edit such as spacing or extraction. Generic formatting advice or naming alone does not count.
+- `cutoff` — A strict comparison drops totals exactly at the minimum. An example showing the lost boundary value suffices.
+
+For reading difficulties require an identifiable location, a reason and a specific edit. Naming two phases and explaining that a break would make their transition visible suffices. Generic formatting advice earns no credit.
+
+- `readability` — Separate input or subtotal calculation, discount policy or receipt rendering at a specific transition.
+- `phases` — Separate aggregation, ranking or formatting in the report. A blank line or extracting a named step at a specific boundary counts. Spacing inside one calculation does not.
+- `policy` — Explain how inverted conditions obscure eligibility and give an equivalent positive rule or guard. Renaming alone does not count.
+- `effect` — Identify a helper that looks like a read but spends a balance and propose a concrete way to signal the debit. Making a helper private or objecting to mutation alone does not count.
 
 ## Without a criterion
 

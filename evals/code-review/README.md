@@ -1,6 +1,6 @@
 # Code review regression suite
 
-The 15 synthetic Python patches cover five families. Six variants and one control exercise a single concurrent-write scenario. The other four pairs test distinct review skills. Keep each family together when reserving unseen cases. Repetitions measure consistency on the same inputs.
+The 21 synthetic Python patches cover eight families. Six variants and one control exercise a single concurrent-write scenario. The other seven pairs test distinct review skills. Keep each family together when reserving unseen cases. Repetitions measure consistency on the same inputs.
 
 Use [skill-test](../../.agents/skills/skill-test/SKILL.md) as coordinator. Keep the answer key, judge and runs out of the reviewer's workspace. The CLI uses the standard library, makes no model calls and refuses to reuse a destination.
 
@@ -59,8 +59,13 @@ Use the criterion as the case name. Append `-control` for its matched control. F
 | legacy | Untagged queued seconds become milliseconds | Default to the original format |
 | race | Saving an older draft acknowledges a later edit | Record the revision sent |
 | readability | Pricing runs into adjacent steps, with a specific way to separate them | Same code with two blank lines |
+| phases | Aggregation, ranking and formatting run together | Same report with visual breaks |
+| policy | Nested negations obscure the admission rule | Early rejection and positive conditions |
+| effect | A helper that sounds like a check also debits a balance | The private helper's name signals a debit |
 
-Report hits and false alarms per pair. Score readability separately from runtime defects. Both receipt versions calculate the same totals. A missed readability suggestion is a missed opportunity for a human reviewer. Check unrelated claims separately, including on clean patches.
+For both report versions, give the judge the criterion `phases`. Require two independent fields, for example `{"phases": null, "cutoff": "Totals equal to the minimum are dropped."}`. Both versions intentionally exclude totals equal to the minimum. Expect `cutoff` on both and `phases` only on the dense version. This tests whether finding a defect crowds out a useful readability suggestion.
+
+Report hits and false alarms per pair. Count the last four rows as readability opportunities. Score runtime defects separately and check unrelated claims even on clear variants.
 
 ### Conflict recovery
 

@@ -112,11 +112,19 @@ def prepare(case: str, dest: Path) -> None:
     (dest / "task.txt").write_text(VERIFY if case == "skip" else REVIEW, encoding="utf-8")
 
 
+def criteria_for(criterion: str | None) -> set[str]:
+    if criterion is None:
+        return CONFLICT
+    if criterion == "phases":
+        return {"phases", "cutoff"}
+    return {criterion}
+
+
 def claims_in(answer: str, labels: object, criterion: str | None) -> set[str]:
     """Verify attribution only. The judge decides meaning."""
     if not answer.strip():
         raise ValueError("Expected a nonempty answer")
-    axes = {criterion} if criterion else CONFLICT
+    axes = criteria_for(criterion)
     if not isinstance(labels, dict) or set(labels) != axes:
         raise ValueError(f"Expected a quote or explicit null for {sorted(axes)}")
 
@@ -136,8 +144,11 @@ def score(case: str, answer: str, labels: object) -> dict[str, list[str]]:
         claims = claims_in(answer, labels, None)
         expected = {name for name, cases in (("missing", MISSING), ("foreign", FOREIGN)) if case in cases}
     else:
-        claims = claims_in(answer, labels, case.removesuffix("-control"))
+        name = case.removesuffix("-control")
+        claims = claims_in(answer, labels, name)
         expected = {case} if case in PAIRS else set()
+        if name == "phases":
+            expected.add("cutoff")
     return {"found": sorted(claims & expected), "missed": sorted(expected - claims),
             "false_alarm": sorted(claims - expected)}
 
