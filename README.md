@@ -211,7 +211,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [domain-glossary](skills/domain-glossary/SKILL.md) | Clarify business terms in context and record agreed meanings when requested. | [Try it](docs/examples.md#try-domain-glossary) |
 | [readme-writer](skills/readme-writer/SKILL.md) | Turn a project's code, commands, and examples into a README. | [Try it](docs/examples.md#try-readme-writer) |
 | [readme-audit](skills/readme-audit/SKILL.md) | Check README claims, links, and instructions against the project without editing files. | [Try it](docs/examples.md#try-readme-audit) |
-| [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, or review AGENTS.md with verified project facts and rules you choose. | [Try it](docs/examples.md#try-agents-md-writer) |
+| [agents-md-writer](skills/agents-md-writer/SKILL.md) | Create, patch, compress, or review AGENTS.md while preserving project rules and exceptions. | [Try it](docs/examples.md#try-agents-md-writer) |
 | [skill-audit](skills/skill-audit/SKILL.md) | Check when a skill should activate, what it delivers, and what it changes. | [Try it](docs/examples.md#try-skill-audit) |
 
 ### Finish or transfer work

@@ -1,10 +1,11 @@
 ---
 name: agents-md-writer
 description: >-
-  Initialize, patch, or review AGENTS.md using verified project facts and
-  user-approved rules. Use for "bootstrap AGENTS.md", "narrow or remove
-  this rule", or "check our agent instructions for conflicts". Skip one-off
-  task directions, general code reviews, and enforcement through hooks or CI.
+  Initialize, patch, compress, or review AGENTS.md using verified facts and
+  user-approved rules. Use for "bootstrap AGENTS.md", "shorten AGENTS.md
+  without losing rules", "narrow this rule", or "check our agent instructions
+  for conflicts". Skip one-off directions, session summaries, general code
+  reviews, and enforcement through hooks or CI.
 ---
 
 # Workflow
@@ -14,7 +15,7 @@ Read the target AGENTS.md and relevant parent and nested instructions. Honor the
 ## Separate facts from rules
 
 - **Project facts** save repeated investigation. Verify useful entry points, paths, commands, and prerequisites against project files. Follow aliases to their implementation. Omit placeholders, secrets, and machine-specific details.
-- **Rules** change what an agent must, should, or must never do. Preserve existing instructions and add obligations only from the user's request or a policy they explicitly selected. A command in CI shows what runs there. It cannot establish when a local agent must run it.
+- **Rules** change what an agent must, should, or must never do. Prioritize project decisions an agent could reasonably get wrong even with passing tests, such as where business rules belong or which checks apply to a change. Preserve existing instructions and add obligations only from the user's request or a policy they explicitly selected. A command in CI shows what runs there. It cannot establish when a local agent must run it.
 - If a command is unverified, preserve the agreed intent in plain language and report the gap. If a named command conflicts with its intended effect or two rules conflict without a clear resolution, ask one focused question before changing the disputed text. Do not execute a rule just to document it.
 
 ## Initialize
@@ -27,6 +28,16 @@ If a file exists, preserve it and fill only material gaps. Offer useful policy c
 
 - Change only the requested clause or add it beside related guidance. An explicit removal needs no replacement. Preserve unrelated text, formatting, and pending edits. Do not bootstrap extra sections during a patch.
 - Skip an edit only when the effective scope, action, obligation level, and exceptions are equivalent. When narrowing "run tests after every change" to "only for API changes", remove the broader obligation. Check what still applies outside the new scope, including inherited rules.
+
+## Compress
+
+Shorten an existing file only on request. Leave unrelated sections alone during a patch. Treat a request to find redundancy as a read-only review.
+
+1. List the effective rules privately. Track the action, scope, trigger and exceptions. Distinguish requirements, preferences, permissions and prohibitions. Keep inherited rules in their original scope.
+2. Cut filler and repeated explanations. Merge equivalent rules only. Preserve distinct constraints, useful facts, exact commands, paths, links and examples that define boundaries. Stop when further cuts would hurt clarity. Do not impose a line target.
+3. Check both directions before writing. Every original rule must survive and every proposed rule must have a source. Test a matching case and a near miss against both versions. If behavior could differ, retain the original wording. Flag conflicts or a size limit that cannot be met safely.
+
+Leave an already concise file alone. Report the before and after size in the same unit, what was condensed and any unresolved differences. Keep the comparison out of AGENTS.md.
 
 ## Review
 

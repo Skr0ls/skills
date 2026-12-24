@@ -29,7 +29,11 @@ The agent verifies facts such as where a command runs and which environment it n
 
 > Update the catalog's AGENTS.md. When changing JSON schemas in `catalog/schema/`, also run the schema check. Documentation-only changes are exempt from that extra check.
 
-Ask for a draft to preview the wording, or a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
+> Shorten AGENTS.md without changing any rules. Show me the draft and the size difference. Leave the file untouched.
+
+The agent trims repetition and checks that the same changes still require the same actions. In the example above, a schema edit still requires the extra check and a documentation-only edit remains exempt. If shortening would change a rule, the agent keeps its wording.
+
+Ask for a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
 
 ## Try architecture-discovery
 
