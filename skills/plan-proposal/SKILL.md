@@ -26,6 +26,16 @@ Show **every viable option** on the same concrete input. Prefer one shared diagr
 
 For chat, put the Mermaid fence(s) beside the question, or give one plain arrow trace per code if diagrams cannot display. Never upload project data to a rendering service.
 
+### Optional interactive playback
+
+Only when the user explicitly asks for animation or interactive playback, replace the diagram on that question with `playback`. Interactive decision cards alone do not request animation. Use the same delivery rules below. The plan renderer embeds the [player](scripts/render_playback.py) and [template](assets/playback.html) locally. If unavailable, keep the comparison in Mermaid or arrows.
+
+```json
+{"playback":{"title":"Timeout after the server accepted the import","steps":[{"event":"Submit import","from":"Client","to":"Service","states":{"1A":"Waiting","1B":"Waiting"}},{"event":"Timeout","states":{"1A":"Retry using the same ID","1B":"Wait for user confirmation"},"pause":true}]}}
+```
+
+Give the state **after** each shared event for exactly the full codes on the question. Include `from` and `to` together only for shared messages. Set `pause` where outcomes diverge. Translate the title, steps and optional `playback.labels` (`previous`, `play`, `pause`, `next`, `step`, `speed`). Playback never selects an answer. Pass plain JSON directly to the plan CLI. Leave HTML, styles and behavior to the renderer. Do not patch its output.
+
 ## Present the round
 
 Use the user's language. Respect explicit delivery preferences first. For chat only, use text without creating a file or launching a browser. Otherwise choose the first usable format based on this session's capabilities:

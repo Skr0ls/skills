@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import re
+import runpy
 import secrets
 import stat
 import subprocess
@@ -65,6 +66,11 @@ def diagram(item: dict[str, object], *, mermaid: bool, code: str = "") -> str:
 
 
 def illustration(item: dict[str, object], codes: list[str], *, mermaid: bool) -> str:
+    if sum(key in item for key in ("mermaid", "diagrams", "playback")) > 1:
+        raise ValueError("choose one of mermaid, diagrams or playback per question")
+    if "playback" in item:
+        renderer = runpy.run_path(str(Path(__file__).with_name("render_playback.py")))
+        return renderer["playback"](item["playback"], codes)
     if "mermaid" in item:
         return diagram(item, mermaid=mermaid)
     if "diagrams" not in item:

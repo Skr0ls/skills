@@ -241,6 +241,10 @@ Give your agent access to the [grill-me directory](../skills/grill-me/) so it ca
 
 If a reply can be lost after the write, the agent can sketch that sequence in chat and ask how to distinguish a retry from an intentional second import.
 
+> Grill me on this preview design. We accept the last request ID even after cancellation. Animate the late reply step by step.
+
+The agent normally uses Mermaid in chat. Ask for playback to pause at the point where a cancelled request can still update the screen. The question stays in chat. If inline playback is unavailable, you can explicitly request a standalone HTML copy outside the project.
+
 The agent checks the existing flow, asks about the most consequential open decision, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
 
 ## Try idea-validation
@@ -290,6 +294,10 @@ Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the 
 Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
 When the outcome differs by option, look for a Mermaid comparison beside the question, even in a chat-only plan. For example, follow the same local edit through branches **1A** and **1B** to see which copies get updated. Complex choices can use a separate diagram per code. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds SVG images. If rendering fails, the captions and source remain visible.
+
+> Propose a plan for cancelling an in-flight preview. Animate both options when the reply arrives late. Should we restore the original sketch or keep the last successful preview?
+
+Interactive playback is optional. Press **Play**, step backward or forward, or drag the slider to compare the screens at the same event. Playback can pause at a critical step. Only the decision cards and your own answer affect the reply. The player runs offline without Mermaid CLI.
 
 Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
 

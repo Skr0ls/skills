@@ -28,7 +28,17 @@ Honor requests to skip, delegate a choice, revisit, summarize, or stop. Mark ski
 
 ## Show the risky step
 
-When the question turns on message order or a state transition, show a small Mermaid `sequenceDiagram` or `stateDiagram-v2` in chat before asking. Use plain arrows if the host cannot display it. Trace one concrete counterexample, label hypothetical steps, and point to the exact transition the answer would change. Check the arrows against the known flow. Update only the affected branch after a correction. Skip the diagram when a sentence suffices. Never send it to an external renderer or create a separate file.
+When the question turns on message order or a state transition, default to a small Mermaid `sequenceDiagram` or `stateDiagram-v2` in chat before asking. Use plain arrows if the host cannot display it. Trace one concrete counterexample, label hypothetical steps, and point to the exact transition the answer would change. If comparing responses, show their consequences at the same step. Check the arrows against the known flow. Update only the affected branch after a correction. Skip the diagram when a sentence suffices. Never send it to an external renderer.
+
+### Optional interactive playback
+
+Only when the user asks for animation or interactive playback, pipe UTF-8 JSON to the bundled [renderer](scripts/render_playback.py) with its [template](assets/playback.html). Use `python3 scripts/render_playback.py --fragment` from the skill directory (Python 3.10+). Embed stdout once if the chat runs JavaScript. For an explicitly requested HTML copy, replace `--fragment` with a new private HTML path outside the project. Otherwise stay in chat. Fall back to Mermaid or arrows if playback is unavailable.
+
+```json
+{"title":"What does cancellation change?","steps":[{"event":"Cancel request 7","from":"Client","to":"Worker","states":{"Latest ID":"7","Active ID":"None"}},{"event":"Result 7 arrives","from":"Worker","to":"Client","states":{"Latest ID":"Shown","Active ID":"Ignored"},"pause":true}]}
+```
+
+Give the state **after** each event, with the same named columns throughout. Use one column for a single failure trace. Include both endpoints or neither. Set `pause` at the risky step. Translate the title, steps and optional `labels` (`previous`, `play`, `pause`, `next`, `step`, `speed`). Keep inputs synthetic or sanitized. Ask the same single question in chat and wait.
 
 ## Finish
 

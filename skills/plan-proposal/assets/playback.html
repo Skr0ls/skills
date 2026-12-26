@@ -1,0 +1,87 @@
+<section class="ps-trace" id="$uid" aria-label="$title">
+  <style>
+    .ps-trace {--edge:color-mix(in srgb,currentColor 18%,transparent);--ink:light-dark(#11685d,#74dfc9);max-width:48rem;margin:1em auto;padding:1em;border:1px solid var(--edge);border-radius:1em;overflow-wrap:anywhere;font:1rem/1.5 system-ui}
+    .ps-trace ol {list-style:none;padding:0;margin:0}
+    .ps-trace li {margin:.7em 0}
+    .ps-trace .route {display:flex;align-items:center;gap:.45em;font-size:.9em;color:var(--ink);margin:.7em 0}
+    .ps-trace i {height:2px;flex:1;min-width:2em;background:var(--edge);position:relative}
+    .ps-trace .states {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.5em;margin-top:.7em}
+    .ps-trace .states div {padding:.75em;border-radius:.6em;background:color-mix(in srgb,currentColor 6%,transparent);white-space:pre-wrap}
+    .ps-trace .states strong {display:block;color:var(--ink);margin-bottom:.2em}
+    .ps-trace .controls:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:.45em}
+    .ps-trace :is(button,select) {border:1px solid var(--edge);border-radius:.5em;font:inherit;background:Canvas;color:inherit;padding:.35em .7em;cursor:pointer}
+    .ps-trace button:disabled {opacity:.45;cursor:default}
+    .ps-trace input {accent-color:var(--ink);flex:1;min-width:5em;max-width:100%}
+    @media (prefers-reduced-motion:no-preference) {
+      .ps-trace i::after {content:"";position:absolute;top:-.22em;width:.55em;height:.55em;border-radius:50%;background:currentColor;animation:ps-send .65s ease-out both}
+      @keyframes ps-send {from {left:0} to {left:calc(100% - .55em)}}
+    }
+  </style>
+  <strong>$title</strong>
+  <ol aria-live="polite">$frames</ol>
+  <div class="controls" hidden>
+    <button type="button" aria-label="$previous" title="$previous">←</button>
+    <button type="button" data-play="$play" data-pause="$pause">$play</button>
+    <button type="button" aria-label="$next" title="$next">→</button>
+    <input type="range" min="1" max="$total" value="1" aria-label="$step">
+    <select aria-label="$speed">
+      <option value="4000">0.5×</option><option value="2000" selected>1×</option><option value="1000">2×</option>
+    </select>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById("$uid");
+  const frames = root.querySelectorAll("li");
+  const controls = root.querySelector(".controls");
+  const [back, play, next, slider, speed] = controls.children;
+  let index = 0;
+  let timer;
+
+  function pause() {
+    clearTimeout(timer);
+    timer = undefined;
+    play.textContent = play.dataset.play;
+  }
+
+  function show(step) {
+    pause();
+    frames[index].hidden = true;
+    index = step;
+    frames[index].hidden = false;
+    slider.value = index + 1;
+    back.disabled = index === 0;
+    next.disabled = index === frames.length - 1;
+  }
+
+  function advance() {
+    play.textContent = play.dataset.pause;
+    timer = setTimeout(() => {
+      if (!root.isConnected || document.hidden) return pause();
+      show(index + 1);
+      if (!next.disabled && frames[index].dataset.pause !== "1") advance();
+    }, Number(speed.value));
+  }
+
+  back.onclick = () => show(index - 1);
+  next.onclick = () => show(index + 1);
+  slider.oninput = () => show(Number(slider.value) - 1);
+  play.onclick = () => {
+    if (timer !== undefined) return pause();
+    if (next.disabled) show(0);
+    advance();
+  };
+  speed.onchange = () => {
+    if (timer !== undefined) {
+      pause();
+      advance();
+    }
+  };
+  const question = root.closest("details");
+  if (question) question.addEventListener("toggle", () => { if (!question.open) pause(); });
+
+  frames.forEach(frame => frame.hidden = true);
+  show(0);
+  controls.hidden = false;
+})();
+</script>

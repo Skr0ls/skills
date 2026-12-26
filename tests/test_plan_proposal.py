@@ -101,6 +101,29 @@ class PlanProposalTests(unittest.TestCase):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 render({"title": "Edits", "items": [dict(item, diagrams=invalid)]}, fragment=True)
 
+    def test_playback_is_local_and_bound_to_the_actual_choices(self) -> None:
+        steps = [
+            {"event": "Start", "states": {"3B": "Ready", "3A": "Ready"}},
+            {"event": "Edit", "states": {"3A": "Keep", "3B": "Abort"}, "pause": True},
+        ]
+        trace = {"title": "Local edits", "steps": steps}
+        item = dict(self.item, alternatives=["Abort."], playback=trace)
+        with patch("subprocess.run") as run:
+            page = render({"title": "Edits", "items": [item, dict(self.item, id=4)]},
+                          fragment=True, mermaid=True)
+            run.assert_not_called()
+        self.assertEqual(page.count('class="ps-trace"'), 1)
+        self.assertLess(page.index('id="p3"'), page.index('class="ps-trace"'))
+        self.assertLess(page.index("3A</strong>Keep"), page.index("3B</strong>Abort"))
+        self.assertLess(page.index("3B</strong>Abort"), page.index('value="3A"'))
+        self.assertIn('data-pause="1"', page)
+        self.assertIn('value="4C"', page)
+
+        for invalid in (dict(item, id=4), dict(self.item, playback=trace),
+                        dict(item, mermaid="flowchart LR", caption="Both"), dict(item, diagrams={})):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                render({"title": "Edits", "items": [invalid]}, fragment=True)
+
     def test_invalid_svg_and_blocked_features_keep_the_plan_usable(self) -> None:
         source = "flowchart LR\n  Client --> API"
         item = dict(self.item, mermaid=source, caption="Request path")

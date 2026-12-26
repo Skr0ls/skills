@@ -10,7 +10,7 @@
     #plan-proposal figure pre {text-align:start;background:var(--tint);padding:.8em;white-space:pre-wrap}
     #plan-proposal figcaption {margin-top:.4em;font-size:.9em}
     #plan-proposal button {font:inherit;color:inherit;display:flex;align-items:baseline;text-align:start;padding:.75em .9em;gap:.8em;background:transparent;border:1px solid var(--line);border-radius:.6em;cursor:pointer}
-    #plan-proposal details button {width:100%;margin-bottom:.55em}
+    #plan-proposal details>button {width:100%;margin-bottom:.55em}
     #plan-proposal button[aria-expanded] {border-style:dashed;font-weight:500;align-items:center;padding-block:.55em}
     #plan-proposal button[aria-expanded]::before {content:"+";width:2ch;text-align:center;font-family:monospace}
     #plan-proposal button[aria-expanded=true]::before {content:"−"}
@@ -70,10 +70,12 @@
     copy.textContent = label;
   }
 
-  root.addEventListener("input", updateReply);
+  root.addEventListener("input", event => {
+    if (event.target.tagName === "TEXTAREA") updateReply();
+  });
   root.addEventListener("click", event => {
-    const option = event.target.closest("button");
-    if (!option || option === copy) return;
+    const option = event.target.closest("details > button");
+    if (!option) return;
 
     const question = option.closest("details");
     const custom = question.querySelector("button[aria-expanded]");
