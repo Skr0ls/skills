@@ -45,14 +45,13 @@ def mermaid_svg(source: str) -> str:
     return base64.b64encode(result.stdout).decode("ascii")
 
 
-def diagram(item: dict[str, object], *, mermaid: bool) -> str:
-    if "mermaid" not in item:
-        return ""
-
-    source = item["mermaid"]
+def diagram(item: dict[str, object], *, mermaid: bool, code: str = "") -> str:
+    source = item.get("mermaid")
     if not isinstance(source, str) or not source.strip():
         raise ValueError("mermaid must be nonempty text")
     caption = plain(item.get("caption"), "caption")
+    if code:
+        caption = f"{code} · {caption}"
     content = f"<pre>{escape(source.strip())}</pre>"
 
     if mermaid:
@@ -60,9 +59,26 @@ def diagram(item: dict[str, object], *, mermaid: bool) -> str:
             data = mermaid_svg(source)
             content = f'<img src="data:image/svg+xml;base64,{data}" alt="{caption}">'
         except (OSError, ValueError, ElementTree.ParseError, subprocess.SubprocessError) as error:
-            print(f"Diagram {item['id']} shown as text ({error}).", file=sys.stderr)
+            print(f"Diagram {code or item['id']} shown as text ({error}).", file=sys.stderr)
 
     return f"<figure>{content}<figcaption>{caption}</figcaption></figure>"
+
+
+def illustration(item: dict[str, object], codes: list[str], *, mermaid: bool) -> str:
+    if "mermaid" in item:
+        return diagram(item, mermaid=mermaid)
+    if "diagrams" not in item:
+        return ""
+
+    diagrams = item["diagrams"]
+    if not isinstance(diagrams, dict) or set(diagrams) != set(codes):
+        raise ValueError(f"provide diagrams for exactly {', '.join(codes)}")
+    figures = []
+    for code in codes:
+        if not isinstance(diagrams[code], dict):
+            raise ValueError(f"diagram {code} must be an object")
+        figures.append(diagram(diagrams[code], code=code, mermaid=mermaid))
+    return '<div class="comparisons">' + "".join(figures) + "</div>"
 
 
 def render_item(item: object, seen: set[int], recommended: str, custom: str, *, mermaid: bool) -> str:
@@ -85,14 +101,15 @@ def render_item(item: object, seen: set[int], recommended: str, custom: str, *, 
         f'<strong>{proposal}</strong> <small>{recommended}</small><span>{why}</span>',
         *(plain(option, "alternative") for option in alternatives),
     ]
+    codes = [f"{number}{letter}" for letter in "ABCD"[:len(choices)]]
     buttons = "".join(
-        f'<button type="button" aria-pressed="false" value="{number}{letter}">'
-        f'<b>{number}{letter}</b><span>{choice}</span></button>'
-        for letter, choice in zip("ABCD", choices)
+        f'<button type="button" aria-pressed="false" value="{code}">'
+        f'<b>{code}</b><span>{choice}</span></button>'
+        for code, choice in zip(codes, choices)
     )
     return (
         f'<details id="p{number}" open><summary>{number}. {question}</summary>'
-        f'{diagram(item, mermaid=mermaid)}{buttons}'
+        f'{illustration(item, codes, mermaid=mermaid)}{buttons}'
         f'<button type="button" aria-expanded="false" aria-controls="custom{number}">{custom}</button>'
         f'<textarea id="custom{number}" name="{number}" aria-label="{number}. {custom}" '
         f'rows="3" hidden></textarea></details>'

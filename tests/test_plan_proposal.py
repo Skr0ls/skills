@@ -85,6 +85,22 @@ class PlanProposalTests(unittest.TestCase):
         self.assertEqual(page.count("&lt;script&gt;"), 2)
         self.assertIn('value="4B"', page)
 
+    def test_separate_diagrams_follow_card_order_and_require_every_code(self) -> None:
+        diagrams = {
+            code: {"mermaid": f"flowchart LR\n  Start --> {node}", "caption": node}
+            for code, node in (("3B", "Abort"), ("3C", "Confirm"), ("3A", "Keep"))
+        }
+        item = dict(self.item, diagrams=diagrams)
+        plan = {"title": "Edits", "items": [item]}
+        page = render(plan, fragment=True)
+        self.assertLess(page.index("3A · Keep"), page.index("3B · Abort"))
+        self.assertLess(page.index("3B · Abort"), page.index("3C · Confirm"))
+        self.assertEqual(page.count("<figure>"), 3)
+
+        for invalid in ({"3A": diagrams["3A"]}, {**diagrams, "4A": {}}, {"3A": [], "3B": {}, "3C": {}}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                render({"title": "Edits", "items": [dict(item, diagrams=invalid)]}, fragment=True)
+
     def test_invalid_svg_and_blocked_features_keep_the_plan_usable(self) -> None:
         source = "flowchart LR\n  Client --> API"
         item = dict(self.item, mermaid=source, caption="Request path")

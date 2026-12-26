@@ -20,9 +20,11 @@ Keep the project unchanged. Only create a private presentation outside the proje
 
 ## Illustrate a decision
 
-When a diagram clarifies a choice, put one small Mermaid diagram beside that question. Pick the form that best exposes the trade-off, such as a flowchart for routing, a sequence for timing, a state diagram for transitions, or an ER diagram for ownership. Caption the consequence and label what you show as current behavior, a hypothetical failure, or a proposed option with its code. Check the arrows against a concrete example and revise the diagram if the decision changes. Skip diagrams for obvious choices.
+Default to Mermaid whenever a diagram clarifies the choice, including in a text plan. Skip diagrams for obvious choices. Use a sequence for timing, a flowchart for routing, a state diagram for transitions or an ER diagram for ownership.
 
-For chat, use a Mermaid fence or plain arrows if diagrams cannot display. Never upload project data to a rendering service.
+Show **every viable option** on the same concrete input. Prefer one shared diagram with a common prefix and labeled branches (e.g. `alt 1A`, `else 1B`). Show the observable result of each branch. If that gets crowded, give each code its own small diagram with matching actors and order. Label any current behavior or hypothetical failure separately. Check the arrows and captions against the choices and update them together after a correction.
+
+For chat, put the Mermaid fence(s) beside the question, or give one plain arrow trace per code if diagrams cannot display. Never upload project data to a rendering service.
 
 ## Present the round
 
@@ -49,10 +51,10 @@ Run from the skill directory or use the script's absolute path. Translate all te
 {"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
 ```
 
-For an illustrated question, add these fields to that item. Use only plain diagram source you composed and checked, without external resources, links, markup, styles, or directives.
+For one shared diagram, add these fields to the item. For separate diagrams, use `diagrams` instead, keyed by every full code, each with its own `mermaid` and `caption`. Use only plain diagram source you composed and checked, without external resources, links, markup, styles, or directives.
 
 ```json
-{"caption":"A lost reply can trigger a second import.","mermaid":"sequenceDiagram\n  Client->>API: Import\n  API->>DB: Commit\n  API--xClient: Reply lost\n  Client->>API: Retry"}
+{"caption":"1A retries immediately. 1B waits for confirmation.","mermaid":"sequenceDiagram\n  Client->>API: Import\n  API--xClient: Reply lost\n  alt 1A\n    Client->>API: Retry same ID\n    API-->>Client: Original result\n  else 1B\n    Note over Client: Wait for confirmation\n  end"}
 ```
 
 Add `--mermaid` to the chosen command when a trusted local `mmdc` is available and permitted. This embeds a self-contained SVG image. Otherwise the page shows the caption and escaped source. Keep that fallback on a diagram warning. Never install a renderer for a plan.

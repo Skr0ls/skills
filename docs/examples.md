@@ -289,7 +289,7 @@ Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the 
 
 Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
-Ask for a diagram beside the relevant choices. For this update, a flowchart could show what happens when one agent's copy has local edits. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds an SVG image in the page. The viewer needs no Mermaid library or external service. If a diagram cannot render, its caption and source remain visible.
+When the outcome differs by option, look for a Mermaid comparison beside the question, even in a chat-only plan. For example, follow the same local edit through branches **1A** and **1B** to see which copies get updated. Complex choices can use a separate diagram per code. With `--mermaid` and a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`, the renderer embeds SVG images. If rendering fails, the captions and source remain visible.
 
 Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
 
