@@ -6,6 +6,7 @@ export const repo = 'https://github.com/Skr0ls/skills';
 
 const read = (file) => readFileSync('../' + file, 'utf8');
 export const workflow = read('docs/workflow.md');
+export const agentsGuide = read('docs/organizing-agents.md');
 
 function sections(markdown, heading) {
   const parts = markdown.split(heading);

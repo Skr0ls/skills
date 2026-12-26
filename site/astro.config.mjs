@@ -16,7 +16,7 @@ export default defineConfig({
       social: [{ icon: 'github', label: 'GitHub', href: repo }],
       customCss: ['./src/theme.css'],
       sidebar: [
-        { label: 'Start here', items: ['getting-started', 'workflows', 'installation', 'updating'] },
+        { label: 'Start here', items: ['getting-started', 'workflows', 'organizing-agents', 'installation', 'updating'] },
         ...groups.map(({ label, skills }) => ({
           label, collapsed: true, items: skills.map(skill => 'catalog/' + skill.name),
         })),

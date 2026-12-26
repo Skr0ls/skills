@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { defineCollection } from 'astro:content';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { renderMermaidSVG } from 'beautiful-mermaid';
-import { base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
+import { agentsGuide, base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
 import planDemo from './plan-demo.json';
 
 function installCommand(name: string) {
@@ -31,6 +31,7 @@ function siteLinks(text: string) {
   return text
     .replace(/\]\((?:docs\/examples\.md|examples\.md)?#try-([\w-]+)\)/g, '](' + base + 'catalog/$1/)')
     .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
+    .replaceAll('](organizing-agents.md)', '](' + base + 'organizing-agents/)')
     .replaceAll('](../README.md#optional-workflows)', '](' + base + 'getting-started/#optional-workflows)')
     .replaceAll('](../README.md#', '](' + repo + '#')
     .replace(/\]\((?:\.\.\/)?skills\/([^)]+)\)/g, (_, path) => {
@@ -69,6 +70,8 @@ export const collections = {
           '\n\n## One task, three skills\n\n' + walkthrough);
         await page('installation', 'Installation options', chapters.get('Installation options'));
         await page('updating', 'Updating', chapters.get('Updating'));
+        await page('organizing-agents', 'Organize AGENTS.md', agentsGuide.replace(/^# .*\n/, ''),
+          'Decide which rules to keep inline and when to link a project guide. Test the result with a small change.');
 
         const guide = workflow.replace(/^# .*\n/, '').replace(/`{3}mermaid\n([\s\S]*?)`{3}/g, (_, source) =>
           '<div class="diagram" role="img" aria-label="Delivery order for the role change API and its clients">' +

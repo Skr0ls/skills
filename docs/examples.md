@@ -33,6 +33,10 @@ The agent verifies facts such as where a command runs and which environment it n
 
 The agent trims repetition and checks that the same changes still require the same actions. In the example above, a schema edit still requires the extra check and a documentation-only edit remains exempt. If shortening would change a rule, the agent keeps its wording.
 
+> Organize AGENTS.md so contributors changing public CSV columns know when to read the compatibility section in docs/exports.md. Keep the required check and its exceptions inline. Edit only AGENTS.md.
+
+The agent verifies the section and adds a conditional link. If the section is missing, it reports the gap. See [Organize AGENTS.md](organizing-agents.md) for a worked example and a way to test the instructions.
+
 Ask for a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
 
 ## Try architecture-discovery
