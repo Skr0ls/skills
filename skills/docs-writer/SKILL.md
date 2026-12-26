@@ -37,6 +37,7 @@ A general request to update or complete the docs grants no such exception. If a 
 ## Write the smallest useful guide
 
 - Check claims against the applicable contract, implementation, configuration, and tests. Distinguish defaults from examples and guarantees from observations. Flag conflicting evidence and continue with independent edits. Never turn a possible bug into a documented rule.
+- Carry any uncertainty from prior analysis that could change a reader's decision into the guide itself. Beside the affected claim, state what the evidence establishes, what remains unknown, and the smallest check that would resolve it. Omit unrelated caveats and temporary investigation notes.
 - Follow the project's language, terms, and layout. Patch the canonical section first. Add a link only where a reader needs it. Create a page only for a distinct need with a clear home. For a draft, an unclear destination, or an external publication, return the text in chat.
 - Include only what readers need to act or reason correctly. For a procedure, give prerequisites, steps, a recognizable result, and relevant failure or recovery conditions. For a concept, show a concrete example or boundary case. Use a decision table for interacting rules or a small editable diagram when order or state matters.
 - Preserve unrelated edits and historical decisions. Keep changes to in-scope documentation. Leave generated files, code, tests, configuration, and contracts untouched. Point to the maintained source when regeneration is needed. Use synthetic examples without secrets or private data.
