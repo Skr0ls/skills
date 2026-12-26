@@ -44,10 +44,11 @@ Leave an already concise file alone. Report the before and after size in the sam
 
 Keep a short, coherent file together. A request to shorten or review it does not authorize a split. When asked to organize instructions, look for details that only some tasks need.
 
-- Keep critical rules, scope, exceptions and mandatory checks in the applicable AGENTS.md. A reader must be able to tell which details apply before opening a guide.
-- Prefer the maintained section that already answers the question. Pair a concrete trigger with a relative Markdown link and a purpose. For example, `When changing a public response field, read [Compatibility](docs/api.md#compatibility) before choosing a migration.` Use the project's actual paths. Preserve the difference between required and optional reading.
+- Keep critical rules, exceptions and mandatory checks inline. For path-specific rules, name the affected files or directory when scope is unclear. Opening a nested AGENTS.md does not extend its rules to other paths.
+- Say when to read a maintained section and why. If a nearby task could be mistaken for a match, spell out the agreed exclusion. For example, `Before changing public CSV columns, read [Compatibility](docs/exports.md#compatibility) to check column order. Skip this guide for copy-only edits.` Keep optional reading optional. Never invent an exemption.
+- Use Markdown links relative to the file containing them. Make the instruction understandable without automatic imports. Preserve existing client-specific imports unless asked to change them.
 - Move details only when requested. Preserve conditions, commands and working directories. Rebase relative links from the new location. Keep a single source for the procedure. If a guide is missing or contradicts an approved rule, keep the rule inline and report the gap. Create a guide only when requested.
-- Resolve each changed link and heading from its referring file. Try a task that needs the guide and one that should skip it. Check combined tasks when triggers overlap. Do not assume automatic imports or promise token savings.
+- Verify each changed link and heading. Trace a matching task, a near miss and any overlapping triggers. For nested projects, check the same target from the root and a subdirectory. Distinguish automatic loading, deliberate reading and compliance. Do not promise token savings.
 
 ## Review
 
