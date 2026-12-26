@@ -403,6 +403,8 @@ Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check wh
 
 The [code review regression suite](evals/code-review/README.md) covers conflict recovery, observable side effects, compatibility, concurrent edits and readability. It includes paired controls, a routing check and examples for calibrating a judge. Unit tests check the fixtures and scoring logic offline. Agent trials run separately.
 
+The [documentation audit regression pair](evals/docs-audit/README.md) checks whether an agent catches a missing prerequisite across two guides even when every link works.
+
 Both maintainer skills use [`metadata.internal`](https://github.com/vercel-labs/skills/blob/main/docs/creating-skills.md). From this checkout, `npx skills add . --list` should show only the portable catalog. Use `INSTALL_INTERNAL_SKILLS=1 npx skills add . --list` to include maintainer tools. CLI 1.9.0 can also install an internal skill by explicit name from the repository root. Keep the installation source scoped to `skills/`.
 
 ## Contributing
