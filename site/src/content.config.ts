@@ -31,6 +31,7 @@ function siteLinks(text: string) {
   return text
     .replace(/\]\((?:docs\/examples\.md|examples\.md)?#try-([\w-]+)\)/g, '](' + base + 'catalog/$1/)')
     .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
+    .replaceAll('](workflow.md#', '](' + base + 'workflows/#')
     .replaceAll('](organizing-agents.md)', '](' + base + 'organizing-agents/)')
     .replaceAll('](../README.md#optional-workflows)', '](' + base + 'getting-started/#optional-workflows)')
     .replaceAll('](../README.md#', '](' + repo + '#')
@@ -73,9 +74,16 @@ export const collections = {
         await page('organizing-agents', 'Organize AGENTS.md', agentsGuide.replace(/^# .*\n/, ''),
           'Decide which rules to keep inline and when to link a project guide. Test the result with a small change.');
 
-        const guide = workflow.replace(/^# .*\n/, '').replace(/`{3}mermaid\n([\s\S]*?)`{3}/g, (_, source) =>
-          '<div class="diagram" role="img" aria-label="Delivery order for the role change API and its clients">' +
-          renderMermaidSVG(source, { bg: 'var(--sl-color-bg)', fg: 'var(--sl-color-text)', transparent: true }) + '</div>');
+        const guide = workflow.replace(/^# .*\n/, '').replace(/`{3}mermaid\n([\s\S]*?)`{3}/g, (_, source: string) => {
+          const title = source.match(/^[ \t]*accTitle:[ \t]*(.+)$/m);
+          if (!title) throw new Error('Missing accTitle in workflow diagram');
+
+          const label = title[1].replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+          const svg = renderMermaidSVG(source.replace(title[0], ''), {
+            bg: 'var(--sl-color-bg)', fg: 'var(--sl-color-text)', transparent: true,
+          });
+          return '<div class="diagram" role="img" aria-label="' + label + '">' + svg + '</div>';
+        });
         const team = 'Carry one decision through delivery';
         await page('workflows', 'How to combine skills', guide + '\n\n## ' + team + '\n\n' + examples.get(team));
 

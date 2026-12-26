@@ -8,6 +8,7 @@ Start with the next decision you need to make. Replace the sample details with y
 | I have a design with unresolved risks and want to choose a way forward. | [Agree on a design](#agree-on-a-design) |
 | I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
 | The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
+| Contributors need to know where a change belongs and how a request crosses modules. | [Write ARCHITECTURE.md](#write-an-architecture-guide) |
 | I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
 | My local changes pass the tests. I want a second opinion before opening a PR. | [Prepare a PR](#prepare-a-pr) |
 | I need to decide whether to merge a PR and whether to close the task. | [Check the combined result](#check-the-combined-result) |
@@ -115,6 +116,7 @@ Start with one PR. In this [example split](examples.md#try-task-decomposition), 
 
 ```mermaid
 flowchart TD
+    accTitle: Delivery order for the role change API and its clients
     A{"Can the API ship safely alone?"}
     A -->|No| D["Keep one PR with both clients"]
     A -->|Yes| B["Review API, permissions, audit and tests"]
@@ -172,6 +174,61 @@ request and a failed audit write. Identify any missing evidence.
 An API test can pass while the CLI still uses an older endpoint. Give the verifier the current requirements and the integrated revision. If you switch sessions, use [context-handoff](examples.md#try-context-handoff) to carry the remaining checks forward.
 
 If operators now need different instructions, [update the affected guide](examples.md#try-docs-writer). Record a lasting architectural decision in an [ADR](examples.md#try-adr-writer) when the rationale will matter later. A routine change may need neither.
+
+## Write an architecture guide
+
+Use [architecture-discovery](examples.md#try-architecture-discovery) → [docs-writer](examples.md#try-docs-writer) when the same questions about ownership or dependencies keep coming up. For a one-off walkthrough, stop after discovery. If a guide already answers the question, update just the part that changed.
+
+Suppose a contributor needs to change how visitor badges print. The original decision record describes inline printing. The tests still run inline, but the application can also dispatch work through a broker.
+
+**1. Trace the current behavior in chat.** Start with a request a contributor can follow through the system.
+
+```text
+Use architecture-discovery to follow one badge request from submission
+to the stored print file. Identify who owns each state change, which
+dependencies are allowed, and what happens if dispatch fails. Cite the
+wiring, tests and relevant ADR. What can't we tell from this checkout?
+Leave files unchanged.
+```
+
+**2. Review the evidence.** Look at the code that selects the delivery mode. Can you tell which path the tests exercise? Does a successful response guarantee the file exists? Resolve any disagreement about the rules before turning them into contributor instructions.
+
+**3. Write the guide in the same conversation.** If you switch sessions, pass along the source references and open questions with the findings.
+
+```text
+Use docs-writer to create ARCHITECTURE.md at the repository root for
+a developer changing badge printing. Use the verified findings above.
+Map responsibilities to source files, state the dependency rules and
+show the default request path in an editable Mermaid diagram. Explain
+what a dispatch failure leaves behind. Distinguish the default from
+the mode the tests exercise and the original design in the linked ADR.
+For unknowns that affect the change, tell readers where to check.
+Leave the ADR and implementation unchanged.
+```
+
+An excerpt from the example guide might look like this.
+
+| What needs to change? | Start here |
+| --- | --- |
+| Accepted names and badge styles | `folio/core/rules.py` validates the request. |
+| Printable bytes and output key | `folio/worker.py` renders and stores the badge. |
+| Selection of the delivery adapter | `folio/bootstrap.py` wires the application. Core cannot import a concrete adapter. |
+
+The arrows show runtime events in the default configuration. The two branches after publication can progress independently.
+
+```mermaid
+flowchart TD
+    accTitle: Badge submission returns a ticket while a worker handles printing
+    Desk["Desk accepts a valid request"] --> Pending["Core records a pending ticket"]
+    Pending --> Publish["Publish ticket ID to broker"]
+    Publish -->|Publish returns| Accepted["Desk returns 202 and ticket"]
+    Publish -->|Broker delivers event| Worker["Worker stores the print file"]
+    Worker --> Ready["Ledger records the file key and marks the ticket ready"]
+```
+
+> A `202` confirms submission. Check the ledger for `ready` and a file key before downloading. If publishing fails with a connection error, the desk returns `503` and the ticket can remain pending. The repository defaults to broker delivery, while the tests use inline delivery. Check the host's call to `wire` for the deployed mode and the broker configuration for retry behavior.
+
+**4. Check the result.** Follow the diagram against the actual calls and open the source and ADR links. Give a fresh reader only the guide. Ask where to change the maximum name length and where to change the printed text encoding. If they cannot distinguish validation from rendering, clarify those two responsibilities.
 
 ## Refactor unfamiliar code
 

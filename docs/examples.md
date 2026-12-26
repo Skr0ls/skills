@@ -47,6 +47,8 @@ Give your agent the [architecture-discovery directory](../skills/architecture-di
 
 The agent maps responsibilities and follows the operation from its entry point to the result. It cites the relevant files and identifies any steps that depend on configuration or systems it cannot inspect. The project stays unchanged.
 
+To turn the findings into a contributor guide, follow [Write ARCHITECTURE.md](workflow.md#write-an-architecture-guide).
+
 ## Try assumption-check
 
 Give your agent the [assumption-check directory](../skills/assumption-check/), the decision you are considering, and any evidence behind it.
@@ -210,6 +212,10 @@ If the CLI is the only supported entry point and the documented commands still w
 > Make sure operators know which format to use for the nightly import.
 
 The generated reference may list both formats but omit that the importer requires CSV. In that case the agent adds the missing instruction and a way to check the header, leaving the full option list in the reference.
+
+> Write ARCHITECTURE.md from our analysis of badge printing. Help a developer decide where to change the print format.
+
+If tests run inline but the repository defaults to a broker, the guide explains the difference and where to check the deployed mode. See [Write ARCHITECTURE.md](workflow.md#write-an-architecture-guide) for the full recipe.
 
 ## Try domain-glossary
 

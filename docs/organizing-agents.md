@@ -20,6 +20,8 @@ Imagine the agent never opens another file. It should still know which constrain
 
 These filenames are examples. Use the files your project already maintains. Create a new document only when a specific reader needs an answer that has no suitable home.
 
+If contributors keep asking which module owns a change, see [how to write ARCHITECTURE.md](workflow.md#write-an-architecture-guide).
+
 ## Write a link that tells the agent when to follow it
 
 Suppose the team has agreed on two checks. A list of links to `exports.md` and `testing.md` leaves the agent guessing which one matters. Here is the same project with the conditions in its root `AGENTS.md`.
