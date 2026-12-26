@@ -15,6 +15,7 @@ Imagine the agent never opens another file. It should still know which constrain
 | A command's prerequisites | Link to setup in `README.md`. Keep the working directory clear. |
 | A recurring procedure or approval step | Keep the trigger and required approval inline. Link to the steps in `CONTRIBUTING.md` or the team's workflow guide. |
 | A dependency boundary | State the constraint inline. Link to the current diagram in `ARCHITECTURE.md` and the relevant ADR for the reasoning. |
+| A term with several meanings | Name the task that needs the distinction. See [how to link GLOSSARY.md](workflow.md#organize-a-glossary-by-bounded-context) for an example involving report keys and statuses. |
 | Product scope | Point to the audience and non-goals in `PRODUCT.md` when evaluating a feature. Keep requirements for a single change in its work item. |
 | How to report a vulnerability | Link to the reporting procedure in `SECURITY.md`. Put design assumptions and trust boundaries in the threat model. |
 

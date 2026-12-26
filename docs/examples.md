@@ -37,6 +37,8 @@ The agent trims repetition and checks that the same changes still require the sa
 
 The agent verifies the section and adds a conditional link. If the section is missing, it reports the gap. See [Organize AGENTS.md](organizing-agents.md) for a worked example and a way to test the instructions.
 
+For a rule that depends on what a term means, see [when to read GLOSSARY.md](workflow.md#organize-a-glossary-by-bounded-context).
+
 Ask for a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
 
 ## Try architecture-discovery
@@ -228,6 +230,8 @@ Suppose two sign-in profiles can access the same billing ledger, and one custome
 > Add Account and Wallet to the Billing section of our glossary.
 
 If the team has agreed on Account but uses Wallet for both the ledger and its prepaid balance, only Account goes into the glossary. Expect a question such as “Does a ledger without a prepaid balance still have a Wallet?” The Identity entry stays intact.
+
+See [Organize a glossary by bounded context](workflow.md#organize-a-glossary-by-bounded-context) to trace an Account across three reports and link the relevant section from AGENTS.md.
 
 ## Try grill-me
 

@@ -9,6 +9,7 @@ Start with the next decision you need to make. Replace the sample details with y
 | I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
 | The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
 | Contributors need to know where a change belongs and how a request crosses modules. | [Write ARCHITECTURE.md](#write-an-architecture-guide) |
+| The same word means different things across teams. | [Organize GLOSSARY.md](#organize-a-glossary-by-bounded-context) |
 | I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
 | My local changes pass the tests. I want a second opinion before opening a PR. | [Prepare a PR](#prepare-a-pr) |
 | I need to decide whether to merge a PR and whether to close the task. | [Check the combined result](#check-the-combined-result) |
@@ -229,6 +230,76 @@ flowchart TD
 > A `202` confirms submission. Check the ledger for `ready` and a file key before downloading. If publishing fails with a connection error, the desk returns `503` and the ticket can remain pending. The repository defaults to broker delivery, while the tests use inline delivery. Check the host's call to `wire` for the deployed mode and the broker configuration for retry behavior.
 
 **4. Check the result.** Follow the diagram against the actual calls and open the source and ADR links. Give a fresh reader only the guide. Ask where to change the maximum name length and where to change the printed text encoding. If they cannot distinguish validation from rendering, clarify those two responsibilities.
+
+## Organize a glossary by bounded context
+
+Can a disabled account still have an active service agreement? The answer depends on what each team calls an *Account*. A **bounded context** is the part of the business where a particular meaning applies.
+
+Keep a term used by one interface in its contract. When people repeatedly need to translate between contexts, use [domain-glossary](examples.md#try-domain-glossary) to record the distinctions and [agents-md-writer](examples.md#try-agents-md-writer) to tell agents when to look them up.
+
+**1. Compare meanings before editing.** Start with a decision someone could get wrong.
+
+```text
+Use domain-glossary to compare Account and Active in access, customer
+service and accounting. Can I join the three reports on account number?
+Check agreements, examples and the export code. Cite the sources and
+show a case where substituting one meaning for another changes the
+answer. Flag disagreements in chat. Leave files unchanged.
+```
+
+If service staff use *Owner* for both the internal representative and the customer who signed the agreement, ask which one the report should show. Leave that entry open. If a filter contradicts an approved definition, report the discrepancy separately.
+
+**2. Save the agreed meanings.** Review the evidence, then name the destination.
+
+```text
+Use domain-glossary to create or update GLOSSARY.md at the repository
+root. Under "Matching accounts", group the agreed meanings by business
+activity. Include each record's key, a source for each definition and
+an example tracing one sign-in to its posting destinations. Keep
+proposals and open questions in chat. Preserve unrelated entries and
+edit only GLOSSARY.md.
+```
+
+For example, a **Matching accounts** section could summarize three agreements. Replace the source names with links to your project's decisions or contracts.
+
+| Context | Account and its key | Active means | Source |
+| --- | --- | --- | --- |
+| Access | A sign-in identity (`subject_id`), also called a Principal | Sign-in is enabled | Access policy |
+| Customer service | A relationship under one agreement (`service_id`) | The agreement is in force | Service terms |
+| Accounting | A posting destination (`book`, `number`) | The destination accepts new entries | Posting rules |
+
+An assignment connects an identity to a service agreement. Allocations connect that agreement to posting destinations. The same number can occur in two books.
+
+```mermaid
+flowchart TD
+    accTitle: Disabled sign-in 42 is assigned to active service 75, which allocates to two distinct accounts numbered 42
+    A["Sign-in 42 · disabled"] -->|Assignment| B["Service 75 · in force"]
+    B -->|Allocation| C["Lake / 42 · open"]
+    B -->|Allocation| D["Pine / 42 · frozen"]
+```
+
+**3. Link the decision to the glossary.** With both files at the root and a `## Matching accounts` heading in the glossary, ask for a narrow patch.
+
+```text
+Use agents-md-writer to update only AGENTS.md. Before joining account
+reports or changing how Active is calculated, require reading Matching
+accounts in GLOSSARY.md. Keep the rule against matching by number alone
+inline. Verify the relative link and heading.
+```
+
+The resulting [conditional instruction](organizing-agents.md) can be this short.
+
+```markdown
+Never match accounts by number alone. Before joining account reports
+or changing how Active is calculated, read
+[Matching accounts](GLOSSARY.md#matching-accounts) for the keys and relationships.
+```
+
+**4. Check it in a fresh session.** Give the reader a new case without naming the files.
+
+> Sign-in 18 is assigned to service 63. Its agreement is in force. Service 63 allocates to East / 18 and West / 18. If I disable sign-in 18, should the report mark service 63 inactive or merge the posting rows?
+
+The agreement stays active. The two books make these distinct destinations. Check that the reader used the assignment and allocations to explain both answers. A spelling fix in the README should need no glossary lookup.
 
 ## Refactor unfamiliar code
 
