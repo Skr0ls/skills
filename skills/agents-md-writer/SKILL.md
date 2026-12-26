@@ -1,11 +1,12 @@
 ---
 name: agents-md-writer
 description: >-
-  Initialize, patch, compress, or review AGENTS.md using verified facts and
-  user-approved rules. Use for "bootstrap AGENTS.md", "shorten AGENTS.md
-  without losing rules", "narrow this rule", or "check our agent instructions
-  for conflicts". Skip one-off directions, session summaries, general code
-  reviews, and enforcement through hooks or CI.
+  Create, patch, organize, compress, or review AGENTS.md using verified facts
+  and user-approved rules. Use for "bootstrap AGENTS.md", "link the relevant
+  guides from AGENTS.md", "shorten AGENTS.md without losing rules", "narrow
+  this rule", or "check our agent instructions for conflicts". Skip standalone
+  documentation, one-off directions, session summaries, general code reviews,
+  and enforcement through hooks or CI.
 ---
 
 # Workflow
@@ -39,15 +40,24 @@ Shorten an existing file only on request. Leave unrelated sections alone during 
 
 Leave an already concise file alone. Report the before and after size in the same unit, what was condensed and any unresolved differences. Keep the comparison out of AGENTS.md.
 
+## Organize linked guidance
+
+Keep a short, coherent file together. A request to shorten or review it does not authorize a split. When asked to organize instructions, look for details that only some tasks need.
+
+- Keep critical rules, scope, exceptions and mandatory checks in the applicable AGENTS.md. A reader must be able to tell which details apply before opening a guide.
+- Prefer the maintained section that already answers the question. Pair a concrete trigger with a relative Markdown link and a purpose. For example, `When changing a public response field, read [Compatibility](docs/api.md#compatibility) before choosing a migration.` Use the project's actual paths. Preserve the difference between required and optional reading.
+- Move details only when requested. Preserve conditions, commands and working directories. Rebase relative links from the new location. Keep a single source for the procedure. If a guide is missing or contradicts an approved rule, keep the rule inline and report the gap. Create a guide only when requested.
+- Resolve each changed link and heading from its referring file. Try a task that needs the guide and one that should skip it. Check combined tasks when triggers overlap. Do not assume automatic imports or promise token savings.
+
 ## Review
 
-Review requests are read-only. Check for missing prerequisites, stale commands, conflicting scopes, ambiguous exceptions, repetition, and text that neither changes behavior nor saves investigation. Report actionable findings with a location, concrete consequence, and minimal correction. Separate optional suggestions and allow zero findings.
+Review requests are read-only. Check for missing prerequisites, stale commands, conflicting scopes, ambiguous exceptions, repetition, broken references, and text that neither changes behavior nor saves investigation. Flag links that hide when a rule applies or require unrelated reading. Report actionable findings with a location, concrete consequence, and minimal correction. Separate optional suggestions and allow zero findings.
 
 Only when the user requests independent critique, give a separate reviewer the request, relevant instructions, and candidate text. Ask for counterexamples without edits. Evaluate feedback against the evidence and disclose if independent review is unavailable.
 
 # Output
 
-For a draft or unclear write intent, show the proposed Markdown and path in chat. When asked to create or update, edit only the target AGENTS.md in the project's language and style. Inspect the diff or read back the new file.
+For a draft or unclear write intent, show the proposed Markdown and paths in chat. For edits, use the project's language and style. Change only the target AGENTS.md and any guide explicitly authorized for extraction or updates. Inspect the diff or read back each new file.
 
 For each command, check whether a fresh checkout explains where to run it and how to prepare its environment. In new guidance, include the working directory and prefer a link to the exact setup section. If none exists, give verified prerequisites and activation steps once.
 
