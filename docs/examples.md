@@ -340,7 +340,7 @@ Look for the same failing case before and after the edit, plus the populated cas
 
 ## Try ps-design
 
-Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#optional-workflows) or ask by name.
+Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#run-a-workflow-command) or ask by name.
 
 > Use ps-design. We change a role, then write an audit entry. Both writes can share a SQL transaction. We also have a background worker. What if the audit write fails? Keep this in chat.
 
@@ -372,7 +372,7 @@ Expect checks at both entry points. Compare downloaded bytes and stored content 
 
 ## Try ps-review
 
-Start [ps-review](../skills/ps-review/) with the [command for your client](../README.md#optional-workflows) or ask by name. It runs [code-review](#try-code-review) on the change and [implementation-verification](#try-implementation-verification) on the delivery target.
+Start [ps-review](../skills/ps-review/) with the [command for your client](../README.md#run-a-workflow-command) or ask by name. It runs [code-review](#try-code-review) on the change and [implementation-verification](#try-implementation-verification) on the delivery target.
 
 > Use ps-review on this branch against main. EXP-5 requires a CSV header even for an empty export, both in the API and in the console. The API can ship first. Check the branch tip and tell me whether we can merge this PR and close EXP-5.
 

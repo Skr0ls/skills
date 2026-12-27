@@ -16,11 +16,11 @@ Start with the next decision you need to make. Replace the sample details with y
 | I need to decide whether to merge a PR and whether to close the task. | [Check the combined result](#check-the-combined-result) |
 | A reviewer has proposed a fix. I need to decide whether to apply it. | [Triage review feedback](#triage-review-feedback) |
 
-## When to use a macro
+## When to use Workflow Commands
 
-If you want several steps in one conversation, [call a macro by name](../README.md#optional-workflows). The agent carries evidence between steps. You still decide what to change. Use an individual skill when you already have the inputs for that step.
+If you want several steps in one conversation, [run a workflow command](../README.md#run-a-workflow-command). The agent carries evidence between steps. You still decide what to change. Use an individual skill when you already have the inputs for that step.
 
-| Your next decision | Macro | What carries forward |
+| Your next decision | Command | What carries forward |
 | --- | --- | --- |
 | Which design should we build? | [ps-design](examples.md#try-ps-design) | Constraints from the interview narrow the choices in the proposal. |
 | Can we prove the bug is fixed? | [ps-debug](examples.md#try-ps-debug) | The failing input becomes a regression check. Ask for a fix to replay it after editing. |
@@ -53,7 +53,7 @@ Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challeng
 
 ## Agree on a design
 
-For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#optional-workflows). The full plugin includes both supporting skills.
+For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#run-a-workflow-command). The full plugin includes both supporting skills.
 
 1. If a risk changes which approaches are viable, `grill-me` asks one question and waits for your answer. Ask to pause after the interview if you want to review the constraints first.
 2. With two or more viable options, the agent moves to `plan-proposal` automatically. Check how each option handles the failure and what would demonstrate that the safeguard works. You can answer only part of the proposal.

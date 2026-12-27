@@ -5,6 +5,14 @@ import { renderMermaidSVG } from 'beautiful-mermaid';
 import { agentsGuide, base, chapters, examples, groups, repo, workflow } from './catalog.mjs';
 import planDemo from './plan-demo.json';
 
+function workflowUsage(name: string) {
+  const table = chapters.get('Quick start').match(/^\| Client \| .*\n(?:\| .*\n)+/m)?.[0];
+  if (!table?.includes('ps-review')) throw new Error('Missing workflow command table in README');
+
+  return '## Run this command\n\n' + table.trim().replaceAll('ps-review', name) +
+    '\n\nAppend your request. With a selective install, ask for `' + name + '` by name in chat.';
+}
+
 function installCommand(name: string) {
   const command = 'npx skills add Skr0ls/skills/skills --skill ' + name;
   if (!name.startsWith('ps-')) return command;
@@ -33,7 +41,7 @@ function siteLinks(text: string) {
     .replace(/\]\((?:docs\/)?examples\.md#carry-one-decision-through-delivery\)/g, '](' + base + 'workflows/#carry-one-decision-through-delivery)')
     .replaceAll('](workflow.md#', '](' + base + 'workflows/#')
     .replaceAll('](organizing-agents.md)', '](' + base + 'organizing-agents/)')
-    .replaceAll('](../README.md#optional-workflows)', '](' + base + 'getting-started/#optional-workflows)')
+    .replaceAll('](../README.md#run-a-workflow-command)', '](' + base + 'getting-started/#run-a-workflow-command)')
     .replaceAll('](../README.md#', '](' + repo + '#')
     .replace(/\]\((?:\.\.\/)?skills\/([^)]+)\)/g, (_, path) => {
       const view = path.endsWith('/') ? 'tree' : 'blob';
@@ -89,12 +97,14 @@ export const collections = {
 
         for (const { skills } of groups) {
           for (const { name, summary } of skills) {
+            const isCommand = name.startsWith('ps-');
             const demo = name === 'plan-proposal'
               ? '[Try the interactive import plan](' + base + 'getting-started/#plan-proposal)'
               : '';
             const install = '```sh\n' + installCommand(name) + '\n```';
             await page('catalog/' + name, name, [
-              summary, demo, '## Example', examples.get('Try ' + name), '## Install this skill', install,
+              summary, isCommand ? workflowUsage(name) : demo, '## Example', examples.get('Try ' + name),
+              isCommand ? '## Install with supporting skills' : '## Install this skill', install,
               '[Full plugin](' + base + 'getting-started/) · [Skill instructions](' + repo + '/blob/main/skills/' + name + '/SKILL.md)',
             ].join('\n\n'), summary);
           }

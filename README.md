@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 40 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 40 skills include six optional [Workflow Commands](#run-a-workflow-command) that combine related tasks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -67,11 +67,11 @@ Start a fresh session in your project. In Codex or Claude Code, look for `portab
 
 Expect a focused question and a recommendation before any implementation.
 
-### Optional workflows
+### Run a workflow command
 
-A macro runs related skills in the same conversation when you ask for it by name. Each step uses the previous result. You can always run a single skill instead.
+Choose a command when you want several steps in one conversation. For example, `ps-review` reviews a diff and checks whether the whole task is complete. For a diff alone, use `code-review`.
 
-| Macro | Start with | Where it stops |
+| Command | Start with | Where it stops |
 | --- | --- | --- |
 | [ps-design](docs/examples.md#try-ps-design) | A proposed design | Asks about blocking constraints, then compares the remaining options. You choose. |
 | [ps-debug](docs/examples.md#try-ps-debug) | A failure and the expected behavior | Drafts a regression check. Ask explicitly to write tests or fix the bug. |
@@ -80,16 +80,17 @@ A macro runs related skills in the same conversation when you ask for it by name
 | [ps-feedback](docs/examples.md#try-ps-feedback) | Review comments and the current revision | Waits for approval, then applies and verifies only agreed fixes. |
 | [ps-ship](docs/examples.md#try-ps-ship) | Local changes and their acceptance criteria | Stops on blockers or proposes commits. Never stages or publishes. |
 
-Replace `ps-review` with the macro you want and append your request.
+With the full plugin, choose a command and append your request. For example, after selecting `ps-review`, type “Compare this branch with main. Does it meet EXP-5, including the empty CSV case?”
 
-| Full plugin | Example command |
+| Client | How to start with the full plugin |
 | --- | --- |
-| Codex | `$portable-skills:ps-review` |
+| Codex Desktop | Type `/` and search for `ps-review` in the menu. If missing, type `$ps-review` and select the Portable Skills entry. |
+| Codex CLI | Type `$ps-review` and select the Portable Skills entry, or use `$portable-skills:ps-review`. |
 | Claude Code | `/portable-skills:ps-review` |
-| OpenCode 2 interactive session | `/ps-review` |
+| OpenCode 2 (interactive) | `/ps-review` |
 | Kimi Code | `/skill:portable-skills:ps-review` |
 
-For a selective install, run one line below to include the supporting skills, then ask for the macro by name. OpenCode slash commands require the native plugin and its interactive client.
+For a selective install, run one line below to include the supporting skills. Ask by name in chat, for example “Use ps-review on this branch against main.” OpenCode slash commands require the native plugin and its interactive client.
 
 ```sh
 npx skills add Skr0ls/skills/skills --skill ps-design grill-me plan-proposal
@@ -222,9 +223,9 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. | [Try it](docs/examples.md#try-commit-split) |
 | [context-handoff](skills/context-handoff/SKILL.md) | Pass the state of one task to another chat, agent, or teammate across checkouts or machines. | [Try it](docs/examples.md#try-context-handoff) |
 
-### Workflow macros
+### Workflow Commands
 
-| Skill | Use it to | Example |
+| Command | Use it to | Example |
 | --- | --- | --- |
 | [ps-design](skills/ps-design/SKILL.md) | Challenge a proposed design with grill-me, then compare viable alternatives with plan-proposal when a choice remains. | [Try it](docs/examples.md#try-ps-design) |
 | [ps-debug](skills/ps-debug/SKILL.md) | Trace a failure to a regression check and verify a fix when requested. | [Try it](docs/examples.md#try-ps-debug) |
@@ -379,7 +380,7 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
-Reserve the `ps-` prefix for [optional workflows](#optional-workflows). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and check that the [OpenCode plugin](integrations/opencode/index.js) exposes it as a command.
+Reserve the `ps-` prefix for [Workflow Commands](#run-a-workflow-command). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and check that the [OpenCode plugin](integrations/opencode/index.js) exposes it as a command.
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
 
