@@ -67,6 +67,19 @@ Start a fresh session in your project. In Codex or Claude Code, look for `portab
 
 Expect a focused question and a recommendation before any implementation.
 
+### Optional skill descriptions in Codex CLI
+
+If Codex skips a relevant skill or confuses two similar ones, try `codex --disable omit_skill_descriptions` for one session. Since version 0.176.0, [Codex CLI](https://learn.chatgpt.com/docs/build-skills) lists only skill names and paths by default. Our short descriptions help distinguish tasks such as checking module boundaries and finding gaps in behavior tests.
+
+To keep descriptions enabled, set this option under the existing `[features]` section of `~/.codex/config.toml` (create the section if missing), then restart Codex.
+
+```toml
+[features]
+omit_skill_descriptions = false
+```
+
+This uses extra context across all installed collections. The six `ps-*` commands still require explicit invocation. Remove the setting to restore the default.
+
 ### Run a workflow command
 
 Choose a command when you want several steps in one conversation. For example, `ps-review` reviews a diff and checks whether the whole task is complete. For a diff alone, use `code-review`.
