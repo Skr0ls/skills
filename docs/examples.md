@@ -37,6 +37,10 @@ The agent trims repetition and checks that the same changes still require the sa
 
 The agent verifies the section and adds a conditional link. If the section is missing, it reports the gap. See [Organize AGENTS.md](organizing-agents.md) for a worked example and a way to test the instructions.
 
+> Review how AGENTS.md handles conflicting tickets, product commitments and ADRs. Suggest a rule in chat. Check it against a valid release exception and one approved only for a previous version. Leave files unchanged.
+
+The agent checks who can approve the change and which parts of the ticket can proceed. It leaves proposed rules out of the file until accepted.
+
 For a rule that depends on what a term means, see [when to read GLOSSARY.md](workflow.md#organize-a-glossary-by-bounded-context).
 
 Ask for a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.

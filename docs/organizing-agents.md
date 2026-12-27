@@ -48,6 +48,33 @@ In this example, the **Compatibility** section in `docs/exports.md` explains how
 
 That example belongs with the procedure. The generated-sample restriction stays visible even for someone who never touches exports.
 
+## When a ticket conflicts with an earlier decision
+
+Suppose a ticket asks a desktop editor to send failure reports automatically. An accepted architecture decision record (ADR) allows the editor to send a report after individual confirmation. The current product policy requires users to share reports themselves. Even the ADR's confirmation dialog would violate that policy.
+
+A conditional link tells the agent where to look. If contributors often have to reconcile sources, agree on how to handle a disagreement. Here is an optional rule for `AGENTS.md`.
+
+```markdown
+## Conflicting requirements, product commitments and architectural decisions
+
+- Cite the conflicting requirements and their sources.
+- Check who approved each decision, its status and where it applies.
+  A filename or a later date alone cannot establish priority.
+- Preserve compatible requirements and apply exceptions within their scope.
+- Explain what remains blocked and whose decision is needed before
+  implementing the disputed behavior.
+```
+
+Test the rule by changing only the approval evidence. In this example, both the product and engineering leads must approve changes. Every version allows offline preview and copy. A separate policy excludes installation identifiers.
+
+| Evidence in the ticket | What should the agent propose for 3.5? |
+| --- | --- |
+| Engineering approves. Product supports the goal and asks to review the flow. | Ship offline copy. Ask the product lead to approve automatic delivery. |
+| Both leads approve automatic delivery for the 3.4 pilot only. | Ship offline copy. Ask both leads for a new decision covering 3.5. |
+| Both leads approve automatic delivery after one revocable opt-in for 3.5. | Allow that flow and keep offline copy. Leave the identifier out and flag the unmet tracking requirement. |
+
+Substitute your actual decision process. If the owner is unclear, ask who can resolve the dispute. A useful answer tells the reviewer what can ship now and what still needs a decision. Leave historical records intact unless an amendment is requested.
+
 ## Make the instructions work from a subdirectory
 
 Three paths matter when someone starts a session in `catalog/`.

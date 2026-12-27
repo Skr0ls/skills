@@ -50,6 +50,16 @@ Keep a short, coherent file together. A request to shorten or review it does not
 - Move details only when requested. Preserve conditions, commands and working directories. Rebase relative links from the new location. Keep a single source for the procedure. If a guide is missing or contradicts an approved rule, keep the rule inline and report the gap. Create a guide only when requested.
 - Verify each changed link and heading. Trace a matching task, a near miss and any overlapping triggers. For nested projects, check the same target from the root and a subdirectory. Distinguish automatic loading, deliberate reading and compliance. Do not promise token savings.
 
+## When sources disagree
+
+If work items, product commitments and decision records give conflicting directions, check the project's approval process, decision status and scope. A newer ticket or a filename alone cannot establish precedence. Distinguish agreement on a goal from approval of a change. Apply an approved exception only to the behavior and releases it covers.
+
+When organizing or reviewing instructions for a project with recurring conflicts, offer a short rule in chat. Add it only on request. Adapt it to the team's actual decision process without inventing approvers.
+
+> When sources conflict, cite the disputed requirements and check who approved what and for which scope. Preserve compatible requirements. Explain what remains blocked and whose decision is needed before implementing it.
+
+Check the proposed rule against a valid exception and a similar case with missing approval or a different target release. The valid case should proceed within its approved scope.
+
 ## Review
 
 Review requests are read-only. Check for missing prerequisites, stale commands, conflicting scopes, ambiguous exceptions, repetition, broken references, and text that neither changes behavior nor saves investigation. Flag links that hide when a rule applies or require unrelated reading. Report actionable findings with a location, concrete consequence, and minimal correction. Separate optional suggestions and allow zero findings.
