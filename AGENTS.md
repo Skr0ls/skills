@@ -23,7 +23,7 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 - Describe the task and result in one short sentence when that uniquely identifies the skill. For overlapping tasks, add the cue that distinguishes the closest alternative and a brief "Skip" clause. Keep workflow steps in the body. The limit is 1024 characters.
 - Write short, imperative instructions. Specify the output, allowed changes, and how to verify the result.
 - Add sections only for decisions the agent needs help making. Keep the skill independent of any particular agent runtime.
-- Put deterministic work in `scripts/`, reusable output files in `assets/`, and longer guidance in `references/`. Link each resource where it is used.
+- Keep each portable `SKILL.md` within 8,000 UTF-8 bytes including frontmatter. Put deterministic work in `scripts/`, reusable output files in `assets/`, and longer guidance in `references/`. Link each resource where it is used.
 - Keep scripts safe in an unfamiliar repository. Prefer previews and exclusive file creation. Require explicit user intent for overwrites, deletions, dependency installation, or bulk edits.
 
 ## Code readability

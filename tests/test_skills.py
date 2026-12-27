@@ -314,6 +314,15 @@ class SkillToolTests(unittest.TestCase):
         path.write_text(yaml.safe_dump(ui), encoding="utf-8")
         self.assertIn("implicit invocation", self.validate(False))
 
+    def test_skill_size_counts_frontmatter_utf8_and_line_endings(self) -> None:
+        self.folder.mkdir()
+        content = (SAMPLE.replace("\n", "\r\n") + "Résumé").encode("utf-8")
+        self.entry.write_bytes(content.ljust(8000, b"x"))
+        self.validate(True)
+
+        self.entry.write_bytes(content.ljust(8001, b"x"))
+        self.assertIn("SKILL.md is 8001 bytes", self.validate(False))
+
     def test_rejects_incomplete_or_invalid_documents(self) -> None:
         documents = {
             "empty": "",

@@ -12,6 +12,7 @@ except ModuleNotFoundError:
     sys.exit("PyYAML is required. Activate the environment described in README.md.")
 
 RESOURCES = {"assets", "references", "scripts"}
+MAX_SKILL_BYTES = 8000  # Codex CLI 0.177.4 truncates explicit skill loads here.
 
 
 def metadata(source: str, *, workflow: bool) -> dict[str, str]:
@@ -47,6 +48,13 @@ def metadata(source: str, *, workflow: bool) -> dict[str, str]:
 
 
 def check_document(path: Path) -> str:
+    size = path.stat().st_size
+    if size > MAX_SKILL_BYTES:
+        raise ValueError(
+            f"SKILL.md is {size} bytes (limit {MAX_SKILL_BYTES}). "
+            "Shorten it or move optional details into references/."
+        )
+
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
     if not lines or lines[0] != "---" or "---" not in lines[1:]:

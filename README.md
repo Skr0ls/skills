@@ -393,7 +393,7 @@ python scripts/new_skill.py docs-link-audit
 
 The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKILL_TEMPLATE.md) and refuses to overwrite an existing directory. Replace every `[TODO: ...]` marker. Describe when the skill applies, what it may change, and how to verify its output.
 
-Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
+Keep each portable `SKILL.md` within 8,000 UTF-8 bytes including frontmatter and line endings. We observed Codex CLI 0.177.4 truncate longer files on explicit invocation. Keep decisions, safeguards and output requirements inline. Link optional details in `references/` where needed. Use `scripts/` for repeatable operations and `assets/` for reusable files. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
 Add [agents/openai.yaml](skills/code-review/agents/openai.yaml) for the Codex menu. Use a distinct display name of up to 27 characters and a short description of up to 39 characters for an 80-column terminal. Start the example prompt with `Use $portable-skills:<name> to`. Omit `policy` for ordinary skills so Codex can select them automatically.
 
