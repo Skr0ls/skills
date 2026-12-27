@@ -9,32 +9,24 @@ description: >-
 
 Keep the project unchanged. Only create a private presentation outside the project when useful. Never start implementation from approval of a plan.
 
-1. Read the goal, constraints, and relevant project files. Settle factual questions from evidence. For an agreed design summary, go straight to the output using the actual choices. Ask one blocking question only if the answer would change the entire proposal.
-2. Cover the plan in one short round of independent decisions, usually two to five. Lead with the most consequential choice. Look beyond the obvious blocker for choices about scope, failure handling and verification that would still matter whichever way it goes. Hold back dependent choices. Omit settled requirements and routine steps.
-3. Compare options under the same conditions. Exclude any option that already violates a hard requirement. Mark missing evidence as unknown. Rank viable options by the user's priorities. If the choice could change, explain what would beat the recommendation under those same priorities (e.g. cost less than the current pick while meeting the latency limit).
-4. If fewer than two viable options remain, explain the constraint or blocking check in chat without offering a coded choice. Otherwise give each decision a stable positive number and a neutral question as its heading. Label the recommendation A and explain its benefit and cost in at most two sentences. Keep material risks and assumptions visible. Offer one to three distinct, realistic alternatives (B–D), each with a consequence in one sentence. Never pad the list.
+1. Check the goal, constraints and relevant files. Resolve facts from evidence. For an agreed design, summarize actual choices directly. Ask one blocking question only if it changes the whole proposal.
+2. Present two to five independent decisions when possible, highest impact first. Include scope, failure handling and verification choices that survive either answer to the main question. Defer dependent choices. Skip settled requirements and routine steps.
+3. Compare under equal conditions. Exclude options violating hard requirements. Mark unknowns. Rank by the user's priorities and state what would change the ranking, such as a lower cost within the latency limit.
+4. With fewer than two viable options, explain the constraint or blocking check in chat without choice codes. Otherwise use a stable positive number and neutral question per decision. Give recommendation A's benefit and cost in at most two sentences. Show risks and assumptions. Give one to three realistic alternatives (B–D) with one sentence each on consequences. Never pad the list.
 
 ## Illustrate a decision
 
-Default to Mermaid whenever a diagram clarifies the choice, including in a text plan. Skip diagrams for obvious choices. Use a sequence for timing, a flowchart for routing, a state diagram for transitions or an ER diagram for ownership.
+Use Mermaid when it clarifies a choice, even in text plans. Use sequences for timing, flowcharts for routing, state diagrams for transitions or ER diagrams for ownership.
 
 Show **every viable option** on the same concrete input. Prefer one shared diagram with a common prefix and labeled branches (e.g. `alt 1A`, `else 1B`). Show the observable result of each branch. If that gets crowded, give each code its own small diagram with matching actors and order. Label any current behavior or hypothetical failure separately. Check the arrows and captions against the choices and update them together after a correction.
 
 For chat, put the Mermaid fence(s) beside the question, or give one plain arrow trace per code if diagrams cannot display. Never upload project data to a rendering service.
 
-### Optional interactive playback
-
-Only when the user explicitly asks for animation or interactive playback, replace the diagram on that question with `playback`. Interactive decision cards alone do not request animation. Use the same delivery rules below. The plan renderer embeds the [player](scripts/render_playback.py) and [template](assets/playback.html) locally. If unavailable, keep the comparison in Mermaid or arrows.
-
-```json
-{"playback":{"title":"Timeout after the server accepted the import","steps":[{"event":"Submit import","from":"Client","to":"Service","states":{"1A":"Waiting","1B":"Waiting"}},{"event":"Timeout","states":{"1A":"Retry using the same ID","1B":"Wait for user confirmation"},"pause":true}]}}
-```
-
-Give the state **after** each shared event for exactly the full codes on the question. Include `from` and `to` together only for shared messages. Set `pause` where outcomes diverge. Translate the title, steps and optional `playback.labels` (`previous`, `play`, `pause`, `next`, `step`, `speed`). Playback never selects an answer. Pass plain JSON directly to the plan CLI. Leave HTML, styles and behavior to the renderer. Do not patch its output.
+For HTML diagrams or animation, read the [illustration formats](references/illustrations.md). Only animate on explicit request. Interactive cards alone do not request animation.
 
 ## Present the round
 
-Use the user's language. Respect explicit delivery preferences first. For chat only, use text without creating a file or launching a browser. Otherwise choose the first usable format based on this session's capabilities:
+Use the user's language and requested format. Chat-only means text without files or browser launch. Otherwise choose the first supported format.
 
 1. **Inline first.** If the chat can run the plan's JavaScript, use `--fragment` without a path. Embed the HTML from stdout once. Skip browser launch and reopen instructions.
 2. **Local browser.** If inline interaction is unavailable (including static previews), use `--open` without a path on the user's desktop when permitted. The renderer manages the temporary page. Never launch a browser separately.
@@ -51,19 +43,11 @@ python3 scripts/render_plan.py --open
 python3 scripts/render_plan.py /path/to/new/round.html
 ```
 
-Run from the skill directory or use the script's absolute path. Translate all text including the label values into the user's language. The renderer assigns codes in order and adds a custom answer field to each question.
+Run from the skill directory or use an absolute script path. Translate labels too. The renderer assigns codes in order and adds a custom answer field per question.
 
 ```json
 {"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
 ```
-
-For one shared diagram, add these fields to the item. For separate diagrams, use `diagrams` instead, keyed by every full code, each with its own `mermaid` and `caption`. Use only plain diagram source you composed and checked, without external resources, links, markup, styles, or directives.
-
-```json
-{"caption":"1A retries immediately. 1B waits for confirmation.","mermaid":"sequenceDiagram\n  Client->>API: Import\n  API--xClient: Reply lost\n  alt 1A\n    Client->>API: Retry same ID\n    API-->>Client: Original result\n  else 1B\n    Note over Client: Wait for confirmation\n  end"}
-```
-
-Add `--mermaid` to the chosen command when a trusted local `mmdc` is available and permitted. This embeds a self-contained SVG image. Otherwise the page shows the caption and escaped source. Keep that fallback on a diagram warning. Never install a renderer for a plan.
 
 Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
 
