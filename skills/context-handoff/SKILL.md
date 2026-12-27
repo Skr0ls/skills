@@ -1,10 +1,7 @@
 ---
 name: context-handoff
 description: >-
-  Save a concise task handoff for another chat, agent, or teammate. Use when asked
-  to transfer ongoing work, save a checkpoint for a fresh session, or prepare a
-  continuation brief, including for a different machine. Skip in-session compaction, general project documentation,
-  and requests to resume an existing handoff.
+  Save ongoing work for another session, person or agent.
 ---
 
 # Workflow

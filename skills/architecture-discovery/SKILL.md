@@ -1,11 +1,8 @@
 ---
 name: architecture-discovery
 description: >-
-  Map how an existing project or subsystem works, with source references
-  for its boundaries, dependencies, and execution paths. Use for "walk me
-  through this codebase", "where does this request go?", or "which component
-  owns this data?" Skip designing a new architecture, reviewing a proposed
-  plan, assessing the impact of a change, and diagnosing a failure.
+  Trace an existing subsystem from entry point to dependencies and data
+  owners. Skip proposed designs, impact and debugging.
 ---
 
 # Workflow

@@ -1,12 +1,8 @@
 ---
 name: docs-writer
 description: >-
-  Write or update project guides for a specific reader or bring documentation
-  in sync with a change. Use for "update the docs for this PR", "document
-  how to recover a failed import", or "draft an integration guide". Skip
-  implementation alone, audits, delivery checks, planning future behavior,
-  defining domain terminology, and requests specifically for a README,
-  ADR, AGENTS.md, or generated API reference.
+  Draft or update project guides for a reader or change. Skip audits, plans,
+  generated docs, README, ADR, AGENTS.md and glossaries.
 ---
 
 # Workflow

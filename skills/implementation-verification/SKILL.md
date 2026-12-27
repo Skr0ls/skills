@@ -1,10 +1,8 @@
 ---
 name: implementation-verification
 description: >-
-  Verify an implementation against a request, issue, specification, OpenSpec change,
-  or acceptance criteria. Use when asked whether delivery is complete, what was missed,
-  or which requirements justify the changes. Skip general code review, standalone
-  requirements extraction, design discussions, and implementation or repair tasks.
+  Check delivered work against a ticket, spec or acceptance criteria. Report
+  unmet requirements. Skip general reviews, design and repairs.
 ---
 
 # Workflow

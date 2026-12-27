@@ -1,12 +1,7 @@
 ---
 name: agents-md-writer
 description: >-
-  Create, patch, organize, compress, or review AGENTS.md using verified facts
-  and user-approved rules. Use for "bootstrap AGENTS.md", "link the relevant
-  guides from AGENTS.md", "shorten AGENTS.md without losing rules", "narrow
-  this rule", or "check our agent instructions for conflicts". Skip standalone
-  documentation, one-off directions, session summaries, general code reviews,
-  and enforcement through hooks or CI.
+  Write, compress or review AGENTS.md using verified facts and approved rules.
 ---
 
 # Workflow

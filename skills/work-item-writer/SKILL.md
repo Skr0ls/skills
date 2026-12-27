@@ -1,12 +1,8 @@
 ---
 name: work-item-writer
 description: >-
-  Draft, create, or update one issue, ticket, or backlog item where the
-  project tracks work. Use for "turn these notes into an issue", "file a
-  bug for this project", "post a technical comment on this issue", or
-  "add our agreed design or plan to this ticket". Skip creating a PR
-  breakdown, saving it as a standalone plan, exploring behavior through
-  examples alone, or implementing a ticket.
+  Draft, file or update one tracked issue or ticket. Skip PR breakdowns, local
+  plans and implementation.
 ---
 
 # Workflow

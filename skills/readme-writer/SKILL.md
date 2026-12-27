@@ -1,9 +1,7 @@
 ---
 name: readme-writer
 description: >-
-  Write, rewrite, or update a README from the current repository. Use for a project,
-  package, or component README, including a focused section such as setup or usage.
-  Skip audit-only requests, translation or formatting alone, and other documentation.
+  Write or update a README from repository evidence.
 ---
 
 # Workflow

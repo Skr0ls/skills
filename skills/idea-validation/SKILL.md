@@ -1,10 +1,8 @@
 ---
 name: idea-validation
 description: >-
-  Evaluate whether a product, feature, or internal tool is worth building.
-  Use for "should we build this?", "test my idea against existing alternatives",
-  or a request to check demand before committing effort. Skip technical reviews
-  of an agreed plan, routine fixes, and implementation requests.
+  Evaluate whether a product, feature or tool is worth building given demand
+  and alternatives. Skip technical design reviews.
 ---
 
 # Workflow

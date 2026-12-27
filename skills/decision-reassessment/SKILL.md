@@ -1,11 +1,8 @@
 ---
 name: decision-reassessment
 description: >-
-  Reassess an accepted engineering decision against changed constraints and
-  recommend whether to keep or revisit it. Use for "does ADR-7 still hold?"
-  or "should we reconsider this design now that traffic has changed?".
-  Skip checks of an unaccepted proposal, writing an ADR, and requests to
-  implement a replacement.
+  Revisit an accepted decision or ADR after constraints change. Recommend
+  keeping or replacing it. Skip fact checking alone.
 ---
 
 # Workflow

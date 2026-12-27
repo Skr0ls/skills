@@ -1,11 +1,8 @@
 ---
 name: backward-compatibility-audit
 description: >-
-  Check whether an existing change still works with older clients, scripts,
-  configuration, or saved data. Use for "audit this PR for breaking changes",
-  "will the previous CLI wrapper still work?", or "can this build read v1
-  files?". Skip predictions about unimplemented changes, general code review,
-  and requests to fix compatibility or write permanent tests.
+  Check whether a shipped or implemented change still works with old clients,
+  scripts or data. Skip future proposals and general review.
 ---
 
 # Workflow

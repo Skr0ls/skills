@@ -1,11 +1,8 @@
 ---
 name: root-cause-analysis
 description: >-
-  Investigate an observed failure with a minimal reproducer or a local trace.
-  Use for "why does this fail intermittently?", "give me a repro for the
-  ticket", or "trace which step rejected this job". Skip requests to only
-  run checks, write a permanent regression test, add monitoring, verify
-  requirements, review code for potential defects, or apply a known fix.
+  Diagnose an observed failure via reproduction or tracing. Skip permanent
+  test writing, general reviews and applying known fixes.
 ---
 
 # Workflow

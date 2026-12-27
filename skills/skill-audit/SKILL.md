@@ -1,11 +1,8 @@
 ---
 name: skill-audit
 description: >-
-  Audit one agent skill for selection errors, unclear scope, unreliable
-  results, and unintended side effects. Use for "review this SKILL.md",
-  "why does this skill trigger here?", or "would this skill work on a real
-  task?" Skip requests to run the skill for its intended task, rewrite it,
-  or review only a document it produced.
+  Audit one agent skill for selection, scope, reliability and side effects.
+  Skip running or rewriting it and reviewing its output alone.
 ---
 
 # Workflow

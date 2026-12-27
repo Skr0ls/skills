@@ -1,11 +1,7 @@
 ---
 name: adr-writer
 description: >-
-  Write an Architecture Decision Record (ADR) for one accepted architectural
-  decision. Use when asked to document why a design was chosen or turn an
-  agreed decision from a discussion, issue, or design note into an ADR.
-  Skip requests to choose between options, challenge a proposal, summarize
-  a whole meeting, or implement the decision.
+  Record one accepted architecture decision and its rationale in an ADR.
 ---
 
 # Workflow

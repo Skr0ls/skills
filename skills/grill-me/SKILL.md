@@ -1,10 +1,8 @@
 ---
 name: grill-me
 description: >-
-  Stress-test a proposed plan, architecture, feature spec, or implementation idea through
-  focused questions. Use for "grill me", "/grill-me", or any request for a critical
-  review of a plan before implementation. Skip requests to propose a plan for approval,
-  assess demand, review existing code, or implement a change without design review.
+  Challenge a technical plan through focused questions before coding. Skip
+  demand assessment, approval proposals and code review.
 ---
 
 # Workflow

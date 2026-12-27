@@ -1,10 +1,9 @@
 ---
 name: change-impact-analysis
 description: >-
-  Trace what a proposed change would affect before implementation. Use when
-  asked "what would break if we changed this?", which consumers need updates,
-  or how to check compatibility. Skip general architecture tours, design
-  critiques, reviews of completed changes, and requests to implement a change.
+  Predict affected consumers before a contract change. What would break and
+  who must adapt? Skip implemented changes and preserving behavior during a
+  rewrite.
 ---
 
 # Workflow

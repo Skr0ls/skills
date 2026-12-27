@@ -1,10 +1,8 @@
 ---
 name: threat-modeling
 description: >-
-  Build, update, or review a defensive threat model for a design or change.
-  Use for "write THREAT_MODEL.md for this workflow" or "which
-  risks should the design review address?". Skip architecture tours,
-  vulnerability reporting instructions, penetration testing and code fixes.
+  Build or reassess a defensive threat model and safeguards. Skip architecture
+  tours, reporting instructions and code fixes.
 ---
 
 # Workflow

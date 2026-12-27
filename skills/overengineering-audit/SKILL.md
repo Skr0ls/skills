@@ -1,10 +1,8 @@
 ---
 name: overengineering-audit
 description: >-
-  Audit implemented code for unnecessary complexity. Use when asked whether a change,
-  module, or repository is overengineered, which abstractions earn their cost, or
-  what could be simplified without losing behavior. Skip general code review,
-  planning, implementation, and requests to apply a refactor.
+  Identify needless complexity in implemented code and suggest
+  simplifications. Skip general review and applying changes.
 ---
 
 # Workflow

@@ -1,12 +1,8 @@
 ---
 name: docs-audit
 description: >-
-  Audit project documentation for stale instructions, conflicting claims,
-  and unnecessary maintenance. Use for "audit our docs", "can operators
-  still follow this runbook?", or "which guides should we consolidate
-  or retire?". Skip reviews limited to a README or AGENTS.md, applying
-  edits, checking delivery against a ticket, and reconsidering an
-  architectural decision.
+  Audit project guides for stale, conflicting or redundant guidance. Skip
+  edits, delivery checks and reviews limited to a README or AGENTS.md.
 ---
 
 # Workflow

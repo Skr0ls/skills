@@ -1,11 +1,8 @@
 ---
 name: tdd
 description: >-
-  Implement a feature or fix a bug through test-driven development, one
-  behavior at a time. Use for "/tdd", "build this test-first", "write a
-  failing test, then fix it", or when a project rule or approved task calls
-  for TDD. Skip requests to only write tests, identify coverage gaps,
-  run tests, or explain TDD.
+  Implement test-first, one behavior at a time. Use for red-green-refactor.
+  Skip writing tests alone, running checks or explaining TDD.
 ---
 
 # Workflow

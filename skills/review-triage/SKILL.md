@@ -1,11 +1,8 @@
 ---
 name: review-triage
 description: >-
-  Evaluate existing code review comments against the actual change and decide
-  which findings warrant action. Use for "are these review comments valid?",
-  "another agent flagged this, should we fix it?", or "triage this PR feedback".
-  Skip requests for a fresh code review, implementation of accepted fixes,
-  or a critique of a proposed design.
+  Decide which existing code review comments warrant action. Skip fresh
+  reviews, applying fixes and design critique.
 ---
 
 # Workflow

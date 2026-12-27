@@ -1,12 +1,8 @@
 ---
 name: plan-proposal
 description: >-
-  Propose an implementation plan as a short set of decisions for approval,
-  with labeled recommendations and alternatives. Use for "propose a plan I can
-  approve", "show me options before coding", "summarize the design we
-  just agreed on", or "/plan-proposal". Skip
-  critical interviews about a proposed design, demand assessment, and
-  requests to implement an already agreed plan.
+  Present implementation options for approval or summarize an agreed design.
+  Skip critical interviews, demand checks and implementation.
 ---
 
 # Workflow

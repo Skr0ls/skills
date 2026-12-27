@@ -1,10 +1,8 @@
 ---
 name: code-review
 description: >-
-  Review a code change for defects, regressions, and maintainability.
-  Use for "review my changes", a pull request, a patch, or a commit range.
-  Skip requests to implement fixes, critique a proposed design, or only
-  verify delivery against acceptance criteria.
+  Review a code change, PR or diff for defects, regressions and
+  maintainability. Skip existing feedback, fixes and acceptance checks alone.
 ---
 
 # Workflow

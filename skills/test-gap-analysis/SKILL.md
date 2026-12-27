@@ -1,11 +1,9 @@
 ---
 name: test-gap-analysis
 description: >-
-  Identify consequential regressions that existing tests could miss and
-  recommend the smallest checks that would catch them. Use when asked
-  "would our tests catch this bug?", what behavior lacks protection, or
-  why high coverage might hide gaps. Skip requests to only run tests,
-  measure coverage, write tests, or verify implementation against a spec.
+  Find behavioral regressions that existing tests would miss. Skip
+  architecture rule enforcement, running or writing tests and coverage
+  metrics.
 ---
 
 # Workflow

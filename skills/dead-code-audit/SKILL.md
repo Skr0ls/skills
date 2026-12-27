@@ -1,11 +1,8 @@
 ---
 name: dead-code-audit
 description: >-
-  Find unreachable code and unused symbols or files, with evidence for each
-  removal candidate. Use for "audit this module for dead code", "is this
-  helper still used?", or "what became unused after this change?" Skip
-  dependency package audits, general simplification, and requests to delete
-  code or apply a refactor.
+  Find unused code, symbols and files with evidence. Skip package cleanup,
+  general simplification and deletion.
 ---
 
 # Workflow

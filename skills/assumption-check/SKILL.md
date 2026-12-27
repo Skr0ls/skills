@@ -1,11 +1,8 @@
 ---
 name: assumption-check
 description: >-
-  Check which claims behind a decision are supported by evidence and which
-  assumptions could change the decision. Use for "what are we taking for
-  granted?", "separate facts from assumptions", or "does the evidence
-  justify this conclusion?". Skip requests for a design interview, a verdict
-  on whether to build a product, or verification of a completed change.
+  Check evidence behind a decision or ADR. Separate facts from assumptions.
+  Skip product verdicts and deciding whether to keep an ADR.
 ---
 
 # Workflow

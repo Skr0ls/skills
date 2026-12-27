@@ -1,11 +1,8 @@
 ---
 name: refactoring-safety
 description: >-
-  Prepare a behavior-preservation plan before refactoring existing code.
-  Use for "how do we safely refactor this legacy module?", "what must stay
-  the same during this rewrite?", or "how will we prove these versions
-  behave alike?" Skip requests to implement the refactor, review a patch,
-  list affected consumers only, or only find or write missing tests.
+  Plan a safe rewrite of existing code and checks to prove behavior stays the
+  same. Skip intended contract changes, patch review and implementation.
 ---
 
 # Workflow

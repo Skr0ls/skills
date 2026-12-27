@@ -1,11 +1,8 @@
 ---
 name: readme-audit
 description: >-
-  Audit a README against the project and report stale claims, broken links,
-  and steps that fail or mislead readers. Use for "is this README accurate?",
-  "which setup commands are stale?", or "check the quickstart before release".
-  Skip requests to draft, rewrite, or apply fixes to a README, proofread
-  prose alone, or review the implementation itself.
+  Check README claims, links and setup against the project. Skip rewriting,
+  proofreading and implementation reviews.
 ---
 
 # Workflow

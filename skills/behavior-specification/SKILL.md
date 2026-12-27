@@ -1,11 +1,8 @@
 ---
 name: behavior-specification
 description: >-
-  Turn requirements into concrete examples of expected behavior for human
-  review. Use for "show the acceptance scenarios before we code", "make a
-  decision table for these rules", or "map the allowed state transitions".
-  Skip requests to choose an implementation, document current code only,
-  write automated tests, or verify a delivered change.
+  Turn requirements into examples or decision tables for human review before
+  coding. Skip test code, design choices and delivery checks.
 ---
 
 # Workflow

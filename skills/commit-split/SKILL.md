@@ -1,10 +1,7 @@
 ---
 name: commit-split
 description: >-
-  Group uncommitted Git changes into logical, independently reviewable commits.
-  Use when asked to plan a split or commit mixed local work by intent, including
-  separate changes in one file. Skip rewriting existing commits, drafting a
-  message for one staged diff, and general code review.
+  Plan or commit local edits in logical groups.
 ---
 
 # Workflow

@@ -1,10 +1,8 @@
 ---
 name: test-writer
 description: >-
-  Write or strengthen automated tests for observable behavior. Use for
-  "add a regression test for this bug", "cover the retry path", or
-  "make these assertions catch the failure". Skip requests to only identify
-  test gaps, review tests, measure coverage, run a suite, or fix production code.
+  Write or strengthen automated tests of observable behavior. Skip gap
+  analysis, test reviews, metrics and production fixes.
 ---
 
 # Workflow

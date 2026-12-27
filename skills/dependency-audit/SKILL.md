@@ -1,11 +1,8 @@
 ---
 name: dependency-audit
 description: >-
-  Audit package dependencies for unused declarations, misplaced scope, and
-  overlapping functionality. Use for "which packages can we drop?", "do we
-  still need this dependency?", or "can these libraries be consolidated?"
-  Skip requests to change packages, scan for vulnerabilities or licenses,
-  check for updates, or find unused source symbols.
+  Find unused, misplaced or redundant packages. Skip source symbols, updates,
+  licenses, vulnerabilities and edits.
 ---
 
 # Workflow

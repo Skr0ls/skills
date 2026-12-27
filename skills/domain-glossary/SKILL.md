@@ -1,11 +1,7 @@
 ---
 name: domain-glossary
 description: >-
-  Clarify project-specific business terms and draft or update a domain
-  glossary. Use for "do customer and account mean the same thing here?",
-  "align our ubiquitous language", or "add the agreed billing terms to our
-  glossary". Skip general definitions, writing a how-to guide, specifying
-  business behavior, and renaming identifiers in code.
+  Clarify business terms and maintain a domain glossary.
 ---
 
 # Workflow

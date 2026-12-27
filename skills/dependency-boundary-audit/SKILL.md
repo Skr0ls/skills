@@ -1,10 +1,9 @@
 ---
 name: dependency-boundary-audit
 description: >-
-  Check actual dependencies against an agreed architecture rule and identify
-  gaps in its enforcement. Use for "does billing bypass the orders API?"
-  or "do our architecture tests catch forbidden imports?". Skip general
-  architecture tours, package cleanup, and requests to implement enforcement.
+  Audit module boundaries and the tests that enforce them. Use for forbidden
+  imports, dependency direction or gaps in CI checks. Skip business behavior
+  coverage.
 ---
 
 # Workflow

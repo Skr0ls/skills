@@ -1,11 +1,8 @@
 ---
 name: task-decomposition
 description: >-
-  Break an agreed change into reviewable PRs in dependency order or save
-  an agreed breakdown to a planning document. Use for "split this issue
-  into PRs", "what can we build in parallel?", or "save our split in a
-  local plan". Skip publishing an existing plan to a ticket or comment,
-  choosing a design, splitting edits into commits, or implementing a task.
+  Split agreed work into ordered PRs or save a local breakdown. Skip
+  publishing tickets, design choices and commit splitting.
 ---
 
 # Workflow
