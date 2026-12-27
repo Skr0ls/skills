@@ -46,7 +46,7 @@ Stop when blockers and material risks are resolved, explicitly accepted, or defe
 
 # Output
 
-Only when the discussion ends or the user requests a summary, give a concise **Decision Summary** using the [summary template](assets/decision-summary.md). Replace placeholders, omit empty sections, and separate settled decisions from proposals. Include the smallest concrete next step without executing it.
+Only when the discussion ends or the user requests a summary, give a concise **Decision Summary** using the [summary template](assets/decision-summary.md). Replace placeholders, omit empty sections, and separate settled decisions from proposals. Include the smallest concrete next step without executing it. For each material risk in the summary, give a concrete check with observable outcomes for both the threatened guarantee and a nearby valid case that must still work.
 
 Offer to save the summary or keep it in chat unless the user already chose. Show the proposed path and the reason to save. Keep it in chat unless the user opts in.
 

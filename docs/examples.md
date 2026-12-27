@@ -245,7 +245,7 @@ Give your agent access to the [grill-me directory](../skills/grill-me/) so it ca
 
 > Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
 
-If a reply can be lost after the write, the agent can sketch that sequence in chat and ask how to distinguish a retry from an intentional second import.
+If a reply can be lost after the write, the agent can sketch that sequence in chat and ask how to distinguish a retry from an intentional second import. The summary should give a check for both cases. Retrying the original import creates no new records. Starting a new import with the same file still works.
 
 > Grill me on this preview design. We accept the last request ID even after cancellation. Animate the late reply step by step.
 
