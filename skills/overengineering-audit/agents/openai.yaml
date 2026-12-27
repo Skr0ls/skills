@@ -1,0 +1,4 @@
+interface:
+  display_name: "Overengineering audit"
+  short_description: "Find complexity we can remove"
+  default_prompt: "Use $portable-skills:overengineering-audit to identify unnecessary complexity and suggest the smallest safe simplifications."

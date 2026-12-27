@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision reassessment"
+  short_description: "Revisit a decision as needs change"
+  default_prompt: "Use $portable-skills:decision-reassessment to check whether our earlier decision still holds under the new constraints."

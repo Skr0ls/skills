@@ -1,0 +1,4 @@
+interface:
+  display_name: "Domain glossary"
+  short_description: "Define terms in their business context"
+  default_prompt: "Use $portable-skills:domain-glossary to clarify ambiguous domain terms and draft glossary entries for each context."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docs writer"
+  short_description: "Draft or update a project guide"
+  default_prompt: "Use $portable-skills:docs-writer to draft the smallest useful guide update for this change and its readers."

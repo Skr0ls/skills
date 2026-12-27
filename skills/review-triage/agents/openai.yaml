@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review triage"
+  short_description: "Decide which feedback to act on"
+  default_prompt: "Use $portable-skills:review-triage to check each review comment against the code and recommend which ones to address."

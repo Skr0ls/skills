@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docs audit"
+  short_description: "Find stale or conflicting guidance"
+  default_prompt: "Use $portable-skills:docs-audit to flag outdated or conflicting project guidance and cite the current evidence."

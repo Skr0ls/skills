@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation verification"
+  short_description: "Check delivery against requirements"
+  default_prompt: "Use $portable-skills:implementation-verification to check the delivered changes against the ticket and flag unmet requirements."

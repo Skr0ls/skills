@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backward compatibility"
+  short_description: "Check old clients against new code"
+  default_prompt: "Use $portable-skills:backward-compatibility-audit to check whether existing clients and data still work with the current changes."

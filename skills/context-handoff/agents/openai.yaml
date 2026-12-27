@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context handoff"
+  short_description: "Save progress for the next session"
+  default_prompt: "Use $portable-skills:context-handoff to save a local handoff with key decisions, remaining work and the next step."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Grill Me"
+  short_description: "Challenge a plan one question at a time"
+  default_prompt: "Use $portable-skills:grill-me to challenge my plan before coding, starting with the riskiest open decision."

@@ -79,6 +79,24 @@ class PluginTests(unittest.TestCase):
         self.assertIn("skills", package["files"])
         self.assertNotIn(".agents", package["files"])
 
+    def test_codex_menu_labels_and_starter_prompts(self) -> None:
+        labels = set()
+        for entry in (ROOT / "skills").glob("*/SKILL.md"):
+            name = entry.parent.name
+            with self.subTest(skill=name):
+                path = entry.parent / "agents/openai.yaml"
+                ui = yaml.safe_load(path.read_text(encoding="utf-8"))["interface"]
+                label = ui["display_name"]
+                self.assertNotIn(label, labels)
+                labels.add(label)
+
+                # Keep the English labels visible in the 80-column Codex CLI picker.
+                self.assertLessEqual(len(label), 27)
+                self.assertLessEqual(len(ui["short_description"]), 39)
+                self.assertIn(f"$portable-skills:{name} ", ui["default_prompt"])
+                if name.startswith("ps-"):
+                    self.assertTrue(label.startswith(name + " "))
+
     def test_workflows_are_opt_in_and_install_all_stages(self) -> None:
         skills = ROOT / "skills"
         workflows = {
@@ -99,13 +117,6 @@ class PluginTests(unittest.TestCase):
                 workflow = skills / name
                 policy = yaml.safe_load((workflow / "agents/openai.yaml").read_text(encoding="utf-8"))
                 self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
-
-                # Keep the English labels visible in the 80-column Codex CLI picker.
-                ui = policy["interface"]
-                self.assertTrue(ui["display_name"].startswith(name + " "))
-                self.assertLessEqual(len(ui["display_name"]), 27)
-                self.assertLessEqual(len(ui["short_description"]), 39)
-                self.assertIn(f"$portable-skills:{name} ", ui["default_prompt"])
 
                 instructions = (workflow / "SKILL.md").read_text(encoding="utf-8")
                 fields = yaml.safe_load(instructions.split("---", 2)[1])
@@ -265,10 +276,15 @@ class SkillToolTests(unittest.TestCase):
         self.entry.write_text(SAMPLE, encoding="utf-8")
         agents = self.folder / "agents"
         agents.mkdir()
-        policy = agents / "openai.yaml"
+        ui = agents / "openai.yaml"
         self.assertIn("agents/", self.validate(False))
-        policy.write_text("policy: {allow_implicit_invocation: false}", encoding="utf-8")
+        ui.write_text("policy: {allow_implicit_invocation: false}", encoding="utf-8")
+        self.assertIn("interface", self.validate(False))
+        shutil.copyfile(ROOT / "skills/readme-audit/agents/openai.yaml", ui)
         self.validate(True)
+        with ui.open("a", encoding="utf-8") as output:
+            output.write("policy: {allow_implicit_invocation: false}\n")
+        self.assertIn("allow implicit invocation", self.validate(False))
         (agents / "extra.yaml").touch()
         self.assertIn("agents/", self.validate(False))
 

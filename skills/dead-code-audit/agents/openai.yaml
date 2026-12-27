@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dead code audit"
+  short_description: "Find unused code and files"
+  default_prompt: "Use $portable-skills:dead-code-audit to identify unused code and show the evidence before suggesting removal."

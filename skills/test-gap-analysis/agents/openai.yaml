@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test gap analysis"
+  short_description: "Find regressions tests would miss"
+  default_prompt: "Use $portable-skills:test-gap-analysis to identify concrete regressions our current tests would let through."

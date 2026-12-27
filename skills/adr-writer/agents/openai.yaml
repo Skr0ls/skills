@@ -1,0 +1,4 @@
+interface:
+  display_name: "ADR writer"
+  short_description: "Record a decision and its trade-offs"
+  default_prompt: "Use $portable-skills:adr-writer to draft an ADR for the agreed decision and explain why we chose it."

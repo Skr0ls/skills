@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan proposal"
+  short_description: "Compare design options for approval"
+  default_prompt: "Use $portable-skills:plan-proposal to present implementation options, trade-offs and a recommendation for my approval."

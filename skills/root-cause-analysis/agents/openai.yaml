@@ -1,0 +1,4 @@
+interface:
+  display_name: "Root cause analysis"
+  short_description: "Reproduce and explain a failure"
+  default_prompt: "Use $portable-skills:root-cause-analysis to trace this failure and show the evidence for its root cause before changing code."

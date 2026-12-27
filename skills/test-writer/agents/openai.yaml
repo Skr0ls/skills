@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test writer"
+  short_description: "Add tests for observable behavior"
+  default_prompt: "Use $portable-skills:test-writer to write focused tests for the agreed behavior without editing production code."

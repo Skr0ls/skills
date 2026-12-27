@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency boundaries"
+  short_description: "Check forbidden imports and CI rules"
+  default_prompt: "Use $portable-skills:dependency-boundary-audit to find module boundary violations and check whether our tests catch them."

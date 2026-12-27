@@ -395,6 +395,8 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
+Add [agents/openai.yaml](skills/code-review/agents/openai.yaml) for the Codex menu. Use a distinct display name of up to 27 characters and a short description of up to 39 characters for an 80-column terminal. Start the example prompt with `Use $portable-skills:<name> to`. Omit `policy` for ordinary skills so Codex can select them automatically.
+
 Reserve the `ps-` prefix for [Workflow Commands](#run-a-workflow-command). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) for the Claude Code argument hint and the explicit invocation flag shared with Kimi. In [agents/openai.yaml](skills/ps-review/agents/openai.yaml), disable implicit invocation, lead with the command ID in the display name and use the full plugin name in the starter prompt. The [OpenCode plugin](integrations/opencode/index.js) uses the same short description as Codex.
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.

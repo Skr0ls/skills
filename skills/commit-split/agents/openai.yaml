@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit split"
+  short_description: "Group local edits into logical commits"
+  default_prompt: "Use $portable-skills:commit-split to propose a split of my local changes into commits without staging anything."

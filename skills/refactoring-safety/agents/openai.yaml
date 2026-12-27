@@ -1,0 +1,4 @@
+interface:
+  display_name: "Refactoring safety"
+  short_description: "Plan how to preserve behavior"
+  default_prompt: "Use $portable-skills:refactoring-safety to plan how to refactor this code and prove its observable behavior stays the same."

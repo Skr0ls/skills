@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dependency audit"
+  short_description: "Find unused or redundant packages"
+  default_prompt: "Use $portable-skills:dependency-audit to check which packages are unused, misplaced or redundant."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Behavior specification"
+  short_description: "Turn requirements into examples"
+  default_prompt: "Use $portable-skills:behavior-specification to turn these requirements into examples and edge cases for review before coding."

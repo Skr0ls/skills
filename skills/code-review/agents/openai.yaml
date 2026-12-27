@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code review"
+  short_description: "Find bugs and readability issues"
+  default_prompt: "Use $portable-skills:code-review to review the current diff for regressions and code that is hard to follow."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Idea validation"
+  short_description: "Assess demand and alternatives"
+  default_prompt: "Use $portable-skills:idea-validation to assess whether this idea is worth building and suggest a low-cost way to test demand."

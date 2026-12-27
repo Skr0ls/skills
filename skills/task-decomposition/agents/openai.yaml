@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task decomposition"
+  short_description: "Split agreed work into small PRs"
+  default_prompt: "Use $portable-skills:task-decomposition to break the agreed task into reviewable PRs and show their dependencies."

@@ -66,7 +66,7 @@ def check_document(path: Path) -> str:
     return fields["description"]
 
 
-def check_workflow_ui(path: Path) -> None:
+def check_skill_ui(path: Path, *, workflow: bool) -> None:
     agent = yaml.safe_load(path.read_text(encoding="utf-8"))
     if not isinstance(agent, dict) or not isinstance(agent.get("interface"), dict):
         raise ValueError("openai.yaml requires an interface")
@@ -75,9 +75,11 @@ def check_workflow_ui(path: Path) -> None:
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"openai.yaml requires a nonempty interface.{field}")
 
-    policy = agent.get("policy")
-    if not isinstance(policy, dict) or policy.get("allow_implicit_invocation") is not False:
-        raise ValueError("openai.yaml must disable implicit invocation")
+    policy = agent.get("policy", {})
+    allow_implicit = not workflow
+    if not isinstance(policy, dict) or policy.get("allow_implicit_invocation", True) is not allow_implicit:
+        action = "disable" if workflow else "allow"
+        raise ValueError(f"openai.yaml must {action} implicit invocation")
 
 
 def check_skill(folder: Path) -> str:
@@ -92,15 +94,16 @@ def check_skill(folder: Path) -> str:
         if child.name in {"SKILL.md", ".DS_Store"}:
             continue
         if child.name == "agents" and child.is_dir() and not child.is_symlink():
-            policy = child / "openai.yaml"
-            if list(child.iterdir()) != [policy] or policy.is_symlink() or not policy.is_file():
+            ui = child / "openai.yaml"
+            if list(child.iterdir()) != [ui] or ui.is_symlink() or not ui.is_file():
                 raise ValueError("agents/ may contain only a local openai.yaml")
             continue
         if child.is_symlink() or child.name not in RESOURCES or not child.is_dir():
             raise ValueError(f"unexpected entry {child.name}")
     description = check_document(entry)
-    if folder.name.startswith("ps-"):
-        check_workflow_ui(folder / "agents/openai.yaml")
+    workflow = folder.name.startswith("ps-")
+    if workflow or (folder / "agents").exists():
+        check_skill_ui(folder / "agents/openai.yaml", workflow=workflow)
     return description
 
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Architecture discovery"
+  short_description: "Trace a flow through the current system"
+  default_prompt: "Use $portable-skills:architecture-discovery to trace the current request flow from entry point to data storage."

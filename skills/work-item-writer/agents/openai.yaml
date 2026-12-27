@@ -1,0 +1,4 @@
+interface:
+  display_name: "Work item writer"
+  short_description: "Draft or update a single ticket"
+  default_prompt: "Use $portable-skills:work-item-writer to draft one ticket with scope and acceptance criteria for review before publishing."

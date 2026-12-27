@@ -1,0 +1,4 @@
+interface:
+  display_name: "Test-driven development"
+  short_description: "Implement one behavior at a time"
+  default_prompt: "Use $portable-skills:tdd to implement the agreed behavior one failing test at a time, then refactor."

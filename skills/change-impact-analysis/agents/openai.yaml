@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change impact analysis"
+  short_description: "Predict who a proposed change affects"
+  default_prompt: "Use $portable-skills:change-impact-analysis to identify consumers that would break and what they would need to change."

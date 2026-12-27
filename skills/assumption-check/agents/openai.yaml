@@ -1,0 +1,4 @@
+interface:
+  display_name: "Assumption check"
+  short_description: "Separate evidence from assumptions"
+  default_prompt: "Use $portable-skills:assumption-check to check which assumptions behind this decision the project actually supports."

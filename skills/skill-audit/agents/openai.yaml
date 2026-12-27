@@ -1,0 +1,4 @@
+interface:
+  display_name: "skill-audit"
+  short_description: "Check triggers, scope and side effects"
+  default_prompt: "Use $portable-skills:skill-audit to audit this skill for routing mistakes, unclear instructions and unintended changes."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "README audit"
+  short_description: "Verify setup steps, claims and links"
+  default_prompt: "Use $portable-skills:readme-audit to check the README against the repository and report misleading instructions."

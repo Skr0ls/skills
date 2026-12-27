@@ -1,0 +1,4 @@
+interface:
+  display_name: "README writer"
+  short_description: "Write a README grounded in the repo"
+  default_prompt: "Use $portable-skills:readme-writer to draft a README using only verified project details and commands."

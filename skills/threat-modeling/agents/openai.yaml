@@ -1,0 +1,4 @@
+interface:
+  display_name: "Threat modeling"
+  short_description: "Map trust boundaries and safeguards"
+  default_prompt: "Use $portable-skills:threat-modeling to review this design for trust boundaries, threats and missing safeguards in chat."

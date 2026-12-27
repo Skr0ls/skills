@@ -1,0 +1,4 @@
+interface:
+  display_name: "AGENTS.md writer"
+  short_description: "Draft or tighten agent instructions"
+  default_prompt: "Use $portable-skills:agents-md-writer to review AGENTS.md and suggest a shorter version that keeps every approved rule."
