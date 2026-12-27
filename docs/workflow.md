@@ -8,6 +8,7 @@ Start with the next decision you need to make. Replace the sample details with y
 | I have a design with unresolved risks and want to choose a way forward. | [Agree on a design](#agree-on-a-design) |
 | I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
 | The outcome needs agreement or several changes. | [Deliver a feature across PRs](#deliver-a-feature-across-prs) |
+| Different features keep raising the same question about product scope. | [Write PRODUCT.md](#write-a-product-guide) |
 | Contributors need to know where a change belongs and how a request crosses modules. | [Write ARCHITECTURE.md](#write-an-architecture-guide) |
 | The same word means different things across teams. | [Organize GLOSSARY.md](#organize-a-glossary-by-bounded-context) |
 | I need to understand what callers rely on before changing code. | [Refactor unfamiliar code](#refactor-unfamiliar-code) |
@@ -175,6 +176,53 @@ request and a failed audit write. Identify any missing evidence.
 An API test can pass while the CLI still uses an older endpoint. Give the verifier the current requirements and the integrated revision. If you switch sessions, use [context-handoff](examples.md#try-context-handoff) to carry the remaining checks forward.
 
 If operators now need different instructions, [update the affected guide](examples.md#try-docs-writer). Record a lasting architectural decision in an [ADR](examples.md#try-adr-writer) when the rationale will matter later. A routine change may need neither.
+
+## Write a product guide
+
+Can the editor require an account to move preferences between computers? Can it send a failure report directly to support? If the same commitments shape multiple features, give contributors one place to check them. Reuse an existing product brief when it already serves that purpose.
+
+**1. Confirm the commitments with a person.** Ask who the product serves, what those people must be able to do, which trade-offs the team accepts and who can approve exceptions. A login screen shows how one feature works today. It cannot tell you whether all features may require sign-in.
+
+**2. Draft the smallest useful guide.** Give [docs-writer](examples.md#try-docs-writer) the approved sources or the decisions you just confirmed.
+
+```text
+Draft PRODUCT.md in chat for contributors choosing how the desktop
+editor moves data. Use the approved decisions above. State the audience,
+constraints, non-goals and who can change them. Link to the supporting
+decisions. Flag any open questions separately. Leave files unchanged.
+```
+
+Here is an example of the durable part of that draft.
+
+```markdown
+# Desktop editor
+
+Illustrators move work between their own machines, often without internet.
+
+## Product commitments
+
+- Core editing and moving preferences must work without an account or
+  internet connection. Local transfer is acceptable.
+- Customers must be able to preview and copy a diagnostic report offline.
+  They share it themselves. The editor must not transmit it directly.
+- A report may include only app build, OS family, failure code and renderer
+  mode. Tracking installations across reports is outside our scope.
+
+Changes require approval from both the product and engineering leads.
+```
+
+**3. Review the boundary before saving.** Check the draft against the sources. Keep acceptance criteria and temporary release exceptions in the work item. Link to the ADR for the reasoning behind an implementation choice. Once the commitments are confirmed, ask the agent to save just the approved text in the maintained guide.
+
+**4. Make it discoverable.** If the team wants a reading rule, use [agents-md-writer](examples.md#try-agents-md-writer) to add a conditional link. Keep mandatory restrictions visible in the applicable instructions.
+
+```text
+Update only the root AGENTS.md. Before choosing a design for a new
+user-facing capability, data transfer or service dependency, require
+reading Product commitments in PRODUCT.md. Verify the heading and link.
+Preserve existing rules and exceptions.
+```
+
+A fresh reader should be able to explain why an account-only transfer would fail at an offline event. A change to the sort order of internal test fixtures should need no product context. If a ticket appears to grant an exception, try the approval cases in [Organize AGENTS.md](organizing-agents.md).
 
 ## Write an architecture guide
 

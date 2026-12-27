@@ -223,6 +223,8 @@ The generated reference may list both formats but omit that the importer require
 
 If tests run inline but the repository defaults to a broker, the guide explains the difference and where to check the deployed mode. See [Write ARCHITECTURE.md](workflow.md#write-an-architecture-guide) for the full recipe.
 
+For constraints that shape several features, see [Write PRODUCT.md](workflow.md#write-a-product-guide).
+
 ## Try domain-glossary
 
 Give your agent the [domain-glossary directory](../skills/domain-glossary/) and the project sources that use the terms.
