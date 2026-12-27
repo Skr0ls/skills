@@ -64,6 +64,8 @@ Check the proposed rule against a valid exception and a similar case with missin
 
 Review requests are read-only. Check for missing prerequisites, stale commands, conflicting scopes, ambiguous exceptions, repetition, broken references, and text that neither changes behavior nor saves investigation. Flag links that hide when a rule applies or require unrelated reading. Report actionable findings with a location, concrete consequence, and minimal correction. Separate optional suggestions and allow zero findings.
 
+When a correction could change which instructions reach an agent or when they apply, propose a brief check for the affected task and a nearby task that already works. State what the agent should receive or do in each case after the fix. Use only documented or observed distinctions.
+
 Only when the user requests independent critique, give a separate reviewer the request, relevant instructions, and candidate text. Ask for counterexamples without edits. Evaluate feedback against the evidence and disclose if independent review is unavailable.
 
 # Output

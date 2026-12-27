@@ -41,4 +41,6 @@ If missing evidence could reverse an action, leave it open and name the deciding
 
 Lead with the most consequential confirmed issue. Group symptoms by cause. Start each documentation recommendation with one label from the table. Give the location, evidence, reader impact or maintenance cost, and smallest safe next step. Cite both sides of a conflict. Use Keep only for tempting false positives. Skip style preferences and quotas.
 
+When a correction could affect another reader or workflow, propose a brief check for both the broken path and a nearby working one. State what each reader should be able to find or do after the fix. Use only supported scenarios and combine checks that cover the same distinction.
+
 Separate open questions and suspected implementation defects. State what you inspected, ran, or could not verify. If no action is justified, say so without inventing documentation tasks.

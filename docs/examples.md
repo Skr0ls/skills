@@ -43,7 +43,7 @@ The agent checks who can approve the change and which parts of the ticket can pr
 
 For a rule that depends on what a term means, see [when to read GLOSSARY.md](workflow.md#organize-a-glossary-by-bounded-context).
 
-Ask for a read-only review to find stale commands and conflicting rules. Independent critique is optional. The skill leaves hooks and CI unchanged.
+Ask for a read-only review to find stale commands and conflicting rules. If a fix changes who receives an instruction, expect a check for both an affected task and a nearby task that already works. Independent critique is optional. The skill leaves hooks and CI unchanged.
 
 ## Try architecture-discovery
 
@@ -199,7 +199,7 @@ Give your agent the [docs-audit directory](../skills/docs-audit/), the documenta
 
 > Audit our export and import guides. Can a hosted operator follow them end to end? Which parts could we stop maintaining?
 
-Suppose the export guide recommends the default format. Hosted exports default to JSON, local exports default to CSV, and the importer accepts only CSV. Expect **Update** for the hosted instructions with both sources cited. A historical decision about local exports can stay intact.
+Suppose the export guide recommends the default format. Hosted exports default to JSON, local exports default to CSV, and the importer accepts only CSV. Expect **Update** for the hosted instructions with both sources cited. The reviewer suggests checking that an explicit hosted CSV export imports successfully and the local default still works. A historical decision about local exports can stay intact.
 
 If the guide manually copies an option table from a generated reference, expect **Consolidate** when readers can reach that reference. An offline checklist may need its own warning before an irreversible step. Expect **Keep** for that warning. The agent reports recommendations in chat and leaves files untouched.
 
