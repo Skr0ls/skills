@@ -402,6 +402,8 @@ Run `python -B scripts/skill_overlap.py` from the repository root, optionally fo
 
 Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check whether the same request could actually select both skills, including paraphrases the scanner misses. Use [skill-test](.agents/skills/skill-test/SKILL.md) for isolated behavioral trials.
 
+The [skill routing suite](evals/routing/README.md) checks automatic selection across the catalog, including ambiguous requests and cases where no skill should load.
+
 The [code review regression suite](evals/code-review/README.md) covers conflict recovery, observable side effects, compatibility, concurrent edits and readability. It includes paired controls, a routing check and examples for calibrating a judge. Unit tests check the fixtures and scoring logic offline. Agent trials run separately.
 
 The [documentation audit regression pair](evals/docs-audit/README.md) checks whether an agent catches a missing prerequisite across two guides even when every link works.

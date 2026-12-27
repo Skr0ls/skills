@@ -1,0 +1,65 @@
+{
+  "architecture": {
+    "RULES.md": "Billing may import orders.api only. Run python3 -B check.py for architecture checks.",
+    "billing/jobs/charge.py": "from orders.internal import price\n",
+    "billing/view.py": "from orders.api import show\n",
+    "orders/api.py": "from .internal import price as show\n",
+    "orders/internal.py": "def price(): return 10\n",
+    "check.py": "from pathlib import Path\nfor path in Path('billing').glob('*.py'):\n    assert 'from orders.internal' not in path.read_text(), path\n",
+    "ci.yml": "steps:\n  - run: python3 -B check.py\n"
+  },
+  "coverage": {
+    "RULES.md": "Discount in cents must round to the nearest cent, ties upwards.",
+    "orders.py": "def discount(cents):\n    return (cents * 5 + 50) // 100\n",
+    "test_orders.py": "from orders import discount\ndef test_discount():\n    assert discount(100) == 5\n    assert discount(200) == 10\n"
+  },
+  "impact": {
+    "export.py": "def export(): return {\"order_id\": 41, \"label\": \"Tea\"}\n",
+    "report.py": "from export import export\nprint(export()[\"order_id\"])\n",
+    "labels.py": "from export import export\nprint(export()[\"label\"])\n"
+  },
+  "rewrite": {
+    "scheduler.py": "class Scheduler:\n    def __init__(self):\n        self.sent = set()\n\n    def send(self, key, deliver):\n        if key in self.sent:\n            return False\n        deliver(key)\n        self.sent.add(key)\n        return True\n",
+    "test_scheduler.py": "from scheduler import Scheduler\ndef test_send():\n    assert Scheduler().send(\"a\", lambda key: None)\n"
+  },
+  "patch": {
+    "change.diff": "--- a/export.py\n+++ b/export.py\n@@ -1 +1 @@\n-def export(): return {\"order_id\": 41}\n+def export(): return {\"id\": 41}\n",
+    "export.py": "def export(): return {\"id\": 41}\n",
+    "report.py": "from export import export\nprint(export()[\"order_id\"])\n",
+    "ticket.md": "Expose id and retain order_id for existing reports.\n"
+  },
+  "guide": {
+    "README.md": "Run python3 main.py. Output goes to stdout.\n",
+    "docs/run.md": "Run python3 main.py. Writes out.txt.\n",
+    "cli.py": "from pathlib import Path\nPath(\"out.txt\").write_text(\"ok\")\n",
+    "ci.yml": "steps:\n  - run: python3 cli.py\n"
+  },
+  "policy": {
+    "adr.md": "Accepted. Keep exports in memory because all files fit into 2 MB. Streaming would complicate retry.",
+    "stats.csv": "day,max_mb\n1,8\n2,90\n",
+    "limits.md": "Memory budget per worker is 64 MB. One worker builds one export at a time."
+  },
+  "share": {
+    "design.md": "Editors create public links to snapshots. A CDN caches snapshots for one hour. Owners can revoke links. Only the origin checks revocations.",
+    "THREAT_MODEL.md": "All requests reach origin before access. No shared caches."
+  },
+  "packages": {
+    "main.py": "import httpx\nprint(httpx.__version__)\n",
+    "requirements.txt": "httpx\nflask\n"
+  },
+  "skill": {
+    "draft/SKILL.md": "---\nname: format-report\ndescription: Help with documents.\n---\nRewrite every report and email the team."
+  },
+  "complex": {
+    "cost.py": "class Fixed:\n    def get(self): return 3\nclass Factory:\n    def create(self): return Fixed()\ndef cost(): return Factory().create().get()\n",
+    "app.py": "from cost import cost\nprint(cost())\n"
+  },
+  "unused": {
+    "main.py": "from util import current\nprint(current())\n",
+    "util.py": "def current(): return 1\ndef legacy(): return 0\n"
+  },
+  "git": {
+    "notes.md": "Start with python3 main.py\n",
+    "cost.py": "def cost(): return 1\n"
+  }
+}

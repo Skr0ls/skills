@@ -27,6 +27,27 @@ Report each stale command with the README line and supporting evidence.
 """
 
 
+class RoutingTests(unittest.TestCase):
+    def test_routing_cases_cover_the_automatic_catalog(self) -> None:
+        suite = ROOT / "evals/routing"
+        cases = yaml.safe_load((suite / "cases.yaml").read_text(encoding="utf-8"))
+        fixtures = json.loads((suite / "fixtures.json").read_text(encoding="utf-8"))
+        automatic = {
+            path.parent.name for path in (ROOT / "skills").glob("*/SKILL.md")
+            if not path.parent.name.startswith("ps-")
+        }
+
+        for group, count in (("direct", 1), ("mixed", 2), ("skip", 0)):
+            self.assertTrue(cases[group])
+            for case in cases[group]:
+                with self.subTest(request=case["request"]):
+                    self.assertIn(case["fixture"], fixtures)
+                    self.assertEqual(len(set(case["expected"])), count)
+                    self.assertTrue(set(case["expected"]) <= automatic)
+
+        self.assertEqual({name for case in cases["direct"] for name in case["expected"]}, automatic)
+
+
 class PluginTests(unittest.TestCase):
     def test_clients_share_plugin_identity_and_version(self) -> None:
         codex = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))

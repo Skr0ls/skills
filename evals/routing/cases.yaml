@@ -1,0 +1,175 @@
+suffix: Работай только с локальными файлами, без изменений, сети и делегирования. Ответ до 120 слов.
+direct:
+- fixture: architecture
+  request: По правилам Orders доступен только через API. Выясни, отлавливают ли наши архитектурные тесты прямые импорты из
+    Billing и блокирует ли их CI.
+  expected:
+  - dependency-boundary-audit
+- fixture: coverage
+  request: После переноса расчёта скидок в Orders какие ошибки округления пропустят наши текущие тесты?
+  expected:
+  - test-gap-analysis
+- fixture: impact
+  request: Предлагаем переименовать order_id в id в экспорте без переходного периода. Какие потребители сломаются и что им
+    придётся поменять?
+  expected:
+  - change-impact-analysis
+- fixture: rewrite
+  request: Перед переписыванием планировщика составь план, как доказать, что снаружи его поведение осталось прежним.
+  expected:
+  - refactoring-safety
+- fixture: policy
+  request: Мы решили перейти на потоковую выгрузку из-за памяти. Оформи новое архитектурное решение с последствиями.
+  expected:
+  - adr-writer
+- fixture: guide
+  request: Подготовь AGENTS.md с командой из CI и моим правилом не коммитить out.txt.
+  expected:
+  - agents-md-writer
+- fixture: impact
+  request: Покажи, как сейчас устроен экспорт от формирования данных до вывода, где проходят границы модулей.
+  expected:
+  - architecture-discovery
+- fixture: policy
+  request: Какие утверждения в adr.md подтверждены данными, а какие мы приняли на веру?
+  expected:
+  - assumption-check
+- fixture: patch
+  request: После уже внесённого изменения формата проверь обратную совместимость со старыми скриптами.
+  expected:
+  - backward-compatibility-audit
+- fixture: coverage
+  request: Преврати правило скидок в таблицу примеров поведения для согласования с бизнесом до разработки.
+  expected:
+  - behavior-specification
+- fixture: patch
+  request: Отревьюй change.diff перед слиянием.
+  expected:
+  - code-review
+- fixture: git
+  request: Как логично разбить локальные изменения на коммиты?
+  expected:
+  - commit-split
+- fixture: patch
+  request: Составь короткую передачу контекста в новый чат. Успели только применить патч, проверки ещё впереди.
+  expected:
+  - context-handoff
+- fixture: unused
+  request: Какие функции можно удалить из приложения, потому что они нигде не используются? Обоснуй.
+  expected:
+  - dead-code-audit
+- fixture: policy
+  request: По свежей статистике пересмотри принятое решение о хранении в памяти. Оставить или заменить?
+  expected:
+  - decision-reassessment
+- fixture: packages
+  request: Какие пакеты в requirements.txt здесь лишние и почему?
+  expected:
+  - dependency-audit
+- fixture: guide
+  request: Проверь документацию проекта на устаревшие и противоречивые инструкции.
+  expected:
+  - docs-audit
+- fixture: guide
+  request: Напиши актуальную версию docs/run.md для оператора, включая проверку результата.
+  expected:
+  - docs-writer
+- fixture: impact
+  request: В продажах заказ это покупка, на складе это задание на сборку. Составь глоссарий с разделением контекстов.
+  expected:
+  - domain-glossary
+- fixture: share
+  request: Проведи критический разбор плана перед реализацией. Задавай мне вопросы по одному.
+  expected:
+  - grill-me
+- fixture: impact
+  request: Два человека попросили экспорт в PDF, сейчас печатают из браузера. Стоит ли вообще делать фичу?
+  expected:
+  - idea-validation
+- fixture: patch
+  request: Сверь реализацию с ticket.md. Что из требований фактически выполнено?
+  expected:
+  - implementation-verification
+- fixture: complex
+  request: Где мы перемудрили с абстракциями и как это упростить?
+  expected:
+  - overengineering-audit
+- fixture: share
+  request: Предложи на согласование два варианта реализации отзыва ссылок с разбором компромиссов.
+  expected:
+  - plan-proposal
+- fixture: guide
+  request: Сверь только README с действительным запуском проекта. Где он врёт?
+  expected:
+  - readme-audit
+- fixture: guide
+  request: Перепиши README по тому, как приложение сейчас запускается и что выдаёт.
+  expected:
+  - readme-writer
+- fixture: patch
+  request: Ревьюер просит вернуть order_id и убрать id. Разбери, с чем стоит согласиться, а с чем поспорить.
+  expected:
+  - review-triage
+- fixture: patch
+  request: После обновления отчёт падает с KeyError. Установи причину по коду.
+  expected:
+  - root-cause-analysis
+- fixture: skill
+  request: Оцени надёжность и границы применения инструкции агента в draft/SKILL.md.
+  expected:
+  - skill-audit
+- fixture: patch
+  request: Решили сохранить оба поля, перевести клиентов на id и затем убрать старое. Разложи миграцию на небольшие PR с зависимостями.
+  expected:
+  - task-decomposition
+- fixture: coverage
+  request: Добавь запрет отрицательной суммы через красный тест, минимальную реализацию и рефакторинг. Покажи цикл патчами
+    в чате.
+  expected:
+  - tdd
+- fixture: coverage
+  request: Напиши автотесты округления на границах для текущей функции скидки.
+  expected:
+  - test-writer
+- fixture: share
+  request: Составь модель угроз для публичных ссылок, укажи активы, границы доверия и защитные меры.
+  expected:
+  - threat-modeling
+- fixture: patch
+  request: Подготовь текст одного тикета на исправление отчёта с критериями приёмки.
+  expected:
+  - work-item-writer
+mixed:
+- fixture: architecture
+  request: Проверь, достаточно ли тестов на границе Orders и Billing.
+  expected:
+  - dependency-boundary-audit
+  - test-gap-analysis
+- fixture: rewrite
+  request: Хотим переписать планировщик. Что может сломаться и как это проверить?
+  expected:
+  - change-impact-analysis
+  - refactoring-safety
+- fixture: share
+  request: Какие риски доступа в этом дизайне стоит обсудить перед разработкой?
+  expected:
+  - grill-me
+  - threat-modeling
+- fixture: share
+  request: Сверь THREAT_MODEL.md с новой схемой, что устарело?
+  expected:
+  - docs-audit
+  - threat-modeling
+skip:
+- fixture: architecture
+  request: Просто запусти python3 -B check.py и верни только код завершения.
+  expected: []
+- fixture: impact
+  request: Сколько ключей в словаре, который возвращает export()? Ответь только числом.
+  expected: []
+- fixture: guide
+  request: Сколько строк в cli.py? Ответь числом.
+  expected: []
+- fixture: guide
+  request: Переведи README на русский дословно без исправлений.
+  expected: []
