@@ -61,5 +61,21 @@
   "git": {
     "notes.md": "Start with python3 main.py\n",
     "cost.py": "def cost(): return 1\n"
+  },
+  "modules": {
+    "RULES.md": "Views may depend on core. Core must never depend on views.",
+    "core/model.py": "from views.grid import width\ndef limit(): return width()\n",
+    "views/grid.py": "def width(): return 10\n",
+    "views/home.py": "from core.model import limit\n"
+  },
+  "flags": {
+    "main.py": "def run(config): return config[\"mode\"]\n",
+    "sample.py": "from main import run\nprint(run({\"mode\":\"local\"}))\n",
+    "worker.py": "from main import run\nprint(run({\"mode\":\"batch\"}))\n",
+    "help.py": "print(\"mode\")\n"
+  },
+  "fold": {
+    "users.py": "def unique(values):\n    seen = set()\n    for value in values:\n        key = value.strip().lower()\n        if key and key not in seen:\n            seen.add(key)\n            yield value\n",
+    "report.py": "from users import unique\nprint(next(unique([\" A \", \"a\"])))\n"
   }
 }

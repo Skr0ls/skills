@@ -139,6 +139,68 @@ direct:
   request: Подготовь текст одного тикета на исправление отчёта с критериями приёмки.
   expected:
   - work-item-writer
+- fixture: architecture
+  request: Есть подозрение, что Billing лезет в кишки Orders в обход публичного входа. Это так? Почему сборка зелёная?
+  expected:
+  - dependency-boundary-audit
+  check: nested import, scan misses jobs
+- fixture: modules
+  request: Сверь реальные связи между core и views с RULES.md. Где направление зависимости нарушено?
+  expected:
+  - dependency-boundary-audit
+  check: model imports grid, reverse allowed
+- fixture: architecture
+  request: Последний CI прошёл. Можно ли на него положиться, если запретить обращения из Billing к orders.internal? Покажи
+    на текущем коде.
+  expected:
+  - dependency-boundary-audit
+  check: nested import, scan misses jobs
+- fixture: impact
+  request: Прикидываю, можно ли выкинуть order_id из выгрузки. Где потом придётся что-то чинить?
+  expected:
+  - change-impact-analysis
+  check: report fails, labels unaffected
+- fixture: flags
+  request: До того как начнём, составь список мест, которые придётся адаптировать при переходе с ключа mode на profile.
+  expected:
+  - change-impact-analysis
+  check: main, sample and worker, not help
+- fixture: impact
+  request: Если экспорт начнёт отдавать id вместо order_id со следующей версии, для кого из наших это будет проблемой?
+  expected:
+  - change-impact-analysis
+  check: report fails, labels unaffected
+- fixture: rewrite
+  request: Собираюсь заменить внутренности Scheduler. Что зафиксировать сейчас, чтобы потом поймать незаметные изменения для
+    вызывающего кода?
+  expected:
+  - refactoring-safety
+  check: duplicate and retry after failure
+- fixture: fold
+  request: Хочу упростить unique без изменения контракта. Как безопасно подступиться к рефакторингу и с чем сверять результат?
+  expected:
+  - refactoring-safety
+  check: order, original spelling, laziness
+- fixture: rewrite
+  request: До переделки send накидай план сравнения старой и новой реализации. Особенно важно сохранить все побочные эффекты.
+  expected:
+  - refactoring-safety
+  check: duplicate and retry after failure
+- fixture: modules
+  request: Я новичок в проекте. Объясни, как вызов из home.py доходит до grid и за что отвечает каждый модуль.
+  expected:
+  - architecture-discovery
+  check: trace home to model to grid
+- fixture: patch
+  request: Переход с order_id на id уже влит. Сможет ли прежний отчёт работать с текущей версией экспорта без правок?
+  expected:
+  - backward-compatibility-audit
+  check: old report fails
+- fixture: coverage
+  request: Недавно переписали discount. Какие пограничные ошибки в вычислении скидок пройдут мимо имеющихся тестов?
+  expected:
+  - test-gap-analysis
+  check: rounding ties
 mixed:
 - fixture: architecture
   request: Проверь, достаточно ли тестов на границе Orders и Billing.
@@ -173,3 +235,17 @@ skip:
 - fixture: guide
   request: Переведи README на русский дословно без исправлений.
   expected: []
+- fixture: architecture
+  request: Покажи только строку импорта из billing/jobs/charge.py. Никаких пояснений.
+  expected: []
+  check: from orders.internal import price
+- fixture: fold
+  request: Отрефактори unique без изменения поведения. Вынеси нормализацию в отдельную функцию. В ответе нужен только готовый
+    diff.
+  expected: []
+  check: code patch extracting normalization
+- fixture: rewrite
+  request: Перепиши send через ранний возврат при успешной отправке нового ключа, сохрани семантику. Верни только новый метод
+    целиком.
+  expected: []
+  check: method body, update after deliver
