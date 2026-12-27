@@ -1,7 +1,8 @@
 ---
 name: skill-name
 description: >-
-  [TODO: Write the action and result, when to use the skill, and a nearby request to exclude.]
+  [TODO: State the task and result in one short sentence. If another skill
+  could fit, add a distinguishing cue and a short "Skip" clause.]
 ---
 
 # Workflow

@@ -18,7 +18,7 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 
 - Name the exact action and result in kebab-case (up to 64 characters). Check for overlap with existing skills.
 - Match `name` to the directory name. Keep only `name` and `description` in portable skill frontmatter. For maintainer skills in `.agents/skills/`, also set `metadata.internal` to `"true"` to exclude them from default CLI discovery.
-- Lead the description with the task. Include a realistic trigger and the closest excluded request within 1024 characters.
+- Describe the task and result in one short sentence when that uniquely identifies the skill. For overlapping tasks, add the cue that distinguishes the closest alternative and a brief "Skip" clause. Keep workflow steps in the body. The limit is 1024 characters.
 - Write short, imperative instructions. Specify the output, allowed changes, and how to verify the result.
 - Add sections only for decisions the agent needs help making. Keep the skill independent of any particular agent runtime.
 - Put deterministic work in `scripts/`, reusable output files in `assets/`, and longer guidance in `references/`. Link each resource where it is used.
@@ -38,6 +38,7 @@ Run the validator and unit tests from the repository root in the [Python environ
 
 - For skill changes, run `python scripts/validate_skills.py`.
 - For each added or modified skill, check one request that should trigger the skill and a similar request that should skip it. Verify the actual output and any file changes.
+- When changing automatic selection, check the relevant [routing cases](evals/routing/README.md) with the full catalog visible. Add a direct case for each new automatically selectable skill.
 - For behavioral trials and version comparisons, use the project-local [skill-test](.agents/skills/skill-test/SKILL.md). Keep maintainer skills in `.agents/skills/` outside the portable catalog.
 - For tooling changes, run `python -m unittest discover` and exercise the affected CLI in a temporary directory.
 - For each changed skill, report the change, the single task it serves, resources added, verification, and remaining limitations.
