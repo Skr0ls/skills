@@ -6,19 +6,19 @@ description: >-
 
 # Workflow
 
-Read the target AGENTS.md and relevant parent and nested instructions. Honor the requested location. Otherwise use the narrowest existing file covering the intended scope. If none exists, default to the project root and spell out any narrower path condition.
+Read the target AGENTS.md and relevant parent and nested instructions. Use the requested location or the narrowest existing file covering the task. Otherwise use the project root with explicit path conditions.
 
 ## Separate facts from rules
 
 - **Project facts** save repeated investigation. Verify useful entry points, paths, commands, and prerequisites against project files. Follow aliases to their implementation. Omit placeholders, secrets, and machine-specific details.
-- **Rules** change what an agent must, should, or must never do. Prioritize project decisions an agent could reasonably get wrong even with passing tests, such as where business rules belong or which checks apply to a change. Preserve existing instructions and add obligations only from the user's request or a policy they explicitly selected. A command in CI shows what runs there. It cannot establish when a local agent must run it.
+- **Rules** define obligations, preferences and prohibitions. Prioritize decisions tests may miss, such as where business logic belongs or which checks apply. Preserve existing instructions. Add obligations only from the user's request or an explicitly selected policy. CI commands alone cannot establish local obligations.
 - If a command is unverified, preserve the agreed intent in plain language and report the gap. If a named command conflicts with its intended effect or two rules conflict without a clear resolution, ask one focused question before changing the disputed text. Do not execute a rule just to document it.
 
 ## Initialize
 
-Inspect the project's setup docs, task definitions, and relevant entry points. Write a short factual guide even if the user supplied no rules. Describe what a command does, for example "`check` validates the schema". Reserve imperatives for agreed rules and place them separately. Omit empty sections, generic advice, and directory inventories. If neither useful facts nor rules are available, ask what future agents need before creating a file.
+Inspect setup docs, task definitions and entry points. Give verified facts even without rules, e.g. "`check` validates the schema". Reserve imperatives for agreed rules in a separate section. Skip empty sections, generic advice and directory inventories. Without useful facts or rules, ask what agents need before creating a file.
 
-If a file exists, preserve it and fill only material gaps. Offer useful policy choices in chat when a project-specific trade-off warrants one. Leave proposals out of the file until accepted.
+Preserve existing files and fill only material gaps. Offer project-specific policy trade-offs in chat. Wait for acceptance before adding them.
 
 ## Patch
 
@@ -27,7 +27,7 @@ If a file exists, preserve it and fill only material gaps. Offer useful policy c
 
 ## Compress
 
-Shorten an existing file only on request. Leave unrelated sections alone during a patch. Treat a request to find redundancy as a read-only review.
+Shorten only on request. Finding redundancy is a read-only review.
 
 1. List the effective rules privately. Track the action, scope, trigger and exceptions. Distinguish requirements, preferences, permissions and prohibitions. Keep inherited rules in their original scope.
 2. Cut filler and repeated explanations. Merge equivalent rules only. Preserve distinct constraints, useful facts, exact commands, paths, links and examples that define boundaries. Stop when further cuts would hurt clarity. Do not impose a line target.
@@ -37,7 +37,7 @@ Leave an already concise file alone. Report the before and after size in the sam
 
 ## Organize linked guidance
 
-Keep a short, coherent file together. A request to shorten or review it does not authorize a split. When asked to organize instructions, look for details that only some tasks need.
+Keep coherent short files together. Review or compression alone never authorizes a split. Identify task-specific details when organizing instructions.
 
 - Keep critical rules, exceptions and mandatory checks inline. For path-specific rules, name the affected files or directory when scope is unclear. Opening a nested AGENTS.md does not extend its rules to other paths.
 - Say when to read a maintained section and why. If a nearby task could be mistaken for a match, spell out the agreed exclusion. For example, `Before changing public CSV columns, read [Compatibility](docs/exports.md#compatibility) to check column order. Skip this guide for copy-only edits.` Keep optional reading optional. Never invent an exemption.
@@ -59,9 +59,9 @@ Check the proposed rule against a valid exception and a similar case with missin
 
 Review requests are read-only. Check for missing prerequisites, stale commands, conflicting scopes, ambiguous exceptions, repetition, broken references, and text that neither changes behavior nor saves investigation. Flag links that hide when a rule applies or require unrelated reading. Report actionable findings with a location, concrete consequence, and minimal correction. Separate optional suggestions and allow zero findings.
 
-When a correction could change which instructions reach an agent or when they apply, propose a brief check for the affected task and a nearby task that already works. State what the agent should receive or do in each case after the fix. Use only documented or observed distinctions.
+If a fix changes instruction delivery or scope, propose checks for the affected task and a nearby working case. State the expected guidance or action for each using only observed or documented distinctions.
 
-Only when the user requests independent critique, give a separate reviewer the request, relevant instructions, and candidate text. Ask for counterexamples without edits. Evaluate feedback against the evidence and disclose if independent review is unavailable.
+Only on explicit request, give an independent reviewer the task, relevant instructions and draft. Ask for counterexamples without edits. Verify feedback and disclose if independent review is unavailable.
 
 # Output
 
