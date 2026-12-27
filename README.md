@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 39 skills work across languages and frameworks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 40 skills work across languages and frameworks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -167,6 +167,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [decision-reassessment](skills/decision-reassessment/SKILL.md) | Revisit an accepted decision when the facts behind it change. | [Try it](docs/examples.md#try-decision-reassessment) |
 | [assumption-check](skills/assumption-check/SKILL.md) | Identify which assumptions a decision depends on and what evidence would change it. | [Try it](docs/examples.md#try-assumption-check) |
 | [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
+| [threat-modeling](skills/threat-modeling/SKILL.md) | Trace what could break a design's guarantees, prioritize risks, and define checks for the proposed safeguards. | [Try it](docs/examples.md#try-threat-modeling) |
 | [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
 | [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, update, or comment on a ticket as requirements and design decisions settle. | [Try it](docs/examples.md#try-work-item-writer) |
 | [plan-proposal](skills/plan-proposal/SKILL.md) | Agree on an implementation plan by choosing between labeled options for each open question. | [Try it](docs/examples.md#try-plan-proposal) |

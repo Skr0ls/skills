@@ -506,6 +506,18 @@ Give your agent the [test-writer directory](../skills/test-writer/), the code un
 
 The agent checks existing coverage, writes focused tests using the project's tools, and reports what it ran. If the current code violates the contract, the agent keeps the failing regression test and explains the failure. Ask for a draft to leave files untouched. For a report on missing checks, use [test-gap-analysis](#try-test-gap-analysis).
 
+## Try threat-modeling
+
+Give your agent the [threat-modeling directory](../skills/threat-modeling/), the current design, and the guarantees people rely on. Include the existing model when revisiting a change.
+
+> We now print a second copy of the event roster for the welcome desk. Attendees can withdraw consent until check-in. Which risks should we address before adopting this design?
+
+Expect a review in chat. The agent traces who sees each copy and when the names become final. It might propose that the coordinator replace both lists from the final consent record before either desk opens. To check that rule, withdraw one attendee's consent just before the cutoff. Their name should disappear from both copies while a consenting attendee stays listed.
+
+> We retired the printed copy. Update only THREAT_MODEL.md against the current design and leave our reporting policy alone.
+
+The agent checks which paths still exist, retires obsolete claims, and keeps any remaining exposure visible. Use [grill-me](#try-grill-me) for a decision-by-decision interview.
+
 ## Try work-item-writer
 
 Give your agent the [work-item-writer directory](../skills/work-item-writer/) and the agreed outcome. Include a ticket link, key, or path if you have one.
