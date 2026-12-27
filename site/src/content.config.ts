@@ -10,7 +10,7 @@ function workflowUsage(name: string) {
   if (!table?.includes('ps-review')) throw new Error('Missing workflow command table in README');
 
   return '## Run this command\n\n' + table.trim().replaceAll('ps-review', name) +
-    '\n\nAppend your request. With a selective install, ask for `' + name + '` by name in chat.';
+    '\n\nAppend your request. With a selective install, select `' + name + '` by name in your client.';
 }
 
 function installCommand(name: string) {

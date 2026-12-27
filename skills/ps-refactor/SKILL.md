@@ -1,9 +1,10 @@
 ---
 name: ps-refactor
 description: >-
-  Plan a behavior-preserving refactor from affected consumers to safety checks
-  only when the user explicitly requests ps-refactor. Skip impact analysis alone,
-  a safety check alone or a request to perform a refactor.
+  Trace affected callers and plan checks for a safe refactor.
+  Only when the user explicitly requests ps-refactor.
+argument-hint: "[target and constraints]"
+disable-model-invocation: true
 ---
 
 # Workflow

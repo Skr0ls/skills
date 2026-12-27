@@ -1,9 +1,10 @@
 ---
 name: ps-debug
 description: >-
-  Trace a reported bug to a regression check when the user explicitly asks for
-  ps-debug. Verify a fix if requested. Skip standalone diagnosis, test writing
-  or a plain request to fix a bug.
+  Trace a failure to a regression test. Fix only on request.
+  Only when the user explicitly requests ps-debug.
+argument-hint: "[failure or repro steps]"
+disable-model-invocation: true
 ---
 
 # Workflow

@@ -1,9 +1,10 @@
 ---
 name: ps-design
 description: >-
-  Run the optional ps-design workflow only when explicitly requested.
-  Challenge a proposed design and compare unresolved choices before implementation.
-  Skip ordinary planning, standalone design interviews, code review and implementation requests.
+  Challenge a design and compare viable options before coding.
+  Only when the user explicitly requests ps-design.
+argument-hint: "[feature or proposal]"
+disable-model-invocation: true
 ---
 
 # Design review and choice

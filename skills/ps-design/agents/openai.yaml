@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-design · Compare options"
+  short_description: "Challenge a design and compare options"
+  default_prompt: "Use $portable-skills:ps-design to challenge my proposal one question at a time, then compare viable options."
+
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-refactor · Safety plan"
+  short_description: "Plan checks to preserve behavior"
+  default_prompt: "Use $portable-skills:ps-refactor to identify affected callers and plan how to preserve behavior without editing files."
+
 policy:
   allow_implicit_invocation: false

@@ -1,9 +1,10 @@
 ---
 name: ps-ship
 description: >-
-  Check merge risk and task completion before planning local commits only
-  when the user explicitly requests ps-ship. Skip a standalone review, a
-  commit split alone or requests to publish a release.
+  Review changes and check delivery before planning local commits.
+  Only when the user explicitly requests ps-ship.
+argument-hint: "[changes] [task]"
+disable-model-invocation: true
 ---
 
 # Workflow

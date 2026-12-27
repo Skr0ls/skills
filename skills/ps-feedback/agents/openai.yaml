@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-feedback · Triage & fix"
+  short_description: "Triage comments and verify fixes"
+  default_prompt: "Use $portable-skills:ps-feedback to assess the review comments and wait for approval before applying fixes."
+
 policy:
   allow_implicit_invocation: false

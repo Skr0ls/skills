@@ -84,13 +84,15 @@ With the full plugin, choose a command and append your request. For example, aft
 
 | Client | How to start with the full plugin |
 | --- | --- |
-| Codex Desktop | Type `/` and search for `ps-review` in the menu. If missing, type `$ps-review` and select the Portable Skills entry. |
-| Codex CLI | Type `$ps-review` and select the Portable Skills entry, or use `$portable-skills:ps-review`. |
+| Codex Desktop | Type `/` and search for `ps-review` in the menu. If missing, type `$ps-review` and select the matching command. |
+| Codex CLI | Type `$ps-` and select the entry starting with `ps-review`. For plain text or `codex exec`, use `$portable-skills:ps-review`. |
 | Claude Code | `/portable-skills:ps-review` |
 | OpenCode 2 (interactive) | `/ps-review` |
 | Kimi Code | `/skill:portable-skills:ps-review` |
 
-For a selective install, run one line below to include the supporting skills. Ask by name in chat, for example “Use ps-review on this branch against main.” OpenCode slash commands require the native plugin and its interactive client.
+In Codex CLI, type `$portable-skills:ps-` to narrow the menu to this plugin's commands. In a shell, quote the prompt with single quotes so the shell preserves `$`.
+
+For a selective install, run one line below to include the supporting skills. Select the installed skill by name, for example `$ps-review` in Codex. OpenCode slash commands require the native plugin and its interactive client.
 
 ```sh
 npx skills add Skr0ls/skills/skills --skill ps-design grill-me plan-proposal
@@ -380,7 +382,7 @@ The generator creates `skills/docs-link-audit/SKILL.md` from the [template](SKIL
 
 Keep the instructions self-contained. Add `scripts/` for repeatable operations, `references/` for longer guidance, or `assets/` for reusable files only as needed. See [AGENTS.md](AGENTS.md) for the authoring rules.
 
-Reserve the `ps-` prefix for [Workflow Commands](#run-a-workflow-command). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) to define when the workflow runs and when to skip it. Require explicit invocation in Codex with [agents/openai.yaml](skills/ps-review/agents/openai.yaml) and check that the [OpenCode plugin](integrations/opencode/index.js) exposes it as a command.
+Reserve the `ps-` prefix for [Workflow Commands](#run-a-workflow-command). Include all supporting skills in the selective install command above. The site reuses that line. Follow [ps-review](skills/ps-review/SKILL.md) for the Claude Code argument hint and the explicit invocation flag shared with Kimi. In [agents/openai.yaml](skills/ps-review/agents/openai.yaml), disable implicit invocation, lead with the command ID in the display name and use the full plugin name in the starter prompt. The [OpenCode plugin](integrations/opencode/index.js) uses the same short description as Codex.
 
 For each new portable skill, update the skill count at the top of this README and add one row to the [catalog](#skill-catalog). Link the name to `skills/<name>/SKILL.md` and **Try it** to `docs/examples.md#try-<name>`. In [docs/examples.md](docs/examples.md), add a `## Try <name>` section with a link to the skill directory, a request in a Markdown blockquote (`> `), and the expected result.
 

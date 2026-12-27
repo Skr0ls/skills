@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-debug · Regression test"
+  short_description: "Trace a bug and draft a test"
+  default_prompt: "Use $portable-skills:ps-debug to diagnose this failure and draft a regression test before editing."
+
 policy:
   allow_implicit_invocation: false

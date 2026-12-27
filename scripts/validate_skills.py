@@ -14,17 +14,26 @@ except ModuleNotFoundError:
 RESOURCES = {"assets", "references", "scripts"}
 
 
-def metadata(source: str) -> dict[str, str]:
+def metadata(source: str, *, workflow: bool) -> dict[str, str]:
     # Inspect YAML nodes so duplicate keys cannot silently replace earlier values.
     node = yaml.compose(source, Loader=yaml.SafeLoader)
     if not isinstance(node, MappingNode) or node.tag != "tag:yaml.org,2002:map":
         raise ValueError("frontmatter must be a YAML mapping")
+    allowed = {"name", "description"}
+    if workflow:
+        allowed.update({"argument-hint", "disable-model-invocation"})
+
     values: dict[str, str] = {}
     for key, value in node.value:
-        if not isinstance(key, ScalarNode) or key.value not in {"name", "description"}:
-            raise ValueError("only name and description are allowed in frontmatter")
+        if not isinstance(key, ScalarNode) or key.value not in allowed:
+            raise ValueError(f"unexpected frontmatter key, allowed keys: {sorted(allowed)}")
         if key.value in values:
             raise ValueError(f"duplicate key {key.value}")
+        if key.value == "disable-model-invocation":
+            if value.tag != "tag:yaml.org,2002:bool" or value.value != "true":
+                raise ValueError("disable-model-invocation must be true")
+            values[key.value] = value.value
+            continue
         if (
             not isinstance(value, ScalarNode)
             or value.tag != "tag:yaml.org,2002:str"
@@ -32,6 +41,8 @@ def metadata(source: str) -> dict[str, str]:
         ):
             raise ValueError(f"{key.value} must be a nonempty string")
         values[key.value] = value.value
+    if workflow and not allowed.issubset(values):
+        raise ValueError(f"missing workflow fields: {sorted(allowed - values.keys())}")
     return values
 
 
@@ -41,7 +52,7 @@ def check_document(path: Path) -> str:
     if not lines or lines[0] != "---" or "---" not in lines[1:]:
         raise ValueError("expected YAML frontmatter between two --- lines")
     end = lines.index("---", 1)
-    fields = metadata("\n".join(lines[1:end]))
+    fields = metadata("\n".join(lines[1:end]), workflow=path.parent.name.startswith("ps-"))
     if fields.get("name") != path.parent.name:
         raise ValueError("name must match the directory name")
     if "description" not in fields:
@@ -53,6 +64,20 @@ def check_document(path: Path) -> str:
     if "[TODO" in text:
         raise ValueError("replace the template placeholders")
     return fields["description"]
+
+
+def check_workflow_ui(path: Path) -> None:
+    agent = yaml.safe_load(path.read_text(encoding="utf-8"))
+    if not isinstance(agent, dict) or not isinstance(agent.get("interface"), dict):
+        raise ValueError("openai.yaml requires an interface")
+    for field in ("display_name", "short_description", "default_prompt"):
+        value = agent["interface"].get(field)
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"openai.yaml requires a nonempty interface.{field}")
+
+    policy = agent.get("policy")
+    if not isinstance(policy, dict) or policy.get("allow_implicit_invocation") is not False:
+        raise ValueError("openai.yaml must disable implicit invocation")
 
 
 def check_skill(folder: Path) -> str:
@@ -73,7 +98,10 @@ def check_skill(folder: Path) -> str:
             continue
         if child.is_symlink() or child.name not in RESOURCES or not child.is_dir():
             raise ValueError(f"unexpected entry {child.name}")
-    return check_document(entry)
+    description = check_document(entry)
+    if folder.name.startswith("ps-"):
+        check_workflow_ui(folder / "agents/openai.yaml")
+    return description
 
 
 def skill_folders() -> list[Path]:

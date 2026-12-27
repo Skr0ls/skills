@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-review · Verify task"
+  short_description: "Review a diff and verify requirements"
+  default_prompt: "Use $portable-skills:ps-review to review the current changes and check task completion separately."
+
 policy:
   allow_implicit_invocation: false

@@ -56,8 +56,10 @@ test('exposes workflows as explicit commands in the current session', async () =
 
   for (const [index, command] of commands.entries()) {
     const source = readFileSync(new URL(`../skills/${command.name}/SKILL.md`, import.meta.url), 'utf8');
-    const [, header, ...body] = source.split(/^---\r?$/m);
-    expect(command.description).toBe(Bun.YAML.parse(header).description.trim());
+    const [, , ...body] = source.split(/^---\r?$/m);
+    const metadata = readFileSync(new URL(`../skills/${command.name}/agents/openai.yaml`, import.meta.url), 'utf8');
+    expect(command.description).toBe(Bun.YAML.parse(metadata).interface.short_description);
+    expect(command.description.length).toBeGreaterThan(0);
 
     const text = 'Review AUTH-42\nKeep this in chat.';
     await command.execute({ sessionID: 'here', prompt: { text, agent: 'plan' }, delivery: 'queue' });

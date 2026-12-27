@@ -1,9 +1,10 @@
 ---
 name: ps-feedback
 description: >-
-  Take review comments through triage and verification of approved fixes only
-  when the user explicitly requests ps-feedback. Skip triage alone, a fresh
-  review or a direct request to apply already agreed edits.
+  Triage review comments and verify approved fixes.
+  Only when the user explicitly requests ps-feedback.
+argument-hint: "[review comments]"
+disable-model-invocation: true
 ---
 
 # Workflow

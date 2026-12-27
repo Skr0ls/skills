@@ -1,2 +1,7 @@
+interface:
+  display_name: "ps-ship · Commit plan"
+  short_description: "Review changes and plan local commits"
+  default_prompt: "Use $portable-skills:ps-ship to check merge risks and task delivery, then propose local commits without creating them."
+
 policy:
   allow_implicit_invocation: false

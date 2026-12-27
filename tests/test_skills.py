@@ -100,7 +100,17 @@ class PluginTests(unittest.TestCase):
                 policy = yaml.safe_load((workflow / "agents/openai.yaml").read_text(encoding="utf-8"))
                 self.assertIs(policy["policy"]["allow_implicit_invocation"], False)
 
+                # Keep the English labels visible in the 80-column Codex CLI picker.
+                ui = policy["interface"]
+                self.assertTrue(ui["display_name"].startswith(name + " "))
+                self.assertLessEqual(len(ui["display_name"]), 27)
+                self.assertLessEqual(len(ui["short_description"]), 39)
+                self.assertIn(f"$portable-skills:{name} ", ui["default_prompt"])
+
                 instructions = (workflow / "SKILL.md").read_text(encoding="utf-8")
+                fields = yaml.safe_load(instructions.split("---", 2)[1])
+                self.assertIs(fields["disable-model-invocation"], True)
+                self.assertTrue(fields["argument-hint"].strip())
                 for stage in stages:
                     self.assertIn(stage, instructions)
                     self.assertTrue((skills / stage / "SKILL.md").is_file())
@@ -262,6 +272,32 @@ class SkillToolTests(unittest.TestCase):
         (agents / "extra.yaml").touch()
         self.assertIn("agents/", self.validate(False))
 
+    def test_workflows_require_explicit_invocation_and_menu_metadata(self) -> None:
+        command = self.skills / "ps-review"
+        shutil.copytree(ROOT / "skills/ps-review", command)
+        self.validate(True)
+
+        entry = command / "SKILL.md"
+        original = entry.read_text(encoding="utf-8")
+        for flag in ("false", '"true"', "yes"):
+            entry.write_text(original.replace("invocation: true", f"invocation: {flag}"), encoding="utf-8")
+            self.assertIn("disable-model-invocation", self.validate(False))
+
+        entry.write_text(re.sub(r"(?m)^argument-hint: .*\n", "", original), encoding="utf-8")
+        self.assertIn("argument-hint", self.validate(False))
+        entry.write_text(original, encoding="utf-8")
+
+        path = command / "agents/openai.yaml"
+        ui = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for field in ("short_description", "display_name", "default_prompt"):
+            broken = {**ui, "interface": {**ui["interface"], field: " "}}
+            path.write_text(yaml.safe_dump(broken), encoding="utf-8")
+            self.assertIn(field, self.validate(False))
+
+        ui["policy"]["allow_implicit_invocation"] = True
+        path.write_text(yaml.safe_dump(ui), encoding="utf-8")
+        self.assertIn("implicit invocation", self.validate(False))
+
     def test_rejects_incomplete_or_invalid_documents(self) -> None:
         documents = {
             "empty": "",
@@ -271,6 +307,8 @@ class SkillToolTests(unittest.TestCase):
             "long-description": SAMPLE.replace("Find stale", "x" * 1025),
             "duplicate-key": SAMPLE.replace("description:", "name: readme-audit\ndescription:"),
             "extra-key": SAMPLE.replace("description:", "vendor: true\ndescription:"),
+            "command-hint": SAMPLE.replace("description:", "argument-hint: target\ndescription:"),
+            "command-flag": SAMPLE.replace("description:", "disable-model-invocation: true\ndescription:"),
             "internal": SAMPLE.replace("description:", 'metadata: {internal: "true"}\ndescription:'),
             "invalid-yaml": SAMPLE.replace("description: >-", "description: ["),
             "missing-description": "---\nname: readme-audit\n---\nBody",

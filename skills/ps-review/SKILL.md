@@ -1,9 +1,10 @@
 ---
 name: ps-review
 description: >-
-  Review a change and check delivery of its task together when the user explicitly
-  requests ps-review. Report merge risks and unmet requirements separately.
-  Skip a standalone code review, a verification-only request or requests to fix issues.
+  Review a diff and check delivery against the task separately.
+  Only when the user explicitly requests ps-review.
+argument-hint: "[diff] [requirements]"
+disable-model-invocation: true
 ---
 
 # Workflow

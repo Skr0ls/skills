@@ -32,9 +32,10 @@ export default {
       for (const skill of skills) {
         if (!skill.id.startsWith('ps-')) continue;
 
+        const metadata = readFileSync(join(root, skill.id, 'agents/openai.yaml'), 'utf8');
         editor.add({
           name: skill.id,
-          description: skill.description,
+          description: Bun.YAML.parse(metadata).interface.short_description,
           async execute({ sessionID, prompt, delivery }) {
             await ctx.session.prompt({
               ...prompt, sessionID, delivery,

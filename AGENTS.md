@@ -17,7 +17,8 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 ## Authoring
 
 - Name the exact action and result in kebab-case (up to 64 characters). Check for overlap with existing skills.
-- Match `name` to the directory name. Keep only `name` and `description` in portable skill frontmatter. For maintainer skills in `.agents/skills/`, also set `metadata.internal` to `"true"` to exclude them from default CLI discovery.
+- Match `name` to the directory name. Use only `name` and `description` in portable skill frontmatter, except for `ps-*` commands. For maintainer skills in `.agents/skills/`, also set `metadata.internal` to `"true"` to exclude them from default CLI discovery.
+- For `ps-*` commands, require `disable-model-invocation: true` and a short `argument-hint`. Follow [ps-review](skills/ps-review/agents/openai.yaml) for the Codex menu and explicit invocation policy. Keep the command ID first in the display name. OpenCode shares the short description.
 - Describe the task and result in one short sentence when that uniquely identifies the skill. For overlapping tasks, add the cue that distinguishes the closest alternative and a brief "Skip" clause. Keep workflow steps in the body. The limit is 1024 characters.
 - Write short, imperative instructions. Specify the output, allowed changes, and how to verify the result.
 - Add sections only for decisions the agent needs help making. Keep the skill independent of any particular agent runtime.
