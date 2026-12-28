@@ -11,26 +11,21 @@ description: >-
 
 Start with the request, project rules, relevant change, and existing sources for the target version. A completed PR alone does not call for a documentation update.
 
-Answer these questions before drafting or editing.
-
-1. Who will use this?
-2. What task or decision will it help them complete?
-3. Where would they get stuck or be misled using the sources they can access?
-4. Is the benefit worth keeping this text current? Would a correction or a link solve the problem?
+Before drafting or editing, identify the reader, their task or decision and where accessible guidance fails them. Would a correction or link suffice? Is new text worth maintaining?
 
 For a refactor, compare what the intended reader does and observes before and after the change. If a user guide still matches, leave it unchanged and report the evidence in chat, even when asked to document the refactor for users. Include a no-change notice only when specifically required. For an explicit maintainer request, explain the internal change where it helps with the maintenance task.
 
 If existing guidance suffices and no specific deliverable is required, stop. Cite the evidence briefly. Leave files unchanged and skip substitute drafts, index entries, and speculative suggestions. Ask only when a missing fact would change the advice or destination.
 
-Avoid these additions unless the user or a project rule specifically requires them.
+Skip the following unless specifically required by the user or project rules.
 
-- Narrating classes, methods, or internal call sequences.
-- Copying generated API or CLI reference material into a guide.
-- Retelling an ADR's decision and rationale on another page.
-- Turning temporary implementation plans or rollout checklists into permanent documentation.
-- Adding pages or sections to fill out a template or give every module coverage.
+- Walkthroughs of classes, methods or internal calls.
+- Copies of generated API or CLI references.
+- Retellings of ADRs.
+- Temporary plans or rollout checklists in permanent docs.
+- Pages or sections added only for coverage or template completeness.
 
-A general request to update or complete the docs grants no such exception. If a reader still needs help, explain only the missing consequence, action, or failure case. For example, a generated option list may omit which options are safe to combine.
+A general docs update grants no exception. Explain only the missing consequence, action or failure case, such as which options are safe to combine when a generated list omits that guidance.
 
 ## Write the smallest useful guide
 
