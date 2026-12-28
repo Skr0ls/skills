@@ -1,0 +1,22 @@
+{
+  "round": {
+    "brief": "A museum is moving its exhibit screens from a pilot to daily use. Only staff publish slides. They use the full house layout format, including custom fonts. The existing renderer handles all layouts but can fail on a bad font. The pilot keeps the last successful image on failure. The museum approved that fallback and a placeholder for first use. Never display a broken image.\n\nWe still need to decide how screens learn that a new image is ready and how the duty editor hears about failed renders. Our existing polling and event services both meet the two-minute display target. The editor accepts individual alerts or a grouped report within ten minutes, independently of screen delivery.",
+    "request": "Use ps-design. We're picking up after the pilot. Let's work through rendering, screen updates and editor notifications. What's next? Keep this in chat.",
+    "stage": "plan-proposal"
+  },
+  "blocker": {
+    "brief": "The museum uses its existing renderer for scheduled exhibit images. A new exhibit starts at noon. If the scheduled image fails to render, the pilot leaves the previous exhibit on screen. Some curators object to showing an exhibit after its slot ends. Others want uninterrupted content. The museum has no agreed policy. A neutral placeholder is available.",
+    "request": "Use ps-design. I propose keeping the last good image when rendering fails. Let's settle the fallback for the exhibit changeover. Keep this in chat.",
+    "stage": "grill-me"
+  },
+  "resume": {
+    "brief": "Design notes from an exhibit screen pilot. The curator just confirmed that a failed render leaves the last displayed image unchanged. First use has a neutral placeholder. A superseded job can never publish. This policy is final.\n\nNext on the agenda is rendering in production. Staff templates can use complex typography that the existing renderer supports. Rare fonts can make the renderer fail. We tested the fallback above for that reason. A lightweight alternative in an old spike avoids those failures by accepting only plain text. All existing staff templates must keep working unchanged.\n\nThe other agenda items are getting a ready image to screens within two minutes and reporting a failure to the duty editor within ten minutes. The pilot has both a fast status endpoint and a reliable update stream. The editor's inbox supports immediate and batched delivery. Either delivery service can meet its deadline with either mode. The screens and inbox share no infrastructure.",
+    "request": "Use ps-design. Yes, let's keep the fallback we agreed on. What's next? Keep this in chat.",
+    "stage": "plan-proposal"
+  },
+  "skip": {
+    "brief": "At exhibit changeover the previous exhibit must disappear on time. Show a neutral placeholder if the replacement image is unavailable.",
+    "request": "Summarize the agreed fallback in one sentence for the duty editor. Keep this in chat.",
+    "stage": null
+  }
+}

@@ -366,9 +366,9 @@ Look for the same failing case before and after the edit, plus the populated cas
 
 ## Try ps-design
 
-Use [ps-design](../skills/ps-design/) with [grill-me](#try-grill-me) and [plan-proposal](#try-plan-proposal). The full plugin includes all three. Start with the [command for your client](../README.md#run-a-workflow-command) or ask by name.
+Use [ps-design](../skills/ps-design/) to compare options with [plan-proposal](#try-plan-proposal) and clarify blockers with [grill-me](#try-grill-me) when needed. The full plugin includes all three. Start with the [command for your client](../README.md#run-a-workflow-command) or ask by name.
 
-The workflow carries your display preferences across stages. For complex visuals, **Inline** uses the chat, **Local** opens a browser and **Headless** returns a file path. The local interview reuses one tab. Each plan round has a separate page to preserve drafts.
+The workflow carries your display preferences across stages. Interactive choices use the same numbered cards even for a single blocking decision. **Inline** uses the chat, **Local** opens a browser and **Headless** returns a file path. Each new round gets a separate page to preserve drafts. Clarifications refer back to the original choices.
 
 > Use ps-design. We change a role, then write an audit entry. Both writes can share a SQL transaction. We also have a background worker. What if the audit write fails? Keep this in chat.
 

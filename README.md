@@ -86,7 +86,7 @@ Choose a command when you want several steps in one conversation. For example, `
 
 | Command | Start with | Where it stops |
 | --- | --- | --- |
-| [ps-design](docs/examples.md#try-ps-design) | A proposed design | Asks about blocking constraints, then compares the remaining options. You choose. |
+| [ps-design](docs/examples.md#try-ps-design) | A proposed design | Asks only about blockers. You can decide several independent questions in one round. |
 | [ps-debug](docs/examples.md#try-ps-debug) | A failure and the expected behavior | Drafts a regression check. Ask explicitly to write tests or fix the bug. |
 | [ps-refactor](docs/examples.md#try-ps-refactor) | A boundary you want to move | Maps affected callers to checks and proposes the first safe step. |
 | [ps-review](docs/examples.md#try-ps-review) | A diff, task and delivery target | Reports merge risk and task completion separately. |
@@ -243,7 +243,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 
 | Command | Use it to | Example |
 | --- | --- | --- |
-| [ps-design](skills/ps-design/SKILL.md) | Challenge a proposed design with grill-me, then compare viable alternatives with plan-proposal when a choice remains. | [Try it](docs/examples.md#try-ps-design) |
+| [ps-design](skills/ps-design/SKILL.md) | Group independent choices with plan-proposal. Use grill-me when a missing constraint blocks the whole next step. | [Try it](docs/examples.md#try-ps-design) |
 | [ps-debug](skills/ps-debug/SKILL.md) | Trace a failure to a regression check and verify a fix when requested. | [Try it](docs/examples.md#try-ps-debug) |
 | [ps-refactor](skills/ps-refactor/SKILL.md) | Identify affected consumers and plan checks to preserve behavior during a refactor. | [Try it](docs/examples.md#try-ps-refactor) |
 | [ps-review](skills/ps-review/SKILL.md) | Combine code-review and implementation-verification to assess merge risks and task completion in one report. | [Try it](docs/examples.md#try-ps-review) |

@@ -22,7 +22,7 @@ If you want several steps in one conversation, [run a workflow command](../READM
 
 | Your next decision | Command | What carries forward |
 | --- | --- | --- |
-| Which design should we build? | [ps-design](examples.md#try-ps-design) | Constraints from the interview narrow the choices in the proposal. |
+| Which design should we build? | [ps-design](examples.md#try-ps-design) | Your constraints narrow the options. Independent decisions share one proposal. |
 | Can we prove the bug is fixed? | [ps-debug](examples.md#try-ps-debug) | The failing input becomes a regression check. Ask for a fix to replay it after editing. |
 | What must survive this refactor? | [ps-refactor](examples.md#try-ps-refactor) | Each affected caller gets a check before the first move. |
 | Can we merge this PR and close the task? | [ps-review](examples.md#try-ps-review) | The diff and delivery target support two separate verdicts. |
@@ -53,13 +53,15 @@ Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challeng
 
 ## Agree on a design
 
-For an interview and comparison in the same conversation, explicitly request [ps-design](examples.md#try-ps-design). Append your proposal to the [command for your client](../README.md#run-a-workflow-command). The full plugin includes both supporting skills.
+Append your proposal to the [ps-design command for your client](../README.md#run-a-workflow-command). The full plugin includes both supporting skills. Say which decisions you want to approve yourself.
 
-1. If a risk changes which approaches are viable, `grill-me` asks one question and waits for your answer. Ask to pause after the interview if you want to review the constraints first.
-2. With two or more viable options, the agent moves to `plan-proposal` automatically. Check how each option handles the failure and what would demonstrate that the safeguard works. You can answer only part of the proposal.
-3. If you have already made the decision, the agent summarizes it without another vote. Approval ends at the design. Ask separately for a delivery order or implementation.
+- When one approach fits, the agent explains its limits and moves on unless you reserved that decision. Settled choices stay closed.
+- By default, `plan-proposal` groups independent decisions. If one answer affects only part of the design, you can still decide the other parts now. Dependent questions wait for that answer.
+- When a missing guarantee blocks the entire next step, `grill-me` asks one question and waits. Once you answer, the agent can compare the viable approaches. You can request a checkpoint at any time.
 
-Skip the interview by using `plan-proposal` directly when you already know the constraints.
+For example, suppose an offline display may have to go blank. Whether it may keep showing the current image determines whether you need to choose a cache. You can still decide how a separate controller reports faults in the same round.
+
+Approval ends at the design. Ask separately for a delivery order or implementation.
 
 ## Fix a small bug
 
