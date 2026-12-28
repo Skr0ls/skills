@@ -25,8 +25,8 @@ For a save-only request, check the agreed breakdown against current progress and
 
 ## Find reviewable changes
 
-1. Start with one PR. Split only where a reviewer can verify a distinct outcome and the project can safely stay at that revision if later work never ships. Keep related behavior, safeguards, tests, and necessary documentation together.
-2. Try stopping after each proposed merge. If a consumer breaks or a required safeguard arrives later, reorder or combine the tasks. Avoid separate PRs for unused scaffolding, individual layers, or tests that need a future fix to pass.
+1. Start with one PR. Split only for independently reviewable outcomes. Keep behavior, safeguards, tests and required docs together.
+2. Could each merge stand if later PRs never ship? Reorder or combine if a consumer breaks or a safeguard arrives late. Avoid unused scaffolding, layer-only splits and tests that need a future fix.
 3. Group tasks into PRs by review purpose. Separate mechanical edits when independently useful. Suggest a child ticket only for a distinct outcome with its own acceptance check and a reason to track it separately, such as a different owner or delivery date. Reuse existing tickets. Never create one per PR by default.
 4. Order prerequisites before consumers. Identify what a human should review before dependent work starts. Allow parallel work only when contracts are settled and edits, fixtures, and shared state can stay independent. Show a short dependency graph when branches make the order hard to see.
 
@@ -50,6 +50,6 @@ When writing directly, identify the source revision and link to it if accessible
 
 For a single PR, explain why it holds together, what to change and leave alone, how to verify the outcome, and where to focus review.
 
-For several PRs, give a compact ordered list or table. For each, include the outcome and requirement reference, edit boundaries and exclusions, prerequisites, size and risk, a concrete acceptance check, and the main question for the reviewer. Suggest a test approach where it matters, such as a failing regression test first.
+For multiple PRs, give an ordered list or table. Include each outcome, requirement reference, edit scope and exclusions, prerequisites, size, risk, acceptance check and review question. Suggest a test approach where useful, e.g. a failing regression test first.
 
-Check that every agreed outcome has a verification step and every task serves a requirement. Flag any gaps, name the final cross-PR check, and identify the first safe task and review pause. Keep proposed checks distinct from confirmed requirements. Include updates to affected public documentation with the behavior they describe. Flag lasting architectural decisions for an ADR only when warranted.
+Check every agreed outcome has a verification step and every task serves a requirement. Flag gaps. Give the final cross-PR check, first safe task and review pause. Separate proposed checks from requirements. Plan public doc updates alongside behavior changes. Flag lasting decisions for an ADR only when warranted.
