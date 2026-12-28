@@ -1,0 +1,26 @@
+<script>
+(() => {
+  // Local files cannot reliably fetch their own contents. Compare only the
+  // random trace ID on return so an unchanged player keeps its position.
+  const id = document.querySelector("main").id;
+  if (window !== window.top) {
+    window.parent.postMessage(id, "*");
+    return;
+  }
+  let probe;
+  window.addEventListener("focus", () => {
+    probe?.remove();
+    probe = document.createElement("iframe");
+    probe.hidden = true;
+    probe.sandbox = "allow-scripts";
+    probe.src = location.href.split(/[?#]/)[0] + "?check=" + Date.now();
+    document.body.append(probe);
+  });
+  window.addEventListener("message", event => {
+    if (!probe || event.source !== probe.contentWindow) return;
+    probe.remove();
+    probe = null;
+    if (event.data !== id) location.reload();
+  });
+})();
+</script>

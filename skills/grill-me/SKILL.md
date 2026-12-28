@@ -26,13 +26,21 @@ Honor requests to skip, delegate a choice, revisit, summarize, or stop. Mark ski
 
 ## Show the risky step
 
-When the question turns on message order or a state transition, default to a small Mermaid `sequenceDiagram` or `stateDiagram-v2` in chat before asking. Use plain arrows if the host cannot display it. Trace one concrete counterexample, label hypothetical steps, and point to the exact transition the answer would change. If comparing responses, show their consequences at the same step. Check the arrows against the known flow. Update only the affected branch after a correction. Skip the diagram when a sentence suffices. Never send it to an external renderer.
+When timing or state matters, trace one concrete counterexample before asking. Label hypothetical steps. State the consequence and the transition the decision changes in plain language. Compare responses at that same step. Check the sequence against the known flow and update only the affected branch after a correction. Skip the diagram when a sentence suffices.
 
-### Optional interactive playback
+Keep the question, options, recommendation and downside in chat. Honor the requested format. Use a few short lines for simple sequences. For races, cancellation or late replies where order matters, prefer step-by-step playback paused at the risky step. In a terminal, show Mermaid source only on request.
 
-Only for an explicit animation or playback request, read the [event format and example](references/playback.md). Pipe sanitized or synthetic UTF-8 JSON to the bundled [renderer](scripts/render_playback.py) with its [template](assets/playback.html). Pause at the risky step.
+### Deliver a complex visual
 
-From the skill directory, run `python3 scripts/render_playback.py --fragment` (Python 3.10+). Embed stdout once if chat runs JavaScript. Only for a requested HTML copy, replace `--fragment` with a new private HTML path outside the project. Otherwise stay in chat. Fall back to Mermaid or arrows if playback is unavailable. Ask the same single question in chat and wait.
+Chat-only means no files or browser launch. Otherwise choose the first supported mode for the visual.
+
+1. **Inline.** Show compact Mermaid when chat renders it clearly. For playback, embed `--fragment` output once only if chat runs JavaScript. Never use a fragment in a terminal.
+2. **Local.** On a desktop with permission to open a browser, use `--open` once. Reuse the printed path with `--update` for this interview. Let the viewer validate the file without reading its HTML into context. If missing or changed, stay in text unless the user requests a fresh page.
+3. **Headless.** On SSH, a headless host or when desktop access is uncertain, use `--headless` for a standalone HTML snapshot. Return the printed absolute path as plain text. Skip browser launches, link schemes and transfer instructions.
+
+Read the [examples and commands](references/playback.md). Check that every playback step has identical `states` keys. Pipe sanitized or synthetic UTF-8 JSON to the [interview viewer](scripts/show_interview.py) for local or headless delivery or the [playback renderer](scripts/render_playback.py) for inline HTML or an explicit copy. Never send diagrams to an external renderer.
+
+If rendering fails or the user cannot read the visual, give short text steps with the same question and codes. Never retry a denied launch. Ask one question and wait.
 
 ## Finish
 

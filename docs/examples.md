@@ -269,7 +269,11 @@ If a reply can be lost after the write, the agent can sketch that sequence in ch
 
 > Grill me on this preview design. We accept the last request ID even after cancellation. Animate the late reply step by step.
 
-The agent normally uses Mermaid in chat. Ask for playback to pause at the point where a cancelled request can still update the screen. The question stays in chat. If inline playback is unavailable, you can explicitly request a standalone HTML copy outside the project.
+Simple sequences stay in chat. For complex flows, the agent can show Mermaid in a compatible chat or step through a race using HTML. In a local terminal with desktop access, the [interview viewer](../skills/grill-me/scripts/show_interview.py) opens your browser when permitted. The question, alternatives and recommendation stay in chat. Ask for chat only to avoid opening a page. On SSH or a headless host, the agent returns the absolute path of a standalone HTML snapshot.
+
+Each local interview uses its own temporary file. Switch back to the tab to see the latest visual. Reload it if the browser blocks the automatic check. If you closed it, say “Reopen the interview diagram.” The agent can reopen the same file. It cannot detect a closed tab. No server runs in the background.
+
+The next visual replaces the previous one in the local tab. Headless snapshots stay separate. To keep an event trace, request a separate HTML copy. Successful renders clean up unchanged temporary interview pages older than seven days. The viewer leaves explicit copies and edited files alone.
 
 The agent checks the existing flow, asks about the most consequential open decision, and recommends an option with its trade-offs. You can revise a decision, defer it, or stop. At the end, keep the summary in chat or save it in the project. Give a future session the saved path to resume the discussion.
 
