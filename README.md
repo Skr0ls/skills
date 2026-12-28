@@ -168,7 +168,7 @@ For a different machine without access to the checkout, ask for a portable hando
 
 For a team example, see [how to carry a decision through delivery](docs/examples.md#carry-one-decision-through-delivery) when the ticket belongs to someone else and the next developer uses another machine.
 
-The renderers, handoff helpers and [commit inventory](docs/examples.md#try-commit-split) use Python 3.10+ and the standard library. Mermaid is the default for diagrams. The plan renderer can use a local Mermaid CLI (`mmdc`) to embed SVGs. For a race or late reply, ask [grill-me](docs/examples.md#try-grill-me) or [plan-proposal](docs/examples.md#try-plan-proposal) for step-by-step HTML playback. Both also support text-only output.
+The renderers, handoff helpers and [commit inventory](docs/examples.md#try-commit-split) use Python 3.10+ and the standard library. [grill-me](docs/examples.md#try-grill-me) and [plan-proposal](docs/examples.md#try-plan-proposal) show complex visuals inline in compatible chats, open a local browser when permitted, or return an absolute HTML path on headless hosts. Both support step-by-step playback and can use a trusted local Mermaid CLI (`mmdc`) for static SVGs. Ask for chat only to skip files and browser launches.
 
 ## Skill catalog
 

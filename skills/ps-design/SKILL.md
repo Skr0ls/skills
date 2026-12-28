@@ -13,6 +13,8 @@ Only run on an explicit request for this workflow. Work in the user's language. 
 
 Read the task and any agreed constraints. Use the named skills from this bundle for the applicable stages. Load each stage only when reached. If a needed skill is unavailable, name it and pause. Skip stages the user has already settled.
 
+Carry display preferences across stages. Keep the question, option codes, recommendation and trade-offs in chat. Use text for simple sequences. For complex visuals, follow the current stage's delivery rules. Use **Inline** in a compatible chat, **Local** for a permitted desktop browser or **Headless** for SSH or uncertain desktop access. In Headless mode return the absolute HTML path without opening a browser or suggesting transfers. Reuse the local grill-me tab during the interview. Keep plan rounds separate so drafts survive. Honor chat-only requests without creating files. If a diagram is unreadable, restate the pending question in text with unchanged codes and wait.
+
 1. For a proposed design with a material unresolved risk, use grill-me. Ask one concrete question with a recommendation and its downside, then **stop and wait**. A question, silence or a skipped item is not consent. If the owner asks for a checkpoint, stop at the interview summary.
 
 2. After each answer, ask another interview question only if you can name a whole approach that one answer would rule out for the stated goal. If the same approaches still work, move on now. Leave adjacent failure scenarios out of the interview unless they block the original goal. If blocked, say why and wait. Carry forward confirmed rules, rejected options and open choices. Revise assumptions when corrected. Stay in chat without a separate save dialogue.
