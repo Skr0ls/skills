@@ -408,7 +408,9 @@ python scripts/validate_skills.py
 python -m unittest discover
 ```
 
-The validator uses PyYAML to check names, metadata, directory layout, and unfinished templates. Look for `0 failed` in its summary. The tests also compare portable skills with the README count, catalog links, and usage examples.
+The validator checks names, metadata, directory layout, size and unfinished templates. It follows local Markdown links and images from `SKILL.md` through linked Markdown files and checks explicit `<skill-dir>/` paths in code. Use exact filenames inside the skill directory. Symlinks are rejected along these paths. Remote URLs and heading anchors are outside this check.
+
+Look for `0 failed` in the summary. The tests also compare portable skills with the README count, catalog links, and usage examples.
 
 For plugin changes, follow the [release and directory checks](docs/publishing.md).
 

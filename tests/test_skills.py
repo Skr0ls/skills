@@ -271,6 +271,45 @@ class SkillToolTests(unittest.TestCase):
         (self.folder / "vendor").mkdir()
         self.assertIn("vendor", self.validate(False))
 
+    def test_resource_links_follow_nested_guides_and_ignore_examples(self) -> None:
+        guide = self.folder / "references/staging.md"
+        guide.parent.mkdir(parents=True)
+        self.entry.write_text(SAMPLE + """
+[Guide](references/staging.md#paths) and [external](https://example.org).
+`[Example](references/missing.md)`
+
+~~~
+[Example](scripts/missing.py)
+~~~
+""", encoding="utf-8")
+        self.assertIn("references/staging.md", self.validate(False))
+
+        guide.write_text("![diagram][d] [back](../SKILL.md) [local](#paths)\n\n"
+                         "[d]: ../assets/plan%20example.svg\n", encoding="utf-8")
+        self.assertIn("references/staging.md", self.validate(False))
+        assets = self.folder / "assets"
+        assets.mkdir()
+        (assets / "plan example.svg").touch()
+        self.validate(True)
+
+    def test_resource_paths_require_exact_local_files(self) -> None:
+        scripts = self.folder / "scripts"
+        scripts.mkdir(parents=True)
+        (scripts / "run.py").write_text("raise RuntimeError", encoding="utf-8")
+        (scripts / "alias").symlink_to(self.root, target_is_directory=True)
+        for path in ("Scripts/run.py", "scripts/Run.py", "scripts", "scripts/alias/SKILL_TEMPLATE.md",
+                     "scripts/run.py/../run.py", "../../SKILL_TEMPLATE.md",
+                     "scripts/%2e%2e/../../SKILL_TEMPLATE.md"):
+            with self.subTest(path=path):
+                self.entry.write_text(SAMPLE + f"\n[run]({path})\n", encoding="utf-8")
+                self.assertIn("SKILL.md", self.validate(False))
+
+        self.entry.write_text(SAMPLE + "\nRun `python3 <skill-dir>/scripts/run.py --help`.\n",
+                              encoding="utf-8")
+        self.validate(True)
+        (scripts / "run.py").unlink()
+        self.assertIn("scripts/run.py", self.validate(False))
+
     def test_checks_agent_metadata_layout(self) -> None:
         self.folder.mkdir()
         self.entry.write_text(SAMPLE, encoding="utf-8")

@@ -1,16 +1,22 @@
 """Check portable skill directories without running any skill code."""
 
+import os
+import re
 import sys
+from collections.abc import Iterator
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from skill_layout import SKILLS, name_error
 
 try:
     import yaml
+    from markdown_it import MarkdownIt
     from yaml.nodes import MappingNode, ScalarNode
 except ModuleNotFoundError:
-    sys.exit("PyYAML is required. Activate the environment described in README.md.")
+    sys.exit("Install requirements.txt in the environment described in README.md.")
 
+MARKDOWN = MarkdownIt()
 RESOURCES = {"assets", "references", "scripts"}
 MAX_SKILL_BYTES = 8000  # Codex CLI 0.177.4 truncates explicit skill loads here.
 
@@ -71,7 +77,59 @@ def check_document(path: Path) -> str:
         raise ValueError("missing skill instructions")
     if "[TODO" in text:
         raise ValueError("replace the template placeholders")
+    check_resources(path, "\n".join(lines[end + 1:]))
     return fields["description"]
+
+
+def resource_links(text: str) -> Iterator[str]:
+    for block in MARKDOWN.parse(text):
+        for token in block.children or [block]:
+            if token.type in {"link_open", "image"}:
+                url = urlsplit(str(token.attrs["href" if token.type == "link_open" else "src"]))
+                if url.path and not url.scheme and not url.netloc:
+                    yield unquote(url.path)
+            elif token.type in {"code_inline", "fence", "code_block"}:
+                # Only the explicit skill-directory placeholder denotes a resource in code.
+                yield from re.findall(r"""<skill-dir>/[^\s"'<>]+""", token.content)
+
+
+def resource_file(root: Path, source: Path, link: str) -> Path:
+    target = root if link.startswith("<skill-dir>/") else source.parent
+    for name in link.removeprefix("<skill-dir>/").split("/"):
+        if not target.is_dir():
+            raise ValueError(f"{source.relative_to(root)}: expected a directory in {link!r}")
+        if name == ".":
+            continue
+        if name == "..":
+            if target == root:
+                raise ValueError(f"{source.relative_to(root)}: resource escapes skill: {link!r}")
+            target = target.parent
+            continue
+
+        # Compare actual entries even on case-insensitive filesystems. Never follow links.
+        if name not in os.listdir(target):
+            raise ValueError(f"{source.relative_to(root)}: missing or mis-cased resource {link!r}")
+        target /= name
+        if target.is_symlink():
+            raise ValueError(f"{source.relative_to(root)}: symlink in resource {link!r}")
+
+    if not target.is_file():
+        raise ValueError(f"{source.relative_to(root)}: expected a file at {link!r}")
+    return target
+
+
+def check_resources(entry: Path, body: str) -> None:
+    root = entry.parent
+    pending = [entry]
+    seen = {entry}
+    while pending:
+        source = pending.pop()
+        text = body if source == entry else source.read_text(encoding="utf-8")
+        for link in resource_links(text):
+            target = resource_file(root, source, link)
+            if target.suffix.lower() == ".md" and target not in seen:
+                seen.add(target)
+                pending.append(target)
 
 
 def check_skill_ui(path: Path, *, workflow: bool) -> None:
