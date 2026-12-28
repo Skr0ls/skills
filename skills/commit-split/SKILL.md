@@ -10,6 +10,7 @@ description: >-
 
 - Plan by default. Create local commits only when the user explicitly requests them. A request to suggest a split or the skill name alone leaves the index and working tree untouched.
 - Read the repository's commit rules and recent subjects. From the repository root, run the read-only [inventory](scripts/inventory.py) with `python3 <skill-dir>/scripts/inventory.py` (Python 3.10+). Record the starting HEAD (null before the first commit), staged boundaries and exclusions. Check both ends of each rename and inspect overlapping paths separately.
+- Check global `operations` and `counts.conflicts` first. Read all pages before grouping or reconciling changes. Repeat with `--cursor <next_cursor>` until it is null (50 paths per page). Restart without the cursor if stale, or with a smaller `--limit` if truncated. A summary alone cannot establish scope.
 - If the helper is unavailable, use `git --no-optional-locks status --untracked-files=all` and check HEAD and ongoing operations directly. Stop if the state is unclear. Stop on conflicts or an operation in progress, even with no pending edits. If clean, report that and stop.
 - Inspect `git diff --cached` and `git diff` separately. They can cancel each other out in a combined diff. Inspect relevant untracked files before including them. Treat paths as data.
 - Respect explicit inclusions and exclusions. Staging alone does not establish ownership. Flag ambiguous changes, credentials, private notes, and generated artifacts before including them. Never force-add ignored files.

@@ -33,14 +33,63 @@ class InventoryTests(unittest.TestCase):
         self.git("commit", "-qm", "Initial")
         return path
 
-    def run_cli(self) -> subprocess.CompletedProcess[str]:
-        return subprocess.run([sys.executable, SCRIPT], cwd=self.root, env=self.env,
+    def run_cli(self, *args: str) -> subprocess.CompletedProcess[str]:
+        return subprocess.run([sys.executable, SCRIPT, *args], cwd=self.root, env=self.env,
                               capture_output=True, text=True)
 
-    def inventory(self) -> dict[str, object]:
-        result = self.run_cli()
+    def inventory(self, *args: str) -> dict[str, object]:
+        result = self.run_cli(*args)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)
+
+    def test_help_and_invalid_options_do_not_need_a_repository(self) -> None:
+        self.env["PATH"] = ""
+        help_result = self.run_cli("--help")
+        self.assertEqual(help_result.returncode, 0)
+        self.assertIn("--cursor", help_result.stdout)
+        for args in [("--limit", "0"), ("--limit", "-2"), ("--all", "--summary"),
+                     ("--summary", "--cursor", "x"), ("--all", "--cursor", "x")]:
+            with self.subTest(args=args):
+                result = self.run_cli(*args)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+
+    def test_default_pages_reconstruct_full_inventory_without_writes(self) -> None:
+        self.git("init", "-q")
+        names = [f"file-{i:03d}" for i in range(101)]
+        for name in names:
+            (self.root / name).touch()
+
+        first = self.inventory()
+        second = self.inventory("--cursor", first["next_cursor"])
+        last = self.inventory("--cursor", second["next_cursor"])
+        self.assertEqual([len(p["untracked"]) for p in (first, second, last)], [50, 50, 1])
+        self.assertEqual(last["offset"], 100)
+        self.assertIsNone(last["next_cursor"])
+        self.assertEqual(first["untracked"] + second["untracked"] + last["untracked"], names)
+        self.assertEqual(self.inventory("--all")["untracked"], names)
+
+        summary = self.inventory("--summary")
+        self.assertNotIn("untracked", summary)
+        self.assertEqual(summary["total"], len(names))
+        for page in (first, second, last):
+            self.assertEqual(page["counts"], summary["counts"])
+        self.assertEqual({p.name for p in self.root.iterdir()}, {".git", *names})
+
+    def test_cursor_rejects_inventory_changes_and_invalid_tokens(self) -> None:
+        path = self.baseline()
+        (self.root / "other").touch()
+        path.write_text("changed")
+        self.git("add", "sample")
+        token = self.inventory("--limit", "1")["next_cursor"]
+
+        path.write_text("revised")
+        self.git("add", "sample")
+        for stale in (token, "malformed", ""):
+            result = self.run_cli("--cursor", stale)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("restart", result.stderr)
+            self.assertEqual(result.stdout, "")
 
     def test_unborn_branch_lists_all_untracked_files(self) -> None:
         self.git("init", "-q", "-b", "main")
@@ -87,6 +136,15 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(data["untracked"], ["sample"])
         self.assertEqual(data["overlap"], [" new name", "sample"])
 
+        first = self.inventory("--limit", "1")
+        self.assertEqual(first["total"], 2)
+        for key in ("staged", "unstaged", "renamed_from"):
+            self.assertEqual(first[key], data[key])
+        self.assertEqual(first["overlap"], [" new name"])
+        second = self.inventory("--cursor", first["next_cursor"])
+        self.assertEqual(second["overlap"], ["sample"])
+        self.assertEqual(second["untracked"], ["sample"])
+
     def test_clean_worktree_does_not_refresh_index(self) -> None:
         path = self.baseline()
         earlier = path.stat().st_mtime - 60
@@ -113,6 +171,11 @@ class InventoryTests(unittest.TestCase):
         data = self.inventory()
         self.assertEqual(data["conflicts"], {"sample": "UU"})
         self.assertEqual(data["operations"], ["merge"])
+        (self.root / "aaa").touch()
+        page = self.inventory("--limit", "1")
+        self.assertEqual(page["conflicts"], {})
+        self.assertEqual(page["counts"]["conflicts"], 1)
+        self.assertEqual(page["operations"], ["merge"])
         path.write_bytes(b"main\n")
         self.git("add", "sample")
         data = self.inventory()
