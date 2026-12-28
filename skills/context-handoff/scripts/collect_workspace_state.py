@@ -1,5 +1,6 @@
 """Print a bounded Git snapshot for the current working tree as JSON."""
 
+import argparse
 import json
 import os
 import subprocess
@@ -62,4 +63,10 @@ def collect() -> dict[str, object]:
 
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(
+        description=__doc__,
+        epilog=f"Run from the project root. Lists up to {PATH_LIMIT} paths per group "
+               "and counts omitted entries. Missing Git or repository access yields "
+               "state 'unavailable' in the JSON output.",
+    ).parse_args()
     print(json.dumps({"captured_at": datetime.now(timezone.utc).isoformat(), **collect()}))

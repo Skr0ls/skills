@@ -37,8 +37,12 @@ def save(topic: str, text: str) -> Path:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("topic")
+    parser = argparse.ArgumentParser(
+        description=__doc__,
+        epilog="Run from the project root. Creates a new .ai/handoffs/<topic>.md "
+               "with a numeric suffix if needed. Example: save_handoff.py api-review < brief.md",
+    )
+    parser.add_argument("topic", help="kebab-case filename stem, up to 64 characters")
     args = parser.parse_args()
     try:
         path = save(args.topic, sys.stdin.buffer.read().decode("utf-8"))

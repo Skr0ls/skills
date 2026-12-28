@@ -75,10 +75,26 @@ class HandoffTests(unittest.TestCase):
         self.env["PATH"] = ""
         self.assertEqual(self.snapshot()["state"], "unavailable")
 
+    def test_help_and_unknown_flags_skip_collection(self) -> None:
+        for flag, code in [("--help", 0), ("--unknown", 2)]:
+            with self.subTest(flag=flag):
+                result = subprocess.run(
+                    [sys.executable, SCRIPTS / "collect_workspace_state.py", flag],
+                    cwd=self.root, capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, code)
+                self.assertNotIn("captured_at", result.stdout)
+                if code == 0:
+                    self.assertIn("omitted", result.stdout)
+
     def test_git_timeout_prints_unavailable_snapshot(self) -> None:
         output = io.StringIO()
         timeout = subprocess.TimeoutExpired("git status", 15)
-        with patch("subprocess.run", side_effect=timeout), redirect_stdout(output):
+        with (
+            patch.object(sys, "argv", ["collect_workspace_state.py"]),
+            patch("subprocess.run", side_effect=timeout),
+            redirect_stdout(output),
+        ):
             runpy.run_path(str(SCRIPTS / "collect_workspace_state.py"), run_name="__main__")
 
         result = json.loads(output.getvalue())
