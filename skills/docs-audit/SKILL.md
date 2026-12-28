@@ -12,8 +12,10 @@ Report recommendations in chat. Leave files, Git, environments, and services unc
 ## Follow the reader
 
 1. Establish the audience, task, version, and environment. Follow the requested scope across entry points, guides, runbooks, diagrams, and references. For broad requests prioritize consequential procedures and disclose sampling.
-2. Walk the steps in order. Check that the artifacts, permissions, and state left by one page meet the next page's prerequisites. Resolve relevant links and verify what the destination actually promises.
+2. Walk the steps in order. Compare what the reader has at each source line with what the linked page requires. When different branches lead to the same page, check its prerequisites separately for each branch. Wording differences alone need no correction.
 3. Compare claims under the same conditions. Separate current promises from historical decisions, migration notes, future plans, and different deployment modes. Verify against the applicable contract and implementation or release artifact. If the code violates an agreed guarantee, flag the defect separately and preserve correct guidance.
+
+For Markdown navigation, prefer a safe project checker that covers the target. Otherwise run the bundled [offline check](scripts/check_links.py) from the checkout root with Python 3.10+ using `python3 -IBS <skill-dir>/scripts/check_links.py -- docs/start.md docs/next.md`. Pass the pages in scope together. Trace `transitions` between supplied pages even when `review` is empty. Verify candidates against the published layout, generated routes and version. Check `fragment_lines` in the intended renderer. Inspect unsupported syntax or unavailable checks manually. Never install tools or fetch URLs for this check.
 
 ## Test whether the text earns its place
 

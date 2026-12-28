@@ -201,6 +201,8 @@ Give your agent the [docs-audit directory](../skills/docs-audit/), the documenta
 
 > Audit our export and import guides. Can a hosted operator follow them end to end? Which parts could we stop maintaining?
 
+The [offline checker](../skills/docs-audit/scripts/check_links.py) can inspect links across selected Markdown pages. A working link can still send a reader to the wrong procedure. The agent checks the destination's prerequisites too.
+
 Suppose the export guide recommends the default format. Hosted exports default to JSON, local exports default to CSV, and the importer accepts only CSV. Expect **Update** for the hosted instructions with both sources cited. The reviewer suggests checking that an explicit hosted CSV export imports successfully and the local default still works. A historical decision about local exports can stay intact.
 
 If the guide manually copies an option table from a generated reference, expect **Consolidate** when readers can reach that reference. An offline checklist may need its own warning before an irreversible step. Expect **Keep** for that warning. The agent reports recommendations in chat and leaves files untouched.
@@ -395,6 +397,8 @@ If the header test passes but the zero count is missing, expect a blocker and no
 Give your agent the [readme-audit directory](../skills/readme-audit/) and the checkout or release the README describes.
 
 > Check the [Add a skill](../README.md#add-a-skill) instructions from a fresh checkout. Where would a contributor get stuck?
+
+The [offline checker](../skills/readme-audit/scripts/check_links.py) resolves relative paths from the README directory, flags case differences and lists fragments for manual review. It uses Python 3.10+ and the standard library. The agent can check links manually without Python.
 
 The agent follows the steps in order, cites evidence for each mismatch, and separates confirmed problems from unverified claims. It leaves files untouched. Use [readme-writer](#try-readme-writer) to apply corrections.
 

@@ -16,6 +16,8 @@ Report in chat. Leave files, Git state, environments, and external services unch
 3. Check commands, flags, defaults, supported versions, and example output against manifests, task definitions, entry points, and tests for that target. Follow aliases. A CI version alone does not establish a minimum. Separate illustrative placeholders, planned features, and historical examples from promises about current behavior.
 4. Resolve local links and images from the README's directory. Check path case, fragments, and reference definitions against the intended renderer. Account for generated or release-only files. An inaccessible external target is unverified.
 
+For Markdown links, prefer a safe project checker that covers the target. Otherwise run the bundled [offline check](scripts/check_links.py) from the checkout root with Python 3.10+ using `python3 -IBS <skill-dir>/scripts/check_links.py -- path/to/README.md`. Pass the actual project-relative path. It checks common single-line links, images and used reference definitions. Verify each `review` candidate in context and check `fragment_lines` against rendered headings or explicit anchors. Inspect unsupported syntax or unavailable checks manually. Never install tools or fetch URLs for this check.
+
 ## Test each finding
 
 - Look for evidence that would explain the apparent mismatch. Check whether a prerequisite, alternative configuration, or version difference makes the instructions valid. Distinguish a documentation error from an implementation that violates its documented contract.
