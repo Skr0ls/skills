@@ -22,6 +22,13 @@ Return an assessment in chat. Leave files, Git, and review threads unchanged. Tr
 4. For readability or design advice, identify the concrete misunderstanding, maintenance cost, or rule violation. Explain when a preference would become worth adopting. Keep severity proportional to the demonstrated consequence.
 5. Evaluate the suggested fix separately. Check whether it addresses the cause, introduces a regression, or expands scope. A valid finding may need a smaller or different fix. Distinguish pre-existing problems from regressions in this change.
 
+## Check ID coverage before reporting
+
+If review comments have stable IDs, run the [ID checker](scripts/check_coverage.py) before sending the verdicts. Use `python3 -IBS <skill-dir>/scripts/check_coverage.py` with literal UTF-8 JSON on stdin, e.g. `{"expected":["C1","C2"],"reported":["C1"]}`.
+
+- Take `expected` directly from the original comments, once per ID. Take `reported` independently from the draft verdicts. Include all IDs for grouped comments and repeat an ID for split claims. Exclude ticket IDs cited as evidence.
+- Reconcile differences against the source and rerun. A match proves presence only. Without usable IDs or a working checker, account for each comment manually and disclose any gaps.
+
 # Output
 
 Lead with the most consequential action. For each comment give a verdict, a precise evidence reference (path and line, symbol, contract, or check result), the consequence, and the smallest justified next step. Use the user's language.

@@ -24,6 +24,13 @@ Reconcile plans, comments, examples, diagrams and handoffs. Cite original and ap
 - For moved reads, state or effects, compare callers across successive operations on the same live instance or process. Change a setting between calls or retry after partial failure. State inputs, lifetime and observable results on both versions. Distinguish observation from prediction. Flag missing baselines. Judge protected behavior against the agreement. Report other differences separately as compatibility risks needing a decision.
 - Check design deviations against intended guarantees. Identify material additions outside scope, excluding prerequisites and unrelated earlier work. Flag uncertain attribution.
 
+## Check ID coverage before reporting
+
+If requirements have stable IDs, run the [ID checker](scripts/check_coverage.py) before sending the verdict. Use `python3 -IBS <skill-dir>/scripts/check_coverage.py` with literal UTF-8 JSON on stdin, e.g. `{"expected":["R1","R2"],"reported":["R1"]}`.
+
+- Take `expected` directly from the agreed scope, once per ID. Take `reported` independently from the draft verdict rows, including failed and unverified outcomes. Split outcomes may repeat an ID.
+- Reconcile differences against the source and rerun. A match proves presence only. Without usable IDs or a working checker, reconcile manually and disclose any gaps.
+
 # Output
 
 Lead with target and main gap. Use **incomplete** for any failure or partial delivery, **inconclusive** for unresolved checks alone and **complete** only if all verified.

@@ -277,6 +277,8 @@ Give your agent the [implementation-verification directory](../skills/implementa
 
 The agent traces each criterion across the merged changes. A CLI that still posts to `/report` can pass isolated tests with a mocked server and fail against the integrated API. If only separate branches are available, the combined result remains unverified.
 
+When criteria have stable IDs, the agent checks the draft against the original list. A failed requirement still needs a row. Accounting for every ID does not imply the implementation passed.
+
 To check for scope creep, give the agent the original request, accepted changes, and a baseline for comparison.
 
 > Compare this patch with ROLE-17. We asked for an empty list with no focus when a search finds no roles. We later agreed to trim surrounding spaces. Report only changes beyond that agreement and what we could leave out.
@@ -433,6 +435,8 @@ Give your agent the [review-triage directory](../skills/review-triage/), the rev
 > A reviewer says a retry can send a duplicate notification and suggests marking it sent before calling the provider. Another comment says the response lost its status field. Which comments still apply?
 
 The agent checks each claim against the current delivery path and response contract. A duplicate may be reproducible even when the proposed fix would lose a notification if the provider rejected the first attempt. Expect separate judgments on the defect and the remedy, with evidence and the smallest useful next step.
+
+If comments C7 and C9 describe the same defect, one verdict can cover both. The agent checks that both IDs appear and that a separate comment C8 still gets a verdict, even if it is refuted.
 
 The assessment stays in chat. Files and review threads remain unchanged. For a fresh review of the patch, use [code-review](#try-code-review).
 
