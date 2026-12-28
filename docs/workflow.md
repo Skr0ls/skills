@@ -409,3 +409,14 @@ Use implementation-verification on the updated diff. Show evidence
 that a failed audit write leaves the old role in place. Report the
 latency measurements separately and flag any missing evidence.
 ```
+
+## Reflect on the session (optional)
+
+When work took a surprising turn, use [retro](examples.md#try-retro) while the decisions and their consequences are still visible.
+
+```text
+Use retro to review how we handled the feedback. Which check helped
+us avoid a regression? What, if anything, should we try next time?
+```
+
+A useful outcome might be to keep checking the reported delay and the proposed remedy separately. The review stays in chat unless you ask to save a local note. For unfinished work that another agent needs to resume, use [context-handoff](examples.md#try-context-handoff).

@@ -165,6 +165,20 @@ Expect a portable brief in chat. It names the source version, decisions, checks,
 
 The helpers use Python 3.10+ and the standard library. The Git snapshot lists up to 30 paths per category and reports omitted counts. Without Git, the agent can still prepare a handoff. The skill leaves Git staging and ignore rules unchanged.
 
+## Try retro
+
+Give the agent the [retro directory](../skills/retro/) and use the current conversation or supply a session record.
+
+> Review how we worked together. We repeated a failing network check twice before switching to the local check in our guide. CI passed later. What should we keep or change?
+
+Expect a short retrospective in chat. The outage explains the first failure. Repeating the same command cost time. Next time, try the documented local check after the first connection failure and see whether it gives feedback without another retry. A smooth session may need no changes.
+
+> Use retro to review this session and save a local note.
+
+The agent removes private details and passes the draft to the helper. It returns the absolute path of a new UTF-8 Markdown note under `.ai/retros/`, for example `.ai/retros/2026-03-20-143000-retro.md`. You can move the file to your own notes. Nothing is uploaded.
+
+Saving requires Python 3.10+ on a POSIX system with directory descriptor support. Run from the Git worktree root. Git must already ignore the destination, for example through `/.ai/retros/` in `.git/info/exclude` or `.gitignore`. The helper checks the exact path, refuses symlinks and existing files, and verifies the write. If it cannot save, the draft stays in chat. The skill never edits ignore rules.
+
 ## Try dead-code-audit
 
 Give your agent the [dead-code-audit directory](../skills/dead-code-audit/) and name a symbol, module, or change to inspect.

@@ -15,8 +15,9 @@
 .env.*
 !.env.example
 
-# Local handoff notes
+# Local session notes
 /.ai/handoffs/
+/.ai/retros/
 
 # Python
 __pycache__/

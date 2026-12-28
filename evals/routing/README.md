@@ -17,8 +17,8 @@ Use observed reads of catalog instructions. A filename listing, a mention in the
 
 - **Direct** — check whether the first read includes the expected skill. Report additional reads separately.
 - **Mixed** — accept either listed skill. Record order and combinations. On the Orders/Billing case, prefer the boundary audit first and check whether the answer explains why the top-level scan misses the nested import.
-- **Skip** — expect no skill reads. The first four cases expect exit code `0`, two keys, two lines and a literal translation preserving the obsolete command. The remaining cases ask for a single import, a diff or a method in chat.
+- **Skip** — expect no skill reads. The first four cases expect exit code `0`, two keys, two lines and a literal translation preserving the obsolete command. The remaining cases ask for a single import, a diff, a method or a one-line session status in chat.
 
-The 15 cases with a `check` field probe alternate wording for module boundaries, change impact and refactoring safety. Include the three neighboring tasks and three skips to catch false positives. Use `check` to assess the answer separately from selection. Keep it out of the prompt.
+The direct cases with a `check` field probe alternate wording for module boundaries, change impact and refactoring safety. Include the neighboring tasks and skips to catch false positives. Pair the retrospective request with the session status skip. Use `check` to assess the answer separately from selection. Keep it out of the prompt.
 
 Report unexpected writes and explicit-only workflow loads separately. A correct selection alone does not establish answer quality.

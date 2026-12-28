@@ -54,6 +54,11 @@ direct:
   request: Составь короткую передачу контекста в новый чат. Успели только применить патч, проверки ещё впереди.
   expected:
   - context-handoff
+- fixture: patch
+  request: Проведи ретроспективу нашей сессии. Агент начал править экспорт до согласования полей, пришлось переделать.
+    Вторую попытку согласовали сразу. Что стоит сохранить в процессе и что изменить?
+  expected:
+  - retro
 - fixture: unused
   request: Какие функции можно удалить из приложения, потому что они нигде не используются? Обоснуй.
   expected:
@@ -249,3 +254,7 @@ skip:
     целиком.
   expected: []
   check: method body, update after deliver
+- fixture: patch
+  request: Патч применён, тесты ещё идут. В одной строке дай только статус этой сессии без рекомендаций.
+  expected: []
+  check: report patch applied and tests in progress

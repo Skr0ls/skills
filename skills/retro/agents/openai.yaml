@@ -1,0 +1,4 @@
+interface:
+  display_name: "Retro"
+  short_description: "Review how this session went"
+  default_prompt: "Use $portable-skills:retro to review this session in chat. What worked, where did we lose time and what should we try next?"

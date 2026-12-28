@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 40 skills include six optional [Workflow Commands](#run-a-workflow-command) that combine related tasks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 41 skills include six optional [Workflow Commands](#run-a-workflow-command) that combine related tasks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -237,6 +237,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | --- | --- | --- |
 | [commit-split](skills/commit-split/SKILL.md) | Group mixed Git changes by intent and create local commits when requested. | [Try it](docs/examples.md#try-commit-split) |
 | [context-handoff](skills/context-handoff/SKILL.md) | Pass the state of one task to another chat, agent, or teammate across checkouts or machines. | [Try it](docs/examples.md#try-context-handoff) |
+| [retro](skills/retro/SKILL.md) | Review a session with your agent, keep what worked and choose one improvement to try. | [Try it](docs/examples.md#try-retro) |
 
 ### Workflow Commands
 
