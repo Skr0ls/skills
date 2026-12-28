@@ -18,7 +18,7 @@ For an independent review, prefer a fresh session when available and authorized,
 1. Establish the baseline, intended change, and guarantees that must survive. Read applicable project instructions, contracts, and relevant tests. Distinguish an explicit convention from a pattern seen in one file.
 2. Follow the change through actual callers to observable effects. Compare success, boundary inputs, and partial failure. Identify which guarantees could break even when the return value stays the same.
 3. For each consequential decision to accept, reject, or recover, try to construct a counterexample. What is the smallest change to a valid case that should change the outcome but still takes the same branch? Trace it through production code to the returned result, error, and persisted effects before judging test coverage.
-4. Check what the tests would catch. Would a relevant regression fail an assertion? Look for mocks that bypass the changed behavior, expectations computed by the same logic, and assertions tied only to implementation details. Run focused checks only when safe and isolated.
+4. Check what the tests would catch. Would a relevant regression fail an assertion? Look for mocks that bypass the changed behavior, expectations computed by the same logic, and assertions tied only to implementation details. When reviewing tests with fakes, mocks, or recorded events, distinguish attempted operations from successful outcomes. Check whether an extra, missing, or reordered interaction could leave all assertions green while violating the contract. Run focused checks only when safe and isolated.
 
 ## Follow risks raised by the change
 
