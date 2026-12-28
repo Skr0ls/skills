@@ -9,7 +9,7 @@ description: >-
 
 Review only. Leave the project, Git state, and external services untouched. Honor the requested scope and focus. For local changes, include staged, unstaged, and relevant untracked files. If the target is unclear, ask which change to review.
 
-Measure the exact change during every full review as described under **Assess review effort**, even when the diff looks small. Keep the numbers internal unless you recommend splitting the PR.
+Measure the exact change in every full review, however small (see **Assess review effort**). Keep counts internal unless recommending a split.
 
 For an independent review, prefer a fresh session when available and authorized, especially if you wrote the change. Pass the original request, constraints, baseline, and access to the actual changes and tests. Leave out the implementation conversation and the author's verdict. Check the evidence yourself. If you share the author's context, disclose that limit when independence matters. Do not delegate again as the assigned reviewer.
 
@@ -22,7 +22,7 @@ For an independent review, prefer a fresh session when available and authorized,
 
 ## Follow risks raised by the change
 
-Select relevant checks from the diff. Follow each independent risk even after finding a blocker. Skip categories with no concrete connection to the change.
+Check every independent risk the diff raises, even after finding a blocker.
 
 - **Shared state and external calls** — Trace competing writes, timeouts, cancellation, and retries after partial success. Check for duplicate effects, lost updates, and failures that operators can no longer diagnose.
 - **Error handling** — When code translates, suppresses, or retries a failure, identify what proves its cause and which operation or object failed. Trace the same error with a different cause or missing details. Check whether recovery can hide the original failure or repeat an effect.
@@ -34,7 +34,7 @@ Try to disprove each concern. Find a reachable input or sequence, check upstream
 
 ## Assess review effort
 
-For a full change review, state the main question a human must verify. Check whether each responsibility belongs to it.
+For full reviews, check whether every change fits one question a human can verify.
 
 Use the review platform's counts or a successful tool summary. When permitted, run Git at the repository root or outside any checkout for a standalone patch.
 
@@ -56,15 +56,15 @@ Before reporting findings or declaring a change clean, read each changed routine
 - Silently name the steps in order. Where the purpose changes, check whether the code shows the boundary. If independent steps form one uninterrupted block, report one representative transition under **Maintainability**. Name the two steps and the exact statement before which a blank line would help. Keep a guard and its action, or a value and its immediate use, together.
 - Read a decision aloud in domain terms. If you have to undo several negations or trace branches backwards, show the rule a reader could misinterpret and a simpler equivalent expression or guard. Check the boundary cases before suggesting a rewrite.
 - Predict the effects of a call from its name, then check its body. If a reader could mistake a state change for a lookup, identify the hidden effect and suggest a name that makes it visible.
-- Respect project conventions. Skip mechanical formatter advice and personal preferences. Group repeated issues with a representative location. Do not invent a finding to fill a section.
+- Follow project conventions. Skip mechanical formatter advice and personal preferences. Cite one example per repeated issue. Never invent findings.
 
 # Output
 
-Lead with the most consequential finding. Cite the changed file and line or symbol. Keep the report concise and omit empty sections.
+Lead with the most consequential finding. Cite the changed file and line or symbol. Be concise and omit empty sections.
 
 - **Defects** — Order by impact. Give the trigger, observed or predicted consequence, and a minimal correction or regression check.
-- **Maintainability** — Keep design, test, and readability suggestions separate from defects. Include concrete reading difficulties even when behavior is correct. Cite the location, what a reader could miss, and the smallest behavior-preserving edit.
-- **Review effort** — Report the review question and any useful guidance on cohesion or reading order. Include measured file and line counts with their source only when recommending a concrete split. Otherwise omit size, its source, and measurement caveats.
+- **Maintainability** — Separate design, test and readability suggestions from defects. Report reading difficulties such as logical steps running together even in correct code. Cite the location, what a reader could miss and the smallest behavior-preserving edit.
+- **Review effort** — State the review question and any useful reading order or cohesion advice. Omit counts, sources and measurement caveats unless proposing a concrete split. For a split, include measured file and line counts with their source.
 - **Open questions** — Include only missing facts that could change the verdict and how to resolve them.
 
 If nothing material surfaced, say so. State what was checked and any important limits. Never imply that unrun tests passed.
