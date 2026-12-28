@@ -425,6 +425,8 @@ Use the local [skill-overlap](.agents/skills/skill-overlap/SKILL.md) to check wh
 
 The [skill routing suite](evals/routing/README.md) checks automatic selection across the catalog, including ambiguous requests and cases where no skill should load.
 
+The [retro regression suite](evals/retro/README.md) checks whether a retrospective explains avoidable rework, preserves uncertainty and leaves a clean session alone. It includes labeled examples for calibrating a judge and prepares blind comparisons in two orders.
+
 The [code review regression suite](evals/code-review/README.md) covers conflict recovery, observable side effects, compatibility, concurrent edits and readability. It includes paired controls, a routing check and examples for calibrating a judge. Unit tests check the fixtures and scoring logic offline. Agent trials run separately.
 
 The [documentation audit regression pair](evals/docs-audit/README.md) checks whether an agent catches a missing prerequisite across two guides even when every link works.
