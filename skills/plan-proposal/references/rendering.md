@@ -1,0 +1,15 @@
+# Render an interactive plan
+
+Run from the skill directory or use an absolute script path. Pick the command for the delivery mode selected in the plan. Pipe the complete JSON object to that command.
+
+```text
+python3 scripts/render_plan.py --fragment
+python3 scripts/render_plan.py --open
+python3 scripts/render_plan.py /path/to/new/round.html
+```
+
+Use unique positive question IDs. The proposal is A and one to three alternatives become B through D. Translate all visible text, including the labels.
+
+```json
+{"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
+```

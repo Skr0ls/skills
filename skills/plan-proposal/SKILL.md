@@ -35,19 +35,7 @@ Use the user's language and requested format. Chat-only means text without files
 
 ### Render an interactive plan
 
-Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) using Python 3.10+ and the bundled [template](assets/plan.html). Keep secrets and raw project data out of the presentation. Choose one command per round.
-
-```text
-python3 scripts/render_plan.py --fragment
-python3 scripts/render_plan.py --open
-python3 scripts/render_plan.py /path/to/new/round.html
-```
-
-Run from the skill directory or use an absolute script path. Translate labels too. The renderer assigns codes in order and adds a custom answer field per question.
-
-```json
-{"title":"Import retries","labels":{"recommended":"Recommended","custom":"My own answer","copy":"Copy reply"},"items":[{"id":2,"question":"How should the server recognize a retry?","proposal":"Reuse the submission ID.","why":"Users can repeat an import intentionally, but clients must retain the ID.","alternatives":["Deduplicate by file hash if identical submissions must always collapse."]}]}
-```
+For interactive HTML, read the [commands and JSON example](references/rendering.md). Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) with its [template](assets/plan.html) using Python 3.10+. Keep secrets and raw project data out. Choose one command per round. Translate labels too. The renderer assigns codes in option order and adds a custom answer field per question.
 
 Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
 
