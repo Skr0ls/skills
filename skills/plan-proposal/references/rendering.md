@@ -5,8 +5,11 @@ Run from the skill directory or use an absolute script path. Pick the command fo
 ```text
 python3 scripts/render_plan.py --fragment
 python3 scripts/render_plan.py --open
+python3 scripts/render_plan.py --headless
 python3 scripts/render_plan.py /path/to/new/round.html
 ```
+
+For headless delivery, omit the output path and return the absolute path from stdout. Use the last command only for an explicit saved copy or attachment.
 
 Use unique positive question IDs. The proposal is A and one to three alternatives become B through D. Translate all visible text, including the labels.
 

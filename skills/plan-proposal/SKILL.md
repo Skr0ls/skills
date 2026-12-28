@@ -16,36 +16,36 @@ Keep the project unchanged. Only create a private presentation outside the proje
 
 ## Illustrate a decision
 
-Use Mermaid when it clarifies a choice, even in text plans. Use sequences for timing, flowcharts for routing, state diagrams for transitions or ER diagrams for ownership.
+When a diagram clarifies a choice, use sequences for timing, flowcharts for routing, state diagrams for transitions or ER diagrams for ownership. Explain each outcome in words so the choice stands on its own.
 
 Show **every viable option** on the same concrete input. Prefer one shared diagram with a common prefix and labeled branches (e.g. `alt 1A`, `else 1B`). Show the observable result of each branch. If that gets crowded, give each code its own small diagram with matching actors and order. Label any current behavior or hypothetical failure separately. Check the arrows and captions against the choices and update them together after a correction.
 
-For chat, put the Mermaid fence(s) beside the question, or give one plain arrow trace per code if diagrams cannot display. Never upload project data to a rendering service.
+Use short text steps for simple sequences. Use inline Mermaid only if the chat can display it clearly or the user requests it. For complex comparisons in a local terminal, prefer a browser plan. For races, cancellation or late replies where order matters, prefer step-by-step playback. Read the [HTML illustration formats](references/illustrations.md). Never upload project data to a rendering service.
 
-For HTML diagrams or animation, read the [illustration formats](references/illustrations.md). Only animate on explicit request. Interactive cards alone do not request animation.
+If a diagram is unreadable, restate the same choices and codes in chat, one short text trace per branch. Avoid repeating the failed format in the summary.
 
 ## Present the round
 
-Use the user's language and requested format. Chat-only means text without files or browser launch. Otherwise choose the first supported format.
+Use the user's language and requested format. Keep simple questions in chat unless the user wants a page. Chat-only means no files or browser launch. Otherwise choose the first supported mode. Keep each question, short coded options, recommendation and trade-off in chat with one reply hint.
 
-1. **Inline first.** If the chat can run the plan's JavaScript, use `--fragment` without a path. Embed the HTML from stdout once. Skip browser launch and reopen instructions.
-2. **Local browser.** If inline interaction is unavailable (including static previews), use `--open` without a path on the user's desktop when permitted. The renderer manages the temporary page. Never launch a browser separately.
-3. **File only.** Omit both flags for a requested file or a host-provided attachment. In remote, headless or uncertain environments, never use `--open`. Only share a file the user can access.
-4. **Text.** If rendering or delivery is unavailable, show each question with the same full codes as the page (e.g. `2A` recommended, `2B` alternative). Mark the recommendation explicitly. Invite custom answers by question number.
+1. **Inline.** If the chat can run the plan's JavaScript, embed stdout from `--fragment` once. Skip browser launch and reopen instructions. Never use a fragment in a terminal.
+2. **Local.** On a desktop with permission to open a browser, use `--open` without a path. Never launch a browser separately.
+3. **Headless.** On SSH, a headless host or when desktop access is uncertain, use `--headless` for a standalone HTML page. Return the printed absolute path as plain text. Skip browser launches, link schemes and transfer instructions.
+
+If rendering fails, keep the same full codes in text (e.g. `2A` recommended, `2B` alternative). Invite custom answers by question number.
 
 ### Render an interactive plan
 
 For interactive HTML, read the [commands and JSON example](references/rendering.md). Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) with its [template](assets/plan.html) using Python 3.10+. Keep secrets and raw project data out. Choose one command per round. Translate labels too. The renderer assigns codes in option order and adds a custom answer field per question.
 
-Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page. If rendering fails, switch to text.
+Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page.
 
-Use an explicit new path only for a requested copy or host attachment. Each successful render removes unchanged managed pages older than seven days. Cleanup skips explicit paths, edited or replaced pages, and legacy pages without a verifiable file identity. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
+For a requested copy or attachment, use a new path without delivery flags. Each successful render removes unchanged managed pages older than seven days. Cleanup skips explicit paths, edited or replaced pages, and legacy pages without a verifiable file identity. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
 
-### Deliver a standalone page
+### Local browser only
 
 - For a local page, show one command the user can run to reopen it. Quote the printed path without a `sandbox:` prefix or anchor. Use `open` on macOS, `xdg-open` on Linux, or `Invoke-Item -LiteralPath` in Windows PowerShell.
 - Check stderr even on success. If the renderer reports `Plan saved, but the browser could not be opened.`, keep the page, give the choices in text and do not retry. If execution was denied before saving, give only the text choices.
-- For a delivered page, give the numbered questions and one reply hint. Link individual anchors such as `#p2` only when the host supports them. Leave the options inside the page.
 
 ## Agree on a plan
 

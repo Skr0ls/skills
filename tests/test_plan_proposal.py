@@ -203,6 +203,17 @@ class PlanProposalTests(unittest.TestCase):
         self.assertIn("Removed 0", self.run_cli(None, "--clean")[0])
         self.assertEqual(list(self.temp.iterdir()), [])
 
+    def test_headless_creates_separate_managed_pages_without_launching(self) -> None:
+        with patch("webbrowser.get") as browser:
+            pages = {Path(self.run_cli(None, "--headless")[0]) for _ in range(2)}
+            self.assertEqual(len(pages), 2)
+            for path in pages:
+                self.assertTrue(path.is_absolute())
+                self.assertIn("</html>", path.read_text(encoding="utf-8"))
+            self.assertIn("Removed 2", self.run_cli(None, "--clean")[0])
+            self.assertFalse(any(path.exists() for path in pages))
+            browser.assert_not_called()
+
     def test_expiry_and_manual_cleanup_only_remove_managed_pages(self) -> None:
         with patch("webbrowser.get") as browser:
             old = Path(self.run_cli(None, "--open")[0])
@@ -304,7 +315,8 @@ class PlanProposalTests(unittest.TestCase):
     def test_browser_requires_explicit_open_and_a_standalone_html_target(self) -> None:
         with tempfile.TemporaryDirectory() as directory, patch("webbrowser.get") as browser:
             target = Path(directory) / "plan.html"
-            for flags in [("--fragment", "--open"), ("--op",), ("--clean",), ("--clean", "--open")]:
+            for flags in [("--fragment", "--open"), ("--op",), ("--clean",), ("--clean", "--open"),
+                          ("--headless",), ("--open", "--headless")]:
                 with self.assertRaises(SystemExit):
                     self.run_cli(target, *flags)
             self.assertFalse(target.exists())
