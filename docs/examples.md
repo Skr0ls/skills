@@ -135,6 +135,8 @@ Give your agent access to the [commit-split directory](../skills/commit-split/) 
 
 The agent groups edits by purpose and suggests PR boundaries when groups can ship independently. Several commits may belong in one PR. The plan leaves Git untouched.
 
+The [inventory helper](../skills/commit-split/scripts/inventory.py) lists staged, unstaged and untracked paths without a cutoff. It highlights overlaps, rename sources, conflicts and operations in progress. The agent still checks both diffs for content. Without Python 3.10+, it uses Git directly.
+
 To create local commits, say which changes to include or leave alone.
 
 > Split the changes into logical commits and commit them. Keep each fix with its tests. Leave my staged notes untouched.

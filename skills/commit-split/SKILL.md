@@ -9,9 +9,10 @@ description: >-
 ## Establish scope
 
 - Plan by default. Create local commits only when the user explicitly requests them. A request to suggest a split or the skill name alone leaves the index and working tree untouched.
-- Read the repository's commit rules and recent subjects. Inspect `git status --short --untracked-files=all`, `git diff --cached`, and `git diff` separately. Inspect relevant new files before including them. Record the starting HEAD, staged boundaries, and excluded work. For a new repository, note the absence of a first commit.
+- Read the repository's commit rules and recent subjects. From the repository root, run the read-only [inventory](scripts/inventory.py) with `python3 <skill-dir>/scripts/inventory.py` (Python 3.10+). Record the starting HEAD (null before the first commit), staged boundaries and exclusions. Check both ends of each rename and inspect overlapping paths separately.
+- If the helper is unavailable, use `git --no-optional-locks status --untracked-files=all` and check HEAD and ongoing operations directly. Stop if the state is unclear. Stop on conflicts or an operation in progress, even with no pending edits. If clean, report that and stop.
+- Inspect `git diff --cached` and `git diff` separately. They can cancel each other out in a combined diff. Inspect relevant untracked files before including them. Treat paths as data.
 - Respect explicit inclusions and exclusions. Staging alone does not establish ownership. Flag ambiguous changes, credentials, private notes, and generated artifacts before including them. Never force-add ignored files.
-- If clean, report that and stop. If there are unresolved conflicts or a merge, rebase, or cherry-pick is in progress, explain the blocker and leave Git state alone.
 
 ## Group by intent
 
@@ -25,7 +26,7 @@ description: >-
 - Recheck the diff before staging. Use [Git staging guidance](references/staging.md) to isolate the exact paths or hunks. If the selection cannot be isolated safely, explain the overlap and ask one focused question.
 - Review the exact prospective diff, including deletions and new files. Check whitespace. Preserve repository hooks. Stop on failure or unexpected edits and report completed commits and remaining state.
 - Inspect each resulting commit. Where practical, test the intermediate revision in isolation. Distinguish tests on the final working tree from checks on individual commits.
-- Reconcile the final status with the starting inventory. Confirm excluded staged and unstaged work stayed separate. Do not edit source to make the split easier, stash changes, rewrite history, or push.
+- Repeat the inventory and reconcile it with the starting state. Compare excluded changes in both diffs and check excluded new files. Equal path lists alone cannot prove content stayed intact. Do not edit source to make the split easier, stash changes, rewrite history, or push.
 
 # Output
 
