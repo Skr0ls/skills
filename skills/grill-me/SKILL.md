@@ -30,13 +30,9 @@ When the question turns on message order or a state transition, default to a sma
 
 ### Optional interactive playback
 
-Only when the user asks for animation or interactive playback, pipe UTF-8 JSON to the bundled [renderer](scripts/render_playback.py) with its [template](assets/playback.html). Use `python3 scripts/render_playback.py --fragment` from the skill directory (Python 3.10+). Embed stdout once if the chat runs JavaScript. For an explicitly requested HTML copy, replace `--fragment` with a new private HTML path outside the project. Otherwise stay in chat. Fall back to Mermaid or arrows if playback is unavailable.
+Only for an explicit animation or playback request, read the [event format and example](references/playback.md). Pipe sanitized or synthetic UTF-8 JSON to the bundled [renderer](scripts/render_playback.py) with its [template](assets/playback.html). Pause at the risky step.
 
-```json
-{"title":"What does cancellation change?","steps":[{"event":"Cancel request 7","from":"Client","to":"Worker","states":{"Latest ID":"7","Active ID":"None"}},{"event":"Result 7 arrives","from":"Worker","to":"Client","states":{"Latest ID":"Shown","Active ID":"Ignored"},"pause":true}]}
-```
-
-Give the state **after** each event, with the same named columns throughout. Use one column for a single failure trace. Include both endpoints or neither. Set `pause` at the risky step. Translate the title, steps and optional `labels` (`previous`, `play`, `pause`, `next`, `step`, `speed`). Keep inputs synthetic or sanitized. Ask the same single question in chat and wait.
+From the skill directory, run `python3 scripts/render_playback.py --fragment` (Python 3.10+). Embed stdout once if chat runs JavaScript. Only for a requested HTML copy, replace `--fragment` with a new private HTML path outside the project. Otherwise stay in chat. Fall back to Mermaid or arrows if playback is unavailable. Ask the same single question in chat and wait.
 
 ## Finish
 
