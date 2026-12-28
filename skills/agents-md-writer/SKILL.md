@@ -16,9 +16,9 @@ Read the target AGENTS.md and relevant parent and nested instructions. Use the r
 
 ## Initialize
 
-Inspect setup docs, task definitions and entry points. Give verified facts even without rules, e.g. "`check` validates the schema". Reserve imperatives for agreed rules in a separate section. Skip empty sections, generic advice and directory inventories. Without useful facts or rules, ask what agents need before creating a file.
+Inspect setup docs, tasks and entry points. Give verified facts even without rules, e.g. "`check` validates the schema". Reserve imperatives for agreed rules in a separate section. Skip boilerplate, empty sections and directory inventories. With neither useful facts nor rules, ask what agents need before creating a file.
 
-Preserve existing files and fill only material gaps. Offer project-specific policy trade-offs in chat. Wait for acceptance before adding them.
+Fill only material gaps in existing files. Propose policy trade-offs in chat and wait for acceptance.
 
 ## Patch
 
@@ -67,6 +67,6 @@ Only on explicit request, give an independent reviewer the task, relevant instru
 
 For a draft or unclear write intent, show the proposed Markdown and paths in chat. For edits, use the project's language and style. Change only the target AGENTS.md and any guide explicitly authorized for extraction or updates. Inspect the diff or read back each new file.
 
-For each command, check whether a fresh checkout explains where to run it and how to prepare its environment. In new guidance, include the working directory and prefer a link to the exact setup section. If none exists, give verified prerequisites and activation steps once.
+Verify each command's setup and working directory for a fresh checkout. In new guidance, state where to run it and link the exact setup section. If absent, give verified prerequisites and activation steps once.
 
-Before finishing, trace each new directive to the user's words or selected policy. Remove unsupported directives or recast them as descriptive facts. Walk through an applicable case and a nearby exception for each changed rule. Report the path, effective changes, and unresolved gaps. Leave tooling and implementation unchanged.
+Trace new directives to user instructions or selected policy. Remove unsupported ones or restate verified facts. Check a matching case and nearby exception per changed rule. Report the path, effective changes and gaps. Leave tools and implementation unchanged.
