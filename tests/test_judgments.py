@@ -35,6 +35,32 @@ class JudgmentTests(unittest.TestCase):
             return result.stderr
         return result.stdout
 
+    def test_schema_keeps_blind_order_and_single_criterion_nesting(self) -> None:
+        layout = {"r2": ["benefit"], "r1": ["blame", "benefit"]}
+        self.write("layout", layout)
+        schema = json.loads(self.cli("--schema", "layout"))
+        nodes = [(schema, list(layout))]
+        nodes.extend((schema["properties"][k], v) for k, v in layout.items())
+        for node, ids in nodes:
+            self.assertEqual(node["type"], "object")
+            self.assertEqual(node["required"], ids)
+            self.assertEqual(list(node["properties"]), ids)
+            self.assertIs(node["additionalProperties"], False)
+        for row in schema["properties"].values():
+            for value in row["properties"].values():
+                self.assertEqual(value, {"type": ["string", "null"]})
+
+    def test_schema_rejects_private_keys_invalid_ids_and_mixed_modes(self) -> None:
+        self.cli("--schema", "key", code=2)
+        for invalid in ({}, {" ": ["x"]}, {"a": []}, {"a": ["x", "x"]}, {"a": [""]}, {"a": [{}]}):
+            self.write("layout", invalid)
+            self.cli("--schema", "layout", code=2)
+        (self.root / "layout").write_text('{"a":["x"],"a":["y"]}', encoding="utf-8")
+        self.assertIn("duplicate", self.cli("--schema", "layout", code=2))
+        self.write("layout", {"a": ["x"]})
+        self.cli("--schema", "layout", "first", code=2)
+        self.cli("--schema", "--calibrate", "layout", code=2)
+
     def test_compares_presence_by_id_in_any_order(self) -> None:
         self.write("second", {"b": {"blame": None}, "a": {"benefit": "The check caught a typo."}})
         report = json.loads(self.cli("key", "first", "second"))

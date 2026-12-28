@@ -32,6 +32,26 @@ Use a private key with the exact texts and expected **presence** of each claim. 
 }
 ```
 
+### Constrain the response shape
+
+For each calibration or scoring pass, derive a layout from the **blind prompt** in presentation order. Include only opaque answer IDs and their criterion IDs. Keep the private key outside the judge workspace. For example, a reversed pass could use this `layout.json`:
+
+```json
+{"r2": ["benefit", "blame"], "r1": ["benefit", "blame"]}
+```
+
+From the skill directory, generate the schema on the coordinator side. Use a fresh private `$work` per pass with an empty `judge` subdirectory. For example, add the schema to an isolated Codex CLI run:
+
+```sh
+python3 -IBS scripts/check_judgments.py --schema "$work/layout.json" > "$work/schema.json" &&
+  codex exec --cd "$work/judge" --skip-git-repo-check --ephemeral --sandbox read-only \
+    --output-schema "$work/schema.json" -o "$work/pass.json" - < "$work/prompt.txt"
+```
+
+Capture the final JSON separately from the trace. Require a nested object even for one criterion. If the client lacks schema support, record that and use the same prompt and checks. Report failed attempts before retrying. The schema constrains structure only. It cannot verify a quotation or its meaning.
+
+### Check the evidence
+
 One pass file could contain:
 
 ```json

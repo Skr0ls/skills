@@ -27,6 +27,22 @@ def load(path: Path) -> dict[str, Any]:
         raise ValueError(f"{path}: {error}") from error
 
 
+def closed_object(properties: dict[str, Any]) -> dict[str, Any]:
+    return {"type": "object", "properties": properties, "required": list(properties),
+            "additionalProperties": False}
+
+
+def judgment_schema(layout: dict[str, Any]) -> dict[str, Any]:
+    answers = {}
+    for name, labels in layout.items():
+        if (not name.strip() or not isinstance(labels, list) or not labels
+                or not all(isinstance(label, str) and label.strip() for label in labels)
+                or len(set(labels)) != len(labels)):
+            raise ValueError("expected answer IDs mapped to nonempty lists of unique criterion IDs")
+        answers[name] = closed_object({label: {"type": ["string", "null"]} for label in labels})
+    return closed_object(answers)
+
+
 def exact_keys(data: object, expected: set[str], where: str) -> None:
     if not isinstance(data, dict):
         raise ValueError(f"{where}: expected an object")
@@ -106,20 +122,30 @@ def main() -> None:
         epilog="Exit 0 for agreement or clean calibration, 1 for disagreements or "
                "calibration errors, 2 for invalid data. No model calls or file writes.",
     )
-    parser.add_argument("--calibrate", action="store_true", help="compare one pass with known labels")
-    parser.add_argument("key", type=Path, help="private JSON keyed by answer ID (group, text, expected)")
-    parser.add_argument("passes", type=Path, nargs="+", help="JSON extractions, one file per pass")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--calibrate", action="store_true", help="compare one pass with known labels")
+    mode.add_argument("--schema", action="store_true",
+                      help="emit JSON Schema from a layout mapping blind answer IDs to criterion ID lists")
+    parser.add_argument("source", type=Path, help="private JSON key (group, text, expected) or layout for --schema")
+    parser.add_argument("passes", type=Path, nargs="*", help="JSON extractions, one file per pass")
     args = parser.parse_args()
+    if args.schema and args.passes:
+        parser.error("--schema takes only a layout")
     if args.calibrate and len(args.passes) != 1:
         parser.error("calibrate each pass separately")
-    if not args.calibrate and len(args.passes) < 2:
+    if not args.schema and not args.calibrate and len(args.passes) < 2:
         parser.error("comparison requires at least two passes")
 
     try:
+        source = load(args.source)
+        if args.schema:
+            print(json.dumps(judgment_schema(source)))
+            return
+
         files = [path.stat() for path in args.passes]
         if len({(f.st_dev, f.st_ino) for f in files}) != len(files):
             raise ValueError("repeated pass file")
-        report = check(load(args.key), [load(path) for path in args.passes], args.calibrate)
+        report = check(source, [load(path) for path in args.passes], args.calibrate)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
