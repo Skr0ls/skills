@@ -1,0 +1,132 @@
+"""Check blind extractions against a private answer key and report score bounds."""
+
+import argparse
+import json
+import sys
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+
+def unique(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
+def load(path: Path) -> dict[str, Any]:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+        if not isinstance(data, dict) or not data:
+            raise ValueError("expected a nonempty JSON object")
+        return data
+    except (ValueError, RecursionError) as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+def exact_keys(data: object, expected: set[str], where: str) -> None:
+    if not isinstance(data, dict):
+        raise ValueError(f"{where}: expected an object")
+    if data.keys() != expected:
+        missing = sorted(expected - data.keys())
+        extra = sorted(data.keys() - expected)
+        raise ValueError(f"{where}: missing {missing}, unexpected {extra}")
+
+
+def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool) -> dict[str, Any]:
+    for number, results in enumerate(passes, 1):
+        exact_keys(results, set(key), f"pass {number}")
+
+    groups: dict[str, Counter[str]] = {}
+    totals: Counter[str] = Counter()
+    disputed = []
+    false_accepts = []
+    false_rejects = []
+    excerpts = 0
+
+    for name, item in key.items():
+        exact_keys(item, {"group", "text", "expected"}, name)
+        group, text, expected = item["group"], item["text"], item["expected"]
+        if not all(isinstance(s, str) and s.strip() for s in (name, group, text)):
+            raise ValueError(f"{name!r}: blank or invalid ID, group or answer")
+        if not isinstance(expected, dict) or not expected or any(
+            not label.strip() or not isinstance(value, bool) for label, value in expected.items()
+        ):
+            raise ValueError(f"{name}: expected criterion IDs mapped to booleans")
+
+        for number, results in enumerate(passes, 1):
+            exact_keys(results[name], set(expected), f"pass {number}, {name}")
+
+        counts = groups.setdefault(group, Counter())
+        for label, wanted in expected.items():
+            present = []
+            for number, results in enumerate(passes, 1):
+                quote = results[name][label]
+                if quote is not None:
+                    if not isinstance(quote, str) or not quote.strip() or quote not in text:
+                        raise ValueError(f"pass {number}, {name}/{label}: invalid excerpt")
+                    excerpts += 1
+                present.append(quote is not None)
+
+            totals[label] += 1
+            counts["total"] += 1
+            if len(set(present)) > 1:
+                disputed.append({"answer": name, "criterion": label, "present": present})
+                counts["disputed"] += 1
+            elif present[0] == wanted:
+                counts["passed"] += 1
+            elif calibrate:
+                errors = false_rejects if wanted else false_accepts
+                errors.append({"answer": name, "criterion": label})
+
+    total = sum(totals.values())
+    if calibrate:
+        return {"total": total, "excerpts": excerpts,
+                "false_accepts": false_accepts, "false_rejects": false_rejects}
+
+    affected = Counter(row["criterion"] for row in disputed)
+    return {
+        "total": total, "stable": total - len(disputed), "excerpts": excerpts,
+        "disputed": disputed,
+        "affected": {k: {"disputed": n, "total": totals[k]} for k, n in affected.items()},
+        "groups": {
+            group: {"lower": c["passed"], "upper": c["passed"] + c["disputed"],
+                    "total": c["total"]}
+            for group, c in groups.items()
+        },
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description=__doc__, allow_abbrev=False,
+        epilog="Exit 0 for agreement or clean calibration, 1 for disagreements or "
+               "calibration errors, 2 for invalid data. No model calls or file writes.",
+    )
+    parser.add_argument("--calibrate", action="store_true", help="compare one pass with known labels")
+    parser.add_argument("key", type=Path, help="private JSON keyed by answer ID (group, text, expected)")
+    parser.add_argument("passes", type=Path, nargs="+", help="JSON extractions, one file per pass")
+    args = parser.parse_args()
+    if args.calibrate and len(args.passes) != 1:
+        parser.error("calibrate each pass separately")
+    if not args.calibrate and len(args.passes) < 2:
+        parser.error("comparison requires at least two passes")
+
+    try:
+        files = [path.stat() for path in args.passes]
+        if len({(f.st_dev, f.st_ino) for f in files}) != len(files):
+            raise ValueError("repeated pass file")
+        report = check(load(args.key), [load(path) for path in args.passes], args.calibrate)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))
+
+    print(json.dumps(report, sort_keys=True))
+    if report.get("disputed") or report.get("false_accepts") or report.get("false_rejects"):
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

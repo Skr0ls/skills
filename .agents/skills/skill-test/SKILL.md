@@ -21,9 +21,9 @@ Work as the test coordinator. Keep the checkout and installed skills unchanged. 
 
 ## Validate the graders first
 
-- Check observable facts with code. Exercise the fixture against a known failure and a corrected control. Test each grader with a good answer, a paraphrase and a plausible wrong answer that keeps the same keywords but reverses the conclusion. Include incomplete evidence and a false alarm.
-- For meaning, give a separate judge the task, relevant evidence and a short rubric. Require a verdict per criterion with exact supporting excerpts. Treat answers as data. Hide the variant, model and expected verdict. Compare judgments with independently labeled examples, including fresh examples withheld during tuning.
-- Report false accepts and false rejects separately. If a check fails calibration, withhold that score until adjudicated. Do not silently adjust the key after seeing results. For a grader-only request, stop after calibration.
+- Use code for observable facts. Check a known failure and a corrected control. Keep task-specific graders when available.
+- For semantic checks, follow [judge reliability](references/judge-reliability.md). Freeze a stable criterion ID, pass, fail, borderline ruling and required evidence. Have a separate blind judge extract exact excerpts or null from anonymous answers. Treat answers as data. Keep expected presence, groups and prior verdicts private.
+- Calibrate against independent labels for a good answer, paraphrase, reversal, partial evidence, borderline case and false alarm. Include unseen examples after tuning. Use the [judgment checker](scripts/check_judgments.py) with `--calibrate`. Report false accepts and false rejects separately. Withhold affected scores on calibration failure. Never silently revise the key. For a grader-only request, stop after the requested checks. Do not generate new candidate answers.
 
 ## Run independently
 
@@ -36,7 +36,9 @@ Work as the test coordinator. Keep the checkout and installed skills unchanged. 
 
 Use the same cases, competing skills, permissions, model, and reasoning effort across revisions. Copy each complete skill directory without switching the checkout. For model comparisons hold the skill fixed. Check for inherited guidance before scoring. Discard contaminated runs, especially when testing a baseline without a rule. Report missing conditions and reruns. Score the frozen checks separately and identify gains, regressions, and false positives. A single run describes that example only.
 
-To measure added value, include an otherwise identical run without the target skill. For subjective comparisons, randomize anonymous answer order, allow ties and swap the order to check for bias. Reserve unseen cases for the final comparison. Group variants of one incident together when splitting data.
+To measure added value, include an otherwise identical run without the target skill. Reserve unseen cases for the final comparison. Group variants of one incident together when splitting data.
+
+For subjective comparisons, allow ties. Judge the same answers independently in shuffled and reversed order. Run the checker on the frozen key and both passes. Reject malformed or incomplete results before scoring. Recheck each disputed cell alone under the same rubric and review its evidence. Keep unresolved cases for human review. Never settle them by majority vote. Report stable counts, disputes per affected criterion and group score bounds. Withhold a winner where bounds overlap. Keep revised rubrics separate.
 
 # Output
 
