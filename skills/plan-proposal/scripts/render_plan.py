@@ -2,7 +2,6 @@
 
 import argparse
 import json
-import re
 import runpy
 import subprocess
 import sys
@@ -77,9 +76,8 @@ def render_settled(decisions: object, label: object) -> str:
     for number, decision in enumerate(decisions, 1):
         field = f"settled decision {number}"
         text = required_text(decision, field)
-        another_sentence = re.search(r"[.!?]\s+\S|[。！？]\s*\S", text)
-        if len(text) > 120 or len(text.splitlines()) > 1 or another_sentence:
-            raise ValueError(f"{field} must be one short sentence on one line (max 120 characters)")
+        if len(text) > 120 or len(text.splitlines()) > 1:
+            raise ValueError(f"{field} must fit on one line (max 120 characters)")
         entries.append(f"<li>{escape(text)}</li>")
 
     return (

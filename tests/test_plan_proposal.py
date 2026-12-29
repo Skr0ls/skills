@@ -80,10 +80,10 @@ class PlanProposalTests(unittest.TestCase):
     def test_settled_limits_each_decision_before_escaping(self) -> None:
         plan = {"title": "Plan", "items": [self.item]}
         limit = "A&" * 60
-        page = render(dict(plan, settled=["Use v2.1 for example.org.", limit]), fragment=True)
+        page = render(dict(plan, settled=["Use v2.1 for example.org.", "Start on Jan. 5.", limit]), fragment=True)
         self.assertIn("A&amp;" * 60, page)
 
-        for invalid in (limit + "X", "Keep edits. Save a copy.", "Keep\nedits", "保留。保存。"):
+        for invalid in (limit + "X", "Keep\nedits", "Keep\redits", "Keep\u2028edits"):
             with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "settled decision 2"):
                 render(dict(plan, settled=["Keep edits.", invalid]), fragment=True)
 

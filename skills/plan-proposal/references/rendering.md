@@ -15,7 +15,7 @@ Use unique positive question IDs. The renderer checks only the current page. If 
 
 The optional `settled` list opens on demand above the cards. Include only current decisions relevant to this round. Use one short sentence per entry, at most 120 characters on one line. Name the outcome in words. Keep rationale, checks, alternatives, pending approvals and codes out. Remove reopened or superseded decisions. Omit the list or send `[]` when nothing applies. Only open questions belong in `items`.
 
-If a decision fails validation, rewrite it more briefly, keeping essential conditions. Spell out abbreviations that could look like sentence endings.
+The renderer checks length and line breaks. Keep each decision to one sentence when writing it. Abbreviations are fine.
 
 ```json
 {
