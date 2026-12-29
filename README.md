@@ -32,14 +32,16 @@ claude plugin install portable-skills@skr0ls
 claude plugin details portable-skills@skr0ls
 ```
 
-**[OpenCode 2](https://opencode.ai/docs/plugins/)** (tested with 2.3.0)
+**[OpenCode 2](https://opencode.ai/docs/plugins/)** (tested with 2.6.7)
 
-Run in a terminal. The native plugin registers the bundled skills by their ordinary names and skips IDs already registered by your project or another source. If the first listing is empty, check again after OpenCode finishes loading plugins.
+Run in a terminal. If the first listing is empty, check again after OpenCode finishes loading plugins.
 
 ```sh
 opencode plugin add github:Skr0ls/skills
 opencode plugin list
 ```
+
+OpenCode exposes one skill per ID. The plugin skips IDs already registered by another source. A project skill such as `.opencode/skills/code-review/SKILL.md` can also override the bundled `code-review`. The plugin creates no aliases. Run `opencode api skill.list` in the project and check the `path` for that ID. To use the bundled version, move the conflicting copy outside the skill directories and check the path again. The six `ps-*` commands appear separately in `opencode api command.list`.
 
 **[Kimi Code](https://moonshotai.github.io/kimi-code/en/customization/plugins.html)** (tested with 2.9.1)
 

@@ -42,6 +42,7 @@ test('registers portable skills once and keeps existing definitions', async () =
   skills.set(local.id, local);
   await plugin.setup(ctx);
   expect(skills.get(local.id)).toBe(local);
+  expect([...skills.keys()].sort()).toEqual(ids);
 });
 
 test('exposes workflows as explicit commands in the current session', async () => {
