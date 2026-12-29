@@ -31,15 +31,9 @@ When timing or state matters, trace the events up to the disputed step. Check th
 
 Keep the challenge and any question in chat, including any advice and its downside. Honor the requested format. Use a few short lines for simple sequences. For races, cancellation or late replies where order matters, prefer step-by-step playback paused at the risky step. In a terminal, show Mermaid source only on request.
 
-### Deliver a complex visual
+Chat-only means no files or browser launch. Prefer inline Mermaid when chat renders it clearly. Never send diagrams to an external renderer.
 
-Chat-only means no files or browser launch. Otherwise choose the first supported mode for the visual.
-
-1. **Inline.** Show compact Mermaid when chat renders it clearly. For playback, embed `--fragment` output once only if chat runs JavaScript. Never use a fragment in a terminal.
-2. **Local.** On a desktop with permission to open a browser, use `--open` once. Reuse the printed path with `--update` for this interview. Let the viewer validate the file without reading its HTML into context. If missing or changed, stay in text unless the user requests a fresh page.
-3. **Headless.** On SSH, a headless host or when desktop access is uncertain, use `--headless` for a standalone HTML snapshot. Return the printed absolute path as plain text. Skip browser launches, link schemes and transfer instructions.
-
-Read the [examples and commands](references/playback.md). Check that every playback step has identical `states` keys. Pipe sanitized or synthetic UTF-8 JSON to the [interview viewer](scripts/show_interview.py) for local or headless delivery or the [playback renderer](scripts/render_playback.py) for inline HTML or an explicit copy. Never send diagrams to an external renderer.
+Only for playback or an HTML page, read the [viewer guide](references/playback.md). Use sanitized or synthetic data. Embed playback only in a chat that runs JavaScript. Otherwise, on a desktop with permission, open once and reuse this interview's page. On SSH or when desktop access is uncertain, return a standalone snapshot's printed absolute path as plain text without launching a browser.
 
 If rendering fails or the user cannot read the visual, give short text steps with the same question and any existing codes. Never retry a denied launch.
 
