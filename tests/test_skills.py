@@ -6,10 +6,14 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+with patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
+    from validate_skills import check_skill
+
 SAMPLE = """---
 name: readme-audit
 description: >-
@@ -302,7 +306,8 @@ class SkillToolTests(unittest.TestCase):
                      "scripts/%2e%2e/../../SKILL_TEMPLATE.md"):
             with self.subTest(path=path):
                 self.entry.write_text(SAMPLE + f"\n[run]({path})\n", encoding="utf-8")
-                self.assertIn("SKILL.md", self.validate(False))
+                with self.assertRaisesRegex(ValueError, r"^SKILL\.md:"):
+                    check_skill(self.folder)
 
         self.entry.write_text(SAMPLE + "\nRun `python3 <skill-dir>/scripts/run.py --help`.\n",
                               encoding="utf-8")
@@ -336,7 +341,8 @@ class SkillToolTests(unittest.TestCase):
         original = entry.read_text(encoding="utf-8")
         for flag in ("false", '"true"', "yes"):
             entry.write_text(original.replace("invocation: true", f"invocation: {flag}"), encoding="utf-8")
-            self.assertIn("disable-model-invocation", self.validate(False))
+            with self.subTest(flag=flag), self.assertRaisesRegex(ValueError, "disable-model-invocation"):
+                check_skill(command)
 
         entry.write_text(re.sub(r"(?m)^argument-hint: .*\n", "", original), encoding="utf-8")
         self.assertIn("argument-hint", self.validate(False))
@@ -347,7 +353,8 @@ class SkillToolTests(unittest.TestCase):
         for field in ("short_description", "display_name", "default_prompt"):
             broken = {**ui, "interface": {**ui["interface"], field: " "}}
             path.write_text(yaml.safe_dump(broken), encoding="utf-8")
-            self.assertIn(field, self.validate(False))
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, field):
+                check_skill(command)
 
         ui["policy"]["allow_implicit_invocation"] = True
         path.write_text(yaml.safe_dump(ui), encoding="utf-8")
