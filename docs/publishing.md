@@ -15,11 +15,11 @@ stage=$(mktemp -d) &&
   (cd "$stage/source" && python -B scripts/validate_skills.py && python -B -m unittest discover)
 ```
 
-After the checks pass, inspect `"$stage/source"`. Run the [local marketplace installation](../README.md#installation-options) from that directory in disposable Codex and Claude Code profiles. From a separate project, compare the loaded skills with `"$stage/source/skills"`. Check that `skill-test` and `skill-overlap` stay out of the plugin inventory and that neither cache contains local handoffs, temporary files, or a virtual environment.
+After the checks pass, inspect `"$stage/source"`. Run the [local marketplace installation](../README.md#installation-options) from that directory in disposable Codex and Claude Code profiles. From a separate project, compare the loaded skills with `"$stage/source/skills"`. Check that all maintainer skills under `.agents/skills/`, including `report`, `skill-test` and `skill-overlap`, stay out of the plugin inventory and that neither cache contains local handoffs, temporary files, or a virtual environment.
 
 ## OpenCode and Kimi Code
 
-Run `bun test tests/opencode.test.js` in the extracted source. Use [local installation](../README.md#installation-options) in disposable profiles. Start the clients in an unrelated directory so the repository's maintainer skills cannot mask discovery errors.
+Run the [OpenCode and browser checks](../README.md#check-your-work) in the extracted source. The OpenCode package includes only the paths and resource patterns in `package.json` plus npm's standard package files. When adding a new resource format, update the patterns and check the package against the tracked catalog in CI. Use [local installation](../README.md#installation-options) in disposable profiles. Start the clients in an unrelated directory so the repository's maintainer skills cannot mask discovery errors.
 
 - In OpenCode 2, check that `portable-skills` is active. Compare `opencode api skill.list` with the catalog excluding the `ps-` commands. All commands should appear in `opencode api command.list` only. Give the project its own `code-review` and verify that it still wins. Check `npm pack --dry-run --ignore-scripts` for the plugin entry point and skill resources.
 - In Kimi Code, check `/plugins info portable-skills` and try `/skill:portable-skills:grill-me` with a sample plan. Verify that only the public catalog appears under this plugin.

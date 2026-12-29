@@ -416,6 +416,14 @@ The validator checks names, metadata, directory layout, size and unfinished temp
 
 Look for `0 failed` in the summary. The tests also compare portable skills with the README count, catalog links, and usage examples.
 
+For the OpenCode integration, run `bun test tests/opencode.test.js`. For changes to interactive pages, run the browser checks from the repository root with Python 3.10+ and Node.js 24. The first two commands install test dependencies and Chromium. The tests use temporary files and offline browser contexts.
+
+```sh
+npm --prefix tests ci --ignore-scripts
+tests/node_modules/.bin/playwright-core install --only-shell chromium
+node --test tests/browser.mjs
+```
+
 For plugin changes, follow the [release and directory checks](docs/publishing.md).
 
 Test the skill itself with two similar requests. For the link audit example, “Which links in the contributor guide are broken?” should produce findings without edits. “Fix the broken links in the contributor guide” should skip the audit.
