@@ -32,6 +32,15 @@ python3 -IBS scripts/render_report.py < "$work/report.json"
 
 The lang, label, metric delta, chart max and status fields are optional. Use nonempty plain text. Metric values, deltas and table cells also accept finite numbers. Give each chart series one nonnegative number per label on a shared zero-based scale. Set max to the denominator for counts out of a fixed total. Use a table for intervals, negative values or mixed units. Reserve details for supporting evidence. The template handles escaping, table sorting and print layout.
 
+## Lists and navigation
+
+Use `{"type":"list","items":["Check the inputs","Compare results"],"ordered":true}` for steps. Omit `ordered` for bullets. Items accept the same values and statuses as table cells.
+
+Give each destination section a unique `id` starting with a lowercase ASCII letter followed by lowercase ASCII letters, digits or hyphens. Use the bare ID in `to`. Links work offline, including after table sorting. Invalid IDs and missing destinations prevent file creation.
+
+- In a table cell or list item, use `{"value":"OE-01","to":"validator"}` to jump to the section with `"id":"validator"`.
+- To return to a section with `"id":"overview"`, add `{"type":"text","text":"Back to overview","to":"overview"}`.
+
 ## Semantic status
 
 Add `status` to a finding or an individual metric. In a table, wrap only the affected cell, for example `{"value":"Disputed","status":"warning"}`. Plain cells still work. Use short, descriptive titles, labels and values in the reader's language so the meaning survives without color.

@@ -3,6 +3,7 @@
 import argparse
 import json
 import math
+import re
 import sys
 import tempfile
 from html import escape
@@ -47,10 +48,19 @@ def marked(item: dict[str, Any], label: str) -> str:
     return f'<span data-status="{status}">{label}</span>'
 
 
-def table_cell(value: object) -> str:
-    if isinstance(value, dict):
-        return marked(value, cell(value["value"]))
-    return cell(value)
+def linked(item: dict[str, Any], label: str, targets: set[str]) -> str:
+    if "to" not in item:
+        return label
+    target = item["to"]
+    if not isinstance(target, str) or target not in targets:
+        raise ValueError(f"unknown section: {target}")
+    return f'<a href="#{target}">{label}</a>'
+
+
+def entry(value: object, targets: set[str]) -> str:
+    if not isinstance(value, dict):
+        return cell(value)
+    return linked(value, marked(value, cell(value["value"])), targets)
 
 
 def chart(block: dict[str, Any]) -> str:
@@ -83,33 +93,42 @@ def chart(block: dict[str, Any]) -> str:
     return '<div class="chart">' + "".join(groups) + '</div>'
 
 
-def table(block: dict[str, Any]) -> str:
+def table(block: dict[str, Any], targets: set[str]) -> str:
     columns = items(block["columns"], "columns")
     header = "".join(f'<th scope="col"><button>{text(c)}</button></th>' for c in columns)
     rows = []
     for row in items(block["rows"], "rows"):
         if len(items(row, "row")) != len(columns):
             raise ValueError("row width must match column count")
-        rows.append("<tr>" + "".join(f"<td>{table_cell(v)}</td>" for v in row) + "</tr>")
+        rows.append("<tr>" + "".join(f"<td>{entry(v, targets)}</td>" for v in row) + "</tr>")
     return (f'<div class="scroll"><table><thead><tr>{header}</tr></thead>'
             f'<tbody>{"".join(rows)}</tbody></table></div>')
 
 
-def blocks(data: object) -> str:
+def blocks(data: object, targets: set[str]) -> str:
     result = []
     for block in items(data, "blocks"):
         kind = block["type"]
         if kind == "text":
-            result.append(f'<p>{text(block["text"])}</p>')
+            result.append(f'<p>{linked(block, text(block["text"]), targets)}</p>')
+        elif kind == "list":
+            ordered = block.get("ordered", False)
+            if not isinstance(ordered, bool):
+                raise ValueError("ordered must be a boolean")
+            tag = "ol" if ordered else "ul"
+            rows = items(block["items"], "items")
+            content = "".join(f"<li>{entry(row, targets)}</li>" for row in rows)
+            result.append(f"<{tag}>{content}</{tag}>")
         elif kind == "code":
             result.append(f'<pre><code>{text(block["text"])}</code></pre>')
         elif kind == "finding":
             title = marked(block, text(block["title"]))
             result.append(f'<aside><h3>{title}</h3><p>{text(block["text"])}</p></aside>')
         elif kind == "details":
-            result.append(f'<details><summary>{text(block["title"])}</summary>{blocks(block["blocks"])}</details>')
+            body = blocks(block["blocks"], targets)
+            result.append(f'<details><summary>{text(block["title"])}</summary>{body}</details>')
         elif kind == "table":
-            result.append(table(block))
+            result.append(table(block, targets))
         elif kind == "bar-chart":
             result.append(chart(block))
         elif kind == "metrics":
@@ -125,10 +144,21 @@ def blocks(data: object) -> str:
 
 
 def render(data: dict[str, Any]) -> str:
+    source = items(data["sections"], "sections")
+    targets: set[str] = set()
+    for section in source:
+        if "id" not in section:
+            continue
+        key = section["id"]
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", key) or key in targets:
+            raise ValueError("expected a unique lowercase section ID")
+        targets.add(key)
+
     sections = []
-    for number, section in enumerate(items(data["sections"], "sections"), 1):
-        sections.append(f'<section><h2><span>{number:02}</span>{text(section["title"])}</h2>'
-                        f'{blocks(section["blocks"])}</section>')
+    for number, section in enumerate(source, 1):
+        anchor = f' id="{section["id"]}" tabindex="-1"' if "id" in section else ""
+        sections.append(f'<section><h2{anchor}><span>{number:02}</span>{text(section["title"])}</h2>'
+                        f'{blocks(section["blocks"], targets)}</section>')
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         lang=text(data.get("lang", "en")), title=text(data["title"]), summary=text(data["summary"]),
         label=text(data.get("label", "Portable Skills")), sections="".join(sections),

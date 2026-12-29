@@ -1,5 +1,6 @@
 import json
 import os
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -9,6 +10,7 @@ from pathlib import Path
 SKILLS = Path(__file__).resolve().parents[1] / ".agents/skills"
 RENDER = SKILLS / "report/scripts/render_report.py"
 CHECK = SKILLS / "skill-test/scripts/check_judgments.py"
+render = runpy.run_path(str(RENDER))["render"]
 
 
 class ReportTests(unittest.TestCase):
@@ -65,8 +67,44 @@ class ReportTests(unittest.TestCase):
         self.assertIn('data-status="info">Scope', page)
         self.assertIn('data-status="warning">Disputed &lt;1&gt;', page)
 
+    def test_lists_and_links_between_sections(self) -> None:
+        data = {"title": "Trial", "summary": "Result", "sections": [
+            {"id": "overview", "title": "Index", "blocks": [
+                {"type": "table", "columns": ["Finding"],
+                 "rows": [[{"value": "A & B", "to": "case-1"}]]},
+                {"type": "list", "items": ["<text>", {"value": "Case", "to": "case-1", "status": "info"}]},
+            ]},
+            {"id": "case-1", "title": "Case", "blocks": [
+                {"type": "details", "title": "Steps", "blocks": [
+                    {"type": "list", "ordered": True, "items": ["Read", "Check"]},
+                ]},
+                {"type": "text", "text": "Back", "to": "overview"},
+            ]},
+        ]}
+        page = Path(self.cli(RENDER, data=json.dumps(data))).read_text(encoding="utf-8")
+        self.assertIn('<td><a href="#case-1">A &amp; B</a></td>', page)
+        self.assertIn('<ul><li>&lt;text&gt;</li><li><a href="#case-1"><span data-status="info">', page)
+        self.assertIn('<h2 id="case-1" tabindex="-1">', page)
+        self.assertIn('<ol><li>Read</li><li>Check</li></ol>', page)
+        self.assertIn('<p><a href="#overview">Back</a></p>', page)
+
+    def test_rejects_malformed_lists_and_navigation(self) -> None:
+        for block in (
+            {"type": "list", "items": []},
+            {"type": "list", "ordered": "false", "items": ["Check"]},
+            {"type": "text", "text": "External", "to": "https://example.org"},
+        ):
+            with self.subTest(block=block), self.assertRaises(ValueError):
+                render({"title": "Trial", "summary": "Result", "sections": [{"title": "Data", "blocks": [block]}]})
+
+        section = {"id": "same", "title": "Data", "blocks": [{"type": "text", "text": "OK"}]}
+        for key in ("same", 'bad" id="other', ""):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                render({"title": "Trial", "summary": "Result", "sections": [section, {**section, "id": key}]})
+
     def test_invalid_inputs_create_no_report(self) -> None:
         for block in (
+            {"type": "list", "items": [{"value": "Unknown", "to": "missing"}]},
             {"type": "html", "text": "<script>"},
             {"type": "finding", "title": "X", "text": "Y", "status": 'error" onclick="alert(1)'},
             {"type": "metrics", "items": [{"label": "X", "value": 1, "status": None}]},
