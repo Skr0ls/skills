@@ -53,6 +53,26 @@ Run these commands inside Kimi Code, one at a time. Use a release that includes 
 /plugins info portable-skills
 ```
 
+**[GitHub Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference)** (tested with 1.0.129)
+
+```sh
+copilot plugin marketplace add Skr0ls/skills
+copilot plugin install portable-skills@skr0ls
+copilot skill list
+```
+
+Look under **Plugin skills**. A personal or project skill with the same name can hide a plugin skill. Check `copilot skill list --json` for the winning source and path.
+
+**[Antigravity CLI](https://antigravity.google/docs/plugins/)** (tested with 1.5.3)
+
+Install from a fresh clone. The client copies the directory, so avoid a working tree with private files.
+
+```sh
+git clone https://github.com/Skr0ls/skills.git portable-skills
+agy plugin install ./portable-skills
+agy plugin list
+```
+
 ### Install selected skills
 
 For OpenCode or another [supported agent](https://github.com/vercel-labs/skills/blob/main/docs/agents.md), use Node.js with `npx`. This example installs two skills for your user account. Check the destinations before confirming. [Some clients share a directory](#global-installation).
@@ -63,7 +83,7 @@ npx skills add Skr0ls/skills/skills --global --agent opencode --skill grill-me p
 
 ### Try it
 
-Start a fresh session in your project. In Codex or Claude Code, look for `portable-skills:grill-me`. In Kimi Code, type `/skill:portable-skills:grill-me` followed by your plan. In OpenCode or after a selective install, ask the agent to use `grill-me`. You can also give an agent the [skill directory](skills/grill-me/) directly.
+Start a fresh session in your project. Look for `portable-skills:grill-me` in Codex, Claude Code or GitHub Copilot CLI. In Kimi Code, type `/skill:portable-skills:grill-me`. In Antigravity, search for `grill-me` in the slash menu. In OpenCode or after a selective install, ask for `grill-me` by name. You can also give an agent the [skill directory](skills/grill-me/) directly.
 
 > Grill me on this plan. If a CSV import times out, the client resends the file. The server recognizes retries by file contents. Users can also import the same file twice on purpose.
 
@@ -104,6 +124,8 @@ With the full plugin, choose a command and append your request. For example, aft
 | Claude Code | `/portable-skills:ps-review` |
 | OpenCode 2 (interactive) | `/ps-review` |
 | Kimi Code | `/skill:portable-skills:ps-review` |
+| GitHub Copilot CLI | `/portable-skills:ps-review` |
+| Antigravity CLI (interactive) | `/ps-review` |
 
 In Codex CLI, type `$portable-skills:ps-` to narrow the menu to this plugin's commands. In a shell, quote the prompt with single quotes so the shell preserves `$`.
 
@@ -364,6 +386,20 @@ To uninstall, run `opencode plugin remove github:Skr0ls/skills`.
 ### Kimi Code plugin
 
 Repeat the [installation commands](#install-the-plugin) inside Kimi Code and check the version in `/plugins info portable-skills`. To uninstall, run `/plugins remove portable-skills`, confirm removal and use `/reload`.
+
+### GitHub Copilot CLI plugin
+
+```sh
+copilot plugin marketplace update skr0ls
+copilot plugin update portable-skills@skr0ls
+copilot plugin list
+```
+
+Start a new session. To uninstall, run `copilot plugin uninstall portable-skills@skr0ls`.
+
+### Antigravity CLI plugin
+
+From the parent of the fresh clone, run `git -C portable-skills pull --ff-only`. Save any edits to the installed copy, then repeat `agy plugin install ./portable-skills`. Check the version with `agy plugin list --json`. To uninstall, run `agy plugin uninstall portable-skills`.
 
 ### Update individual skills
 

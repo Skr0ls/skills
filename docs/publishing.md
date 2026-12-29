@@ -25,9 +25,16 @@ Run the [OpenCode and browser checks](../README.md#check-your-work) in the extra
 - In Kimi Code, check `/plugins info portable-skills` and try `/skill:portable-skills:grill-me` with a sample plan. Verify that only the public catalog appears under this plugin.
 - In both installations, render a sample `plan-proposal` fragment using the installed helper and template. Check the [public commands](../README.md#install-the-plugin) after publishing. OpenCode reads the Git package. Kimi uses the repository archive at the release tag.
 
+## Copilot CLI and Antigravity
+
+Use the extracted repository root and an unrelated working directory in disposable profiles. Compare each inventory with `skills/*/SKILL.md`, including the six workflows. Check that no maintainer skills appear.
+
+- GitHub Copilot CLI uses the root manifest. Run `copilot plugin marketplace add "$stage/source"`, `copilot plugin install portable-skills@skr0ls` and `copilot skill list --json`. Filter by `source == "plugin"`. Repeat with the GitHub marketplace after publishing.
+- Antigravity uses the root manifest. Run `agy plugin validate "$stage/source" --json`, `agy plugin install "$stage/source"` and `agy plugin list --json`. The repository's `AGENTS.md` is for maintainers. A warning that it is ignored as a plugin rule is expected.
+
 ## Check the optional workflows
 
-Try [each workflow command](../README.md#run-a-workflow-command) in each of the four clients. Use the interactive OpenCode client for slash commands. Check that the task reaches the same session and the agent can load the supporting skills.
+Try [each workflow command](../README.md#run-a-workflow-command) in each supported client. Use the interactive OpenCode client for slash commands. Check that the task reaches the same session and the agent can load the supporting skills.
 
 - Run [ps-design](examples.md#try-ps-design) on the audit example. A settled decision should end the conversation without starting implementation.
 - Run [ps-review](examples.md#try-ps-review) on the export example. Expect one report with separate merge and completion decisions. Check that a review-only request skips the workflow and that both requests leave the project and tracker unchanged.
