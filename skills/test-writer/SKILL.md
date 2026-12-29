@@ -7,7 +7,7 @@ description: >-
 
 # Workflow
 
-Change only the relevant tests and necessary test fixtures. For a draft, return the proposed tests in chat without writing files. Leave production code, dependencies, and project configuration unchanged.
+For a draft, return the proposed tests in chat without writing files. Otherwise write the tests and fixtures, reusing the project's tooling. Add only the test dependencies and runner configuration needed to discover and run them. Leave production code and unrelated settings unchanged.
 
 ## Choose what to protect
 
@@ -25,7 +25,7 @@ Change only the relevant tests and necessary test fixtures. For a draft, return 
 
 ## Verify the protection
 
-Inspect the runner before use. Run the focused tests when safe, confirm discovery, and check related tests as needed. Avoid external writes, live credentials, or installs.
+Inspect the runner before use. Run the focused tests, confirm discovery, and check related tests as needed. Isolate external effects and use test credentials where needed.
 
 For each new check, identify the assertion that would fail and why. When a failing example or pre-fix revision is available, try the same test against it in isolation. Distinguish an observed failure from a prediction. A setup error is not a reproduction.
 

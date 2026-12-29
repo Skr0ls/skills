@@ -7,7 +7,7 @@ description: >-
 
 # Workflow
 
-Verify in chat. Preserve files, Git and external state. No installs.
+Report in chat. Preserve the checkout, Git state and external systems. Use a disposable environment for authorized setup, including dependency installation. When verifying installation itself, test the documented steps from a clean start. Report any workarounds separately from the original result.
 
 ## Establish the agreement
 

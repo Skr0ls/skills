@@ -38,7 +38,7 @@ A general docs update grants no exception. Explain only the missing consequence,
 
 ## Verify the result
 
-Follow the revised guidance from the stated starting point. Check names, links, examples, and expected results against the target version. Run safe local examples or documentation checks when available. Skip destructive actions, installs, and live services. Review the diff for stale claims, contradictions, and unrelated edits.
+Follow the revised guidance from the stated starting point. Check names, links, examples, and expected results against the target version. Use a disposable environment for setup and installation checks. Run authorized service checks with test data. Skip destructive steps and report any unverified results. Review the diff for stale claims, contradictions, and unrelated edits.
 
 # Output
 

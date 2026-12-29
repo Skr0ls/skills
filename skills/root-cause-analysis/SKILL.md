@@ -7,7 +7,7 @@ description: >-
 
 # Workflow
 
-Keep the investigation read-only. Use isolated, disposable inputs for safe local checks. Leave project files, Git state, and external systems unchanged. Never replay a live operation or expose sensitive data in a reproducer.
+Keep the investigation read-only. Leave project files, Git state, and external systems unchanged. Prefer isolated checks with disposable inputs. For an authorized live diagnostic, verify the target and actual effects before repeating a request. If it could change state, trigger work or incur charges, use existing traces or an isolated reproduction instead. Keep sensitive data out of reproducers.
 
 ## Locate the failure
 

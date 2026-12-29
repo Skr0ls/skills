@@ -7,7 +7,7 @@ description: >-
 
 # Workflow
 
-Apply Red–Green–Refactor throughout the current task. Change only the relevant tests, fixtures, and production code. Preserve unrelated edits. Use the project's tools without installing dependencies, changing configuration, or contacting live services.
+Apply Red–Green–Refactor throughout the current task. Set up the environment as needed for the requested work. In an empty project, start with the smallest setup that can run the first test. Preserve unrelated edits.
 
 ## Choose the next behavior
 
