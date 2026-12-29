@@ -40,7 +40,7 @@ If work is underway, compare the actual diff with the agreed boundaries. Revisit
 
 ## Save only when requested
 
-Save only on explicit request. If asked to propose and save a new split, show it first and wait for agreement. Keep the plan in the requested place, whether a ticket section, comment, shared document, or local Markdown file. Check existing plans, ownership and recipient access. If the destination is ambiguous, ask once. Never publish a local plan or switch destinations implicitly.
+Save only on explicit request. When asked to propose and save a local breakdown, write it as a draft without waiting for approval unless the user requested a review first. Saving a draft does not approve the split. Before publishing a new split to a ticket or shared document, confirm agreement on the plan. Check existing plans, ownership and recipient access. If the destination is ambiguous, ask once. Never publish a local plan or switch destinations implicitly.
 
 For a tracker write, use `work-item-writer` when available. Pass the exact target, authorized action, reference to the requirements, and agreed plan. Write once. Do not create branches, PRs, or child tickets.
 
