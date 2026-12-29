@@ -33,7 +33,7 @@ class PlanProposalTests(unittest.TestCase):
 
     def test_fragment_preserves_codes_and_escapes_all_user_text(self) -> None:
         attack = "</title><script>alert(1)</script>"
-        labels = {"recommended": "Best <option>", "copy": "Copy & paste"}
+        labels = {"recommended": "Best <option>", "copy": "Copy & paste", "copy_failed": 'Copy "<reply>"'}
         page = render({"title": attack, "labels": labels, "items": [self.item]}, fragment=True)
 
         self.assertNotIn("<html>", page)
@@ -45,6 +45,7 @@ class PlanProposalTests(unittest.TestCase):
         self.assertIn("A &amp; B", page)
         self.assertIn("Best &lt;option&gt;", page)
         self.assertIn("Copy &amp; paste", page)
+        self.assertIn('data-copy-failed="Copy &quot;&lt;reply&gt;&quot;"', page)
 
     def test_diagram_is_local_to_its_question_and_rendering_is_opt_in(self) -> None:
         source = "erDiagram\n  IMPORT ||--o{ ROW : contains"

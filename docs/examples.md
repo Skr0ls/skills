@@ -341,7 +341,7 @@ The agent can use interactive playback when timing determines the outcome. Press
 
 Choose **My own answer** to write a different proposal. Switching to a card keeps your draft on the open page and excludes it from the reply. Reopen the field to use it again. Blank answers leave the question open.
 
-**Copy reply** combines the selected codes and custom answers. Paste the result in chat to confirm. For example, this accepts the recommendation for question 1, leaves question 2 open and proposes a different approach for question 3.
+**Copy reply** combines the selected codes and custom answers. If the browser blocks clipboard access, the page highlights the reply and asks you to copy it manually. Paste the result in chat to confirm. For example, this accepts the recommendation for question 1, leaves question 2 open and proposes a different approach for question 3.
 
 ```text
 1A

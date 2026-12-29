@@ -110,11 +110,12 @@ def render(data: object, *, fragment: bool, mermaid: bool = False) -> str:
     recommended = plain(labels.get("recommended", "Recommended"), "recommended")
     custom = plain(labels.get("custom", "My own answer"), "custom")
     copy = plain(labels.get("copy", "Copy reply"), "copy")
+    copy_failed = plain(labels.get("copy_failed", "Automatic copy failed. Copy the reply above manually."), "copy_failed")
 
     seen: set[int] = set()
     rows = "\n".join(render_item(item, seen, recommended, custom, mermaid=mermaid) for item in items)
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
-    content = template.substitute(title=title, rows=rows, total=len(items), copy=copy)
+    content = template.substitute(title=title, rows=rows, total=len(items), copy=copy, copy_failed=copy_failed)
     if fragment:
         return content
 

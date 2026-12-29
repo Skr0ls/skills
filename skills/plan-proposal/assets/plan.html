@@ -36,8 +36,9 @@
   <footer>
     <span><span class="count">0</span> / $total</span>
     <output aria-live="polite"></output>
-    <button type="button" disabled>$copy</button>
+    <button type="button" data-copy-failed="$copy_failed" disabled>$copy</button>
   </footer>
+  <div role="status"></div>
 </div>
 <script>
 (() => {
@@ -45,7 +46,9 @@
   const reply = root.querySelector("output");
   const count = root.querySelector(".count");
   const copy = root.querySelector("footer button");
+  const notice = root.querySelector('[role="status"]');
   const label = copy.textContent;
+  let attempt = 0;
 
   function updateReply() {
     const answers = [];
@@ -66,6 +69,8 @@
     reply.classList.toggle("mixed", mixed);
     reply.textContent = answers.join(mixed ? "\n" : ", ");
     count.textContent = answers.length;
+    attempt++;
+    notice.textContent = "";
     copy.disabled = !answers.length;
     copy.textContent = label;
   }
@@ -93,12 +98,16 @@
   });
 
   copy.addEventListener("click", async () => {
-    const text = reply.textContent;
+    const current = ++attempt;
+    copy.textContent = label;
+    notice.textContent = "";
     try {
-      await navigator.clipboard.writeText(text);
-      if (reply.textContent === text) copy.textContent = "✓ " + label;
+      await navigator.clipboard.writeText(reply.textContent);
+      if (current === attempt) copy.textContent = "✓ " + label;
     } catch {
-      window.getSelection().selectAllChildren(reply);
+      if (current !== attempt) return;
+      notice.textContent = copy.dataset.copyFailed;
+      window.getSelection()?.selectAllChildren(reply);
     }
   });
 
