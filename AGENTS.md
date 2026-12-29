@@ -22,6 +22,7 @@ Build one technology-independent skill per task. Keep code, comments, and docume
 - For `ps-*` commands, require `disable-model-invocation: true` and a short `argument-hint`. Follow [ps-review](skills/ps-review/agents/openai.yaml) for the Codex menu and explicit invocation policy. Keep the command ID first in the display name. OpenCode shares the short description.
 - Describe the task and result in one short sentence when that uniquely identifies the skill. For overlapping tasks, add the cue that distinguishes the closest alternative and a brief "Skip" clause. Keep workflow steps in the body. The limit is 1024 characters.
 - Write short, imperative instructions. Specify the output, allowed changes, and how to verify the result.
+- Define the skill's job and result. Leave permissions for tools, dependencies, configuration, and environments to the user's instructions, project policy, and host. Avoid blanket bans on prerequisites. Keep safeguards that protect data, preserve approval boundaries, or make the method valid.
 - Add sections only for decisions the agent needs help making. Keep the skill independent of any particular agent runtime.
 - Keep each portable `SKILL.md` within 8,000 UTF-8 bytes including frontmatter. Put deterministic work in `scripts/`, reusable output files in `assets/`, and longer guidance in `references/`. Link each resource where it is used.
 - Keep scripts safe in an unfamiliar repository. Prefer previews and exclusive file creation. Require explicit user intent for overwrites, deletions, dependency installation, or bulk edits.

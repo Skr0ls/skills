@@ -534,6 +534,8 @@ One possible breakdown follows if the project can ship an API before its clients
 
 The clients can proceed in parallel if they share no pending edits or fixtures. Finally, change a role through each client and verify both records. For a small fix, expect one PR with a regression check. The breakdown stays in chat by default.
 
+To review a draft later, ask the agent to save it directly to a new local file such as `plan.md`. Saving the draft leaves approval and publication open.
+
 > I approve this split. Save it under Delivery plan in AUTH-42. Keep the existing web ticket and its progress.
 
 Only the agreed plan is updated, using [work-item-writer](#try-work-item-writer) when available. You can instead specify a comment, a shared planning document, or a new local file. The agent can suggest a separate ticket for an independently tracked outcome. It creates no branches, PRs, or child tickets.
@@ -547,6 +549,8 @@ Use [plan-proposal](#try-plan-proposal) for open design choices and [commit-spli
 Give your agent the [tdd directory](../skills/tdd/) and a feature or bug with an observable outcome.
 
 > Fix billing test-first. A balance of 10 should cover a charge of 10 and leave zero. A balance of 9 must remain unchanged.
+
+In an empty project, the agent sets up the minimum needed to run the first test. A missing dependency or broken runner does not count as a failing behavior test.
 
 The agent runs one example before editing production code, checks why it failed, makes the smallest fix, and reruns the test. It repeats the cycle for the remaining behavior. If an example already passes, expect an explanation of what the test covers. Ask to **review the failing test before implementation** to pause after the first failure.
 
