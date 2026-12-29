@@ -63,9 +63,9 @@ npx skills add Skr0ls/skills/skills --global --agent opencode --skill grill-me p
 
 Start a fresh session in your project. In Codex or Claude Code, look for `portable-skills:grill-me`. In Kimi Code, type `/skill:portable-skills:grill-me` followed by your plan. In OpenCode or after a selective install, ask the agent to use `grill-me`. You can also give an agent the [skill directory](skills/grill-me/) directly.
 
-> Grill me on this plan. If a CSV import times out, the client will send the file again automatically.
+> Grill me on this plan. If a CSV import times out, the client resends the file. The server recognizes retries by file contents. Users can also import the same file twice on purpose.
 
-Expect a focused question and a recommendation before any implementation.
+Expect a concrete example that tests the assumption behind the retry rule and a question about how the server distinguishes user intent.
 
 ### Optional skill descriptions in Codex CLI
 
@@ -120,9 +120,9 @@ npx skills add Skr0ls/skills/skills --skill ps-ship code-review implementation-v
 
 **[grill-me](docs/examples.md#try-grill-me)** challenges an assumption. Here is a sample first turn.
 
-> The server might have saved the rows before the response timed out. A blind retry could import them twice.
+> The server saves the rows, but its reply never arrives. Retrying the same file should add nothing. Tomorrow, a user deliberately starts a new import with identical contents. That should add rows again.
 >
-> I recommend reusing an import ID so the server can recognize retries. That means storing the ID and result. Can users intentionally import the same file twice?
+> File contents alone cannot distinguish the two. What other submission metadata, if any, does the existing client send?
 
 **[plan-proposal](docs/examples.md#try-plan-proposal)** turns the open decisions into choices. Suppose the server already recognizes repeated IDs and users can import identical files on purpose.
 
@@ -182,7 +182,7 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 | [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. | [Try it](docs/examples.md#try-architecture-discovery) |
 | [decision-reassessment](skills/decision-reassessment/SKILL.md) | Revisit an accepted decision when the facts behind it change. | [Try it](docs/examples.md#try-decision-reassessment) |
 | [assumption-check](skills/assumption-check/SKILL.md) | Identify which assumptions a decision depends on and what evidence would change it. | [Try it](docs/examples.md#try-assumption-check) |
-| [grill-me](skills/grill-me/SKILL.md) | Challenge a plan before implementation and record the decisions that matter. | [Try it](docs/examples.md#try-grill-me) |
+| [grill-me](skills/grill-me/SKILL.md) | Test a plan for contradictions and hidden assumptions using concrete counterexamples. | [Try it](docs/examples.md#try-grill-me) |
 | [threat-modeling](skills/threat-modeling/SKILL.md) | Trace what could break a design's guarantees, prioritize risks, and define checks for the proposed safeguards. | [Try it](docs/examples.md#try-threat-modeling) |
 | [behavior-specification](skills/behavior-specification/SKILL.md) | Review expected behavior through concrete examples, decision tables, or diagrams before coding. | [Try it](docs/examples.md#try-behavior-specification) |
 | [work-item-writer](skills/work-item-writer/SKILL.md) | Draft, file, update, or comment on a ticket as requirements and design decisions settle. | [Try it](docs/examples.md#try-work-item-writer) |

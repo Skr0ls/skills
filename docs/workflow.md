@@ -49,7 +49,7 @@ and let admins retry failed rows. Start with a timeout after some
 updates succeeded. Ask one question at a time.
 ```
 
-Choose [grill-me](examples.md#try-grill-me) when you have a proposal to challenge. If several designs still look viable, ask [plan-proposal](examples.md#try-plan-proposal) for the trade-offs before choosing one.
+Choose [grill-me](examples.md#try-grill-me) to find where a proposed design breaks. Expect a concrete counterexample and the minimum condition for a fix. The agent asks a question only when the answer could change the conclusion or the next decision. If you correct an assumption, it checks whether the objection still holds. Use [plan-proposal](examples.md#try-plan-proposal) to compare viable alternatives.
 
 ## Agree on a design
 

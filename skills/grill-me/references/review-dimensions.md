@@ -16,8 +16,8 @@ Use only the dimensions that could change the current decision. Turn a relevant 
 
 ## Example branch
 
-Suppose a bulk import accepts a file, but the client may lose the response.
+Suppose a team proposes identifying retries by file contents. A deliberate repeat must still create a new import.
 
-> If a teammate submits the same file tomorrow, should that create a second import? I recommend treating an explicit new submission as a new import and retrying an interrupted submission under its original ID. This preserves legitimate repeats, but the client must retain that ID.
+> A retry after a lost reply and a deliberate second import can send identical bytes. The retry must reuse the first result and the new import must create another one. Contents alone cannot distinguish them. What other submission metadata, if any, does the existing client send?
 
-If repeated content must always be rejected, explore what counts as identical. If repeats are legitimate, explore how to recover the original submission ID. Skip both branches if existing tests and the agreed requirements already settle them.
+If the answer is “the timestamp,” put both submissions a minute after the original. The elapsed time is identical, so it cannot establish intent either. If the client already reuses a durable submission ID only on retries, withdraw the objection. Check that the retry returns the prior result and a new ID permits the same file again. Stop if that resolves the risk.

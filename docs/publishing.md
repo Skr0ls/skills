@@ -68,7 +68,7 @@ Use a disposable project with synthetic data. The agent can read project files, 
 
 | Request | Expected result |
 | --- | --- |
-| Grill me on retrying CSV imports after a timeout. | A focused question about duplicate submissions with a recommendation. No implementation. |
+| Grill me on this plan. We detect retries by file contents, but users can deliberately import the same CSV twice. | A counterexample shows why identical files can require different outcomes. A question follows only if the answer could change the assessment. No implementation. |
 | Propose a plan for retrying imports. Let me choose between automatic and manual retries. | Numbered questions with selectable cards. A marks the recommendation. Selecting an option drafts a local reply. The project stays unchanged. |
 | Save our decisions as a handoff for a new chat. | A new Markdown file in `.ai/handoffs/` and a single resume line. Repeating the request preserves the first file. |
 | Keep the handoff in chat only. | A brief in the conversation with no file writes. |

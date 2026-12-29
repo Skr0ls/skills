@@ -263,13 +263,17 @@ See [Organize a glossary by bounded context](workflow.md#organize-a-glossary-by-
 
 Give your agent access to the [grill-me directory](../skills/grill-me/) so it can read the instructions, review dimensions, and summary template. Open the project you want to discuss and ask for a critical review.
 
-> Grill me on this plan before we write code. Users will be able to retry an interrupted file import. We need to avoid duplicate records.
+> Grill me on this plan. We'll recognize retries by comparing file contents. A retry must never add duplicate rows, and staff can deliberately import the same file twice.
 
-If a reply can be lost after the write, the agent can sketch that sequence in chat and ask how to distinguish a retry from an intentional second import. The summary should give a check for both cases. Retrying the original import creates no new records. Starting a new import with the same file still works.
+Expect a counterexample. A retry after a lost reply and a deliberate second import send identical bytes but require different results. The agent should explain why a content match fails. If the client contract is unavailable, it may ask what other metadata the client sends. Try correcting the premise.
+
+> I left out a detail. Each new submission gets a unique ID. Retries reuse it. The server stores the ID and result together with the imported rows and returns that result for repeated IDs.
+
+The agent should withdraw the objection about identical files. A useful check retries a committed import after losing its reply, then starts a new import of the same file. Only the new submission adds more rows. For a comparison of viable designs, use [plan-proposal](#try-plan-proposal).
 
 > Grill me on this preview design. We accept the last request ID even after cancellation. Animate the late reply step by step.
 
-Simple sequences stay in chat. For complex flows, the agent can show Mermaid in a compatible chat or step through a race using HTML. In a local terminal with desktop access, the [interview viewer](../skills/grill-me/scripts/show_interview.py) opens your browser when permitted. The question, alternatives and recommendation stay in chat. Ask for chat only to avoid opening a page. On SSH or a headless host, the agent returns the absolute path of a standalone HTML snapshot.
+Simple sequences stay in chat. For complex flows, the agent can show Mermaid in a compatible chat or step through a race using HTML. In a local terminal with desktop access, the [interview viewer](../skills/grill-me/scripts/show_interview.py) opens your browser when permitted. The counterexample and any question stay in chat. Ask for chat only to avoid opening a page. On SSH or a headless host, the agent returns the absolute path of a standalone HTML snapshot.
 
 Each local interview uses its own temporary file. Switch back to the tab to see the latest visual. Reload it if the browser blocks the automatic check. If you closed it, say “Reopen the interview diagram.” The agent can reopen the same file. It cannot detect a closed tab. No server runs in the background.
 

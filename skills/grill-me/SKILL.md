@@ -14,21 +14,22 @@ description: >-
 - When resuming, read the selected decision summary. Check its assumptions against current evidence. Keep settled decisions unless new facts or a changed goal invalidate them. Start with the highest-impact unresolved or invalidated choice.
 - Identify the intended outcome, the smallest useful scope, and the decision that shapes the most downstream work. If the goal itself is missing, start there.
 
-## Follow one branch at a time
+## Test one claim at a time
 
-1. Pick the most consequential open decision. Start with blockers, then costly or hard-to-reverse risks. Use [review dimensions](references/review-dimensions.md) to check for blind spots. Leave routine, reversible details to project conventions.
-2. Describe a concrete scenario, its consequence, and the choice it exposes. Give a recommendation with its reasoning and main downside for **every** question. Distinguish evidence from a hypothetical failure.
-3. Ask **one question per turn** by default. Group up to three closely related questions only if none depends on another answer. Prefer native interactive questions when available. Otherwise ask in chat. Offer two to four meaningful options when useful, mark the recommendation, and allow a free answer. Use open questions when choices would be artificial.
-4. **Wait for the answer.** A default, silence, or a recommendation is never agreement. Track the decision and rationale, discard irrelevant branches, and reassess what matters next.
-5. Challenge a risky answer with a specific counterexample and a safer alternative. Respect an informed choice and record the accepted risk. If answers conflict, explain the conflict and resolve it before relying on either answer.
+1. Pick the most consequential claim. What must be true for the proposed mechanism to deliver the promised outcome? Look for conflicting guarantees, unsupported assumptions and evidence that could change your assessment. Use [review dimensions](references/review-dimensions.md) for blind spots.
+2. Try to disprove the claim with the smallest plausible counterexample that respects the constraints. Show the expected and actual outcomes at the point they diverge. Label hypothetical inputs. If two commitments conflict, name both and show why they cannot both hold in that case. State a demonstrated flaw directly. Never invent a failure or quiz the user on a fact you can verify.
+3. **Ask only if the answer could change the assessment or the next decision.** Test this privately: which two plausible answers lead to different conclusions? If a flaw follows from the stated facts, explain the consequence and the minimum condition for a fix. Let the user respond. Do not ask them to prove the impossible, repeat the diagnosis or approve an obvious correction. A turn can end without a question.
+4. When a real uncertainty remains, ask **one neutral question** about the missing constraint, evidence or priority and wait. Skip leading questions and solution menus. Give a recommendation with its cost when the user asks for advice or needs a decision. Honor a calling workflow's explicit question and presentation rules.
+5. Test the reply and your own objection against the same case. If the reply changes a premise, explain what changed and withdraw or narrow the objection. If it still fails, show the remaining gap directly. Vary one condition only when useful. Accept a sound answer or an informed trade-off. Never count silence or your own suggestion as agreement.
+6. Close the branch once the claim holds within scope, the risk is accepted, or only a specific check remains. Mark unverified claims as open. Continue only for another material risk. Leave routine implementation choices alone. If the plan already holds, say why and stop.
 
 Honor requests to skip, delegate a choice, revisit, summarize, or stop. Mark skipped items as open or deferred. Label delegated decisions and explain the choice. A changed answer reopens only decisions that depended on it.
 
 ## Show the risky step
 
-When timing or state matters, trace one concrete counterexample before asking. Label hypothetical steps. State the consequence and the transition the decision changes in plain language. Compare responses at that same step. Check the sequence against the known flow and update only the affected branch after a correction. Skip the diagram when a sentence suffices.
+When timing or state matters, trace the events up to the disputed step. Check the sequence against the known flow and update only the affected branch after a correction. Skip the diagram when a sentence suffices.
 
-Keep the question, options, recommendation and downside in chat. Honor the requested format. Use a few short lines for simple sequences. For races, cancellation or late replies where order matters, prefer step-by-step playback paused at the risky step. In a terminal, show Mermaid source only on request.
+Keep the challenge and any question in chat, including any advice and its downside. Honor the requested format. Use a few short lines for simple sequences. For races, cancellation or late replies where order matters, prefer step-by-step playback paused at the risky step. In a terminal, show Mermaid source only on request.
 
 ### Deliver a complex visual
 
@@ -40,7 +41,7 @@ Chat-only means no files or browser launch. Otherwise choose the first supported
 
 Read the [examples and commands](references/playback.md). Check that every playback step has identical `states` keys. Pipe sanitized or synthetic UTF-8 JSON to the [interview viewer](scripts/show_interview.py) for local or headless delivery or the [playback renderer](scripts/render_playback.py) for inline HTML or an explicit copy. Never send diagrams to an external renderer.
 
-If rendering fails or the user cannot read the visual, give short text steps with the same question and codes. Never retry a denied launch. Ask one question and wait.
+If rendering fails or the user cannot read the visual, give short text steps with the same question and any existing codes. Never retry a denied launch.
 
 ## Finish
 
