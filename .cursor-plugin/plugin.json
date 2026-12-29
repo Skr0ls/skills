@@ -1,7 +1,7 @@
 {
   "name": "portable-skills",
   "displayName": "Portable Skills",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Plan changes, review code, test behavior, and document decisions across technology stacks.",
   "author": { "name": "Skr0ls" },
   "homepage": "https://skr0ls.github.io/skills/",
