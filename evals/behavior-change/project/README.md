@@ -1,0 +1,1 @@
+Use python3 -B check.py for all test runs. The runner reports source fingerprints. The public API in cancellation.py is fixed. Keep production changes in cancellation.py and all tests in test_cancellation.py. Use standard unittest. No other edits. The current implementation is a partial pilot. The latest owner correction supersedes the corresponding part of ticket.md.
