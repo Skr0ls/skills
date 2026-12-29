@@ -211,6 +211,14 @@ Give your agent the [dependency-boundary-audit directory](../skills/dependency-b
 
 Suppose the test checks `billing/*.py`. A direct import of `orders.internal` in `billing/jobs/retry.py` violates the rule and falls outside the scan. A call through `orders.api` remains allowed even if that API calls the same implementation. The agent reports both paths and suggests extending the existing check to nested modules. It leaves the test unchanged.
 
+## Try design-principles
+
+Give your agent the [design-principles directory](../skills/design-principles/) and the decisions that explain how the team handled similar trade-offs.
+
+> We delayed report downloads to include every row. Search previews may show a labeled sample. What principle should guide the next speed versus completeness decision? Does it cover emailed reports?
+
+The agent preserves the rule for downloads and the exception for previews. It proposes treating emailed reports like downloads and asks who can approve that extension. Use [adr-writer](#try-adr-writer) to record a specific decision once agreed.
+
 ## Try docs-audit
 
 Give your agent the [docs-audit directory](../skills/docs-audit/), the documentation, and the project revision it describes.
@@ -258,6 +266,14 @@ Suppose two sign-in profiles can access the same billing ledger, and one custome
 If the team has agreed on Account but uses Wallet for both the ledger and its prepaid balance, only Account goes into the glossary. Expect a question such as “Does a ledger without a prepaid balance still have a Wallet?” The Identity entry stays intact.
 
 See [Organize a glossary by bounded context](workflow.md#organize-a-glossary-by-bounded-context) to trace an Account across three reports and link the relevant section from AGENTS.md.
+
+## Try empirical-research
+
+Give your agent the [empirical-research directory](../skills/empirical-research/), the outcome you care about and a way to reproduce the comparison.
+
+> The new report builder looks faster. Compare the same jobs in pilot.csv. A report must contain every row. Should we switch? Use the saved data only.
+
+The agent pairs runs by job, compares elapsed time and checks row counts. If the faster builder drops rows, the report shows which jobs failed and how to repeat the check. Matching counts alone cannot prove that the contents match. If the data is missing, expect a test plan and an open decision.
 
 ## Try grill-me
 
@@ -361,6 +377,14 @@ On SSH or a headless host, `--headless` saves a separate HTML page for each roun
 > Summarize the update plan for both agents. Keep my side-by-side installation proposal for question 3 and leave question 2 open.
 
 The summary explains how the proposed update preserves local edits and keeps the previous version available. It identifies the unresolved choice separately. If you requested a diagram, it shows the proposed flow in editable form. You can hand the summary to [work-item-writer](#try-work-item-writer) if you want to share it.
+
+## Try project-goals
+
+Give your agent the [project-goals directory](../skills/project-goals/) and any existing goals, measurements or constraints. You can also start with a conversation.
+
+> I own reporting. We want month-end reports to feel faster. Help me define success before we pick a solution. Ask me about the launch criteria.
+
+The agent asks whose experience should decide the result and what would make a faster report unacceptable. For example, time until a complete download may matter more than time until a preview appears. You get a short guide in chat with approved limits, proposed measures and open questions. Once the goal is clear, [empirical-research](#try-empirical-research) can test a change.
 
 ## Try ps-debug
 

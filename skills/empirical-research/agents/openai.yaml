@@ -1,0 +1,4 @@
+interface:
+  display_name: "Empirical research"
+  short_description: "Test a change against project goals"
+  default_prompt: "Use $portable-skills:empirical-research to compare this change with the current approach using reproducible evidence and project goals."

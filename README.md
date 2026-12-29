@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/Skr0ls/skills)](https://github.com/Skr0ls/skills/releases/latest)
 [![MIT license](https://img.shields.io/github/license/Skr0ls/skills)](LICENSE)
 
-Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 41 skills include six optional [Workflow Commands](#run-a-workflow-command) that combine related tasks.
+Give your coding agent a specific job, from challenging a design to checking a patch or handing off unfinished work. The 44 skills include six optional [Workflow Commands](#run-a-workflow-command) that combine related tasks.
 
 [Documentation](https://skr0ls.github.io/skills/) · [Quick start](#quick-start) · [See an example](#one-task-three-skills) · [Workflow guide](docs/workflow.md) · [Skill catalog](#skill-catalog) · [Installation options](#installation-options) · [Updating](#updating) · [Contributing](CONTRIBUTING.md)
 
@@ -178,6 +178,9 @@ Choose a skill to read its instructions, or open an example for a prompt and the
 
 | Skill | Use it to | Example |
 | --- | --- | --- |
+| [project-goals](skills/project-goals/SKILL.md) | Agree on who should benefit, how to measure success and what would stop a rollout. | [Try it](docs/examples.md#try-project-goals) |
+| [design-principles](skills/design-principles/SKILL.md) | Turn recurring design trade-offs into guidance with clear limits and exceptions. | [Try it](docs/examples.md#try-design-principles) |
+| [empirical-research](skills/empirical-research/SKILL.md) | Compare a proposed change with the current approach using reproducible evidence and project goals. | [Try it](docs/examples.md#try-empirical-research) |
 | [idea-validation](skills/idea-validation/SKILL.md) | Decide whether an idea warrants investment and identify the cheapest test that could change the decision. | [Try it](docs/examples.md#try-idea-validation) |
 | [architecture-discovery](skills/architecture-discovery/SKILL.md) | Trace how an existing system works across components, interfaces, and data stores. | [Try it](docs/examples.md#try-architecture-discovery) |
 | [decision-reassessment](skills/decision-reassessment/SKILL.md) | Revisit an accepted decision when the facts behind it change. | [Try it](docs/examples.md#try-decision-reassessment) |

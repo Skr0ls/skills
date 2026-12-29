@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design principles"
+  short_description: "Clarify recurring design trade-offs"
+  default_prompt: "Use $portable-skills:design-principles to derive principles for recurring design choices and distinguish agreed rules from proposals."

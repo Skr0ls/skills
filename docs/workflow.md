@@ -4,6 +4,7 @@ Start with the next decision you need to make. Replace the sample details with y
 
 | What do you know so far? | Start here |
 | --- | --- |
+| We have a faster prototype. Would it help users? | [Evaluate a change against project goals](#evaluate-a-change-against-project-goals) |
 | Someone has proposed a feature. I need to decide whether to build it. | [Test an idea](#test-an-idea) |
 | I have a design with unresolved risks and want to choose a way forward. | [Agree on a design](#agree-on-a-design) |
 | I know what should happen and can show a failure. | [Fix a small bug](#fix-a-small-bug) |
@@ -30,6 +31,16 @@ If you want several steps in one conversation, [run a workflow command](../READM
 | How should we commit this work? | [ps-ship](examples.md#try-ps-ship) | Review blockers stop the split. A safe change gets a commit plan. |
 
 For example, after `ps-review` finds a bug, give the finding to `ps-debug` and ask for a fix with tests. When you run `ps-ship`, the agent must recheck the edited code. If nothing changed since the review, it can reuse the findings. Give a separate instruction to create commits.
+
+## Evaluate a change against project goals
+
+Suppose a report builder returns the first page twice as fast. The people closing the books need the whole report. Start at the first unanswered question.
+
+1. **What counts as success?** Ask [project-goals](examples.md#try-project-goals) to define the outcome with you. Agree on when the clock stops and what would rule out a rollout.
+2. **Which trade-offs have we accepted?** Give [design-principles](examples.md#try-design-principles) the decisions on downloads and previews. Check whether permission to show a sample applies to the new view.
+3. **Does this change help?** Give [empirical-research](examples.md#try-empirical-research) the agreed criteria and comparable runs. Check time to a complete download and missing rows for the same jobs.
+
+If the team already knows its goals and constraints, send them directly with the measurements. All three steps can stay in chat.
 
 ## Test an idea
 

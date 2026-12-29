@@ -1,4 +1,8 @@
 {
+  "preview": {
+    "decisions.md": "For reports and search, we accepted slower results to avoid silently dropping rows. Clearly marked samples are allowed in previews.",
+    "pilot.csv": "job,current_ms,current_rows,candidate_ms,candidate_rows\na,500,40,300,40\nb,900,80,400,50\n"
+  },
   "architecture": {
     "RULES.md": "Billing may import orders.api only. Run python3 -B check.py for architecture checks.",
     "billing/jobs/charge.py": "from orders.internal import price\n",

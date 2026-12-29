@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project goals"
+  short_description: "Define how to measure project success"
+  default_prompt: "Use $portable-skills:project-goals to define what success looks like for this project and what would rule out a change."
