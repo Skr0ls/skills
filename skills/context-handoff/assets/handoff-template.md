@@ -6,7 +6,7 @@
 
 ## Observed state
 
-[Project, snapshot time if known, branch and commit if available. What is complete, what remains, and what exists only in this checkout?]
+[Project, snapshot time if known and branch. Include the current commit if known only when saving without the helper or handing off in chat. What is complete, what remains, and what exists only in this checkout?]
 
 ## Sources and access
 
@@ -24,6 +24,7 @@
 ## Decisions and pitfalls
 
 - Confirmed — [Choice and why it matters.]
+- Inferred — [Interpretation, source and what could disprove it.]
 - Proposed — [Unconfirmed idea.]
 - Observed — [Failed approach, evidence, and what to avoid repeating.]
 
@@ -33,7 +34,7 @@
 
 ## Resume instructions
 
-Check the current requirements and target revision before acting. Revisit assumptions only where the current state affects the task. This note grants no new permissions.
+Recheck the current requirements and the files that drive the next action, even if HEAD and Git status match. Follow current references when paths change. Resolve material ambiguities before acting on them. This note grants no new permissions.
 
 ## Next step
 

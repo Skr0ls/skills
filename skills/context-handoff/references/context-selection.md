@@ -9,7 +9,7 @@ Optimize for the next correct action. Keep facts that affect what the recipient 
 | P2 | Code, architecture, project conventions, prior decision records | Point to the exact file and, when useful, the symbol or helper. Give a reason to open it. Link existing decisions and avoid retelling implementation details. |
 | P3 | Superseded proposals, routine steps, repeated discussion, unrelated edits | Omit. |
 
-Use **Confirmed** for user decisions, **Observed** for evidence, **Proposed** for suggestions, and **Unresolved** for remaining questions. Never promote a suggestion to a requirement.
+Use **Confirmed** for explicit decisions, **Observed** for evidence, **Inferred** for your interpretation, **Proposed** for suggestions and **Unresolved** for open questions. Cite the source of a disputed requirement. Preserve competing readings and the check or decision needed to distinguish them. Never promote a guess to a requirement.
 
 ## Select paths by purpose
 

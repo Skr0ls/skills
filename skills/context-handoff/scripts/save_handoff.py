@@ -3,9 +3,23 @@
 import argparse
 import os
 import re
+import subprocess
 import sys
 from itertools import count
 from pathlib import Path
+
+
+def current_commit() -> str | None:
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=True, timeout=5,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+
+    oid = result.stdout.strip()
+    return oid.decode("ascii") if re.fullmatch(rb"[0-9a-f]{40}(?:[0-9a-f]{24})?", oid) else None
 
 
 def save(topic: str, text: str) -> Path:
@@ -13,6 +27,14 @@ def save(topic: str, text: str) -> Path:
         raise ValueError("use a kebab-case topic of up to 64 characters")
     if not text.strip():
         raise ValueError("empty handoff")
+
+    if commit := current_commit():
+        revision = f"Git HEAD at save time: `{commit}`"
+        title, _, body = text.partition("\n")
+        if title.startswith("# "):
+            text = f"{title}\n\n{revision}\n{body}"
+        else:
+            text = f"{revision}\n\n{text}"
     content = text.encode("utf-8")
 
     folder = Path.cwd()
@@ -40,7 +62,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description=__doc__,
         epilog="Run from the project root. Creates a new .ai/handoffs/<topic>.md "
-               "with a numeric suffix if needed. Example: save_handoff.py api-review < brief.md",
+               "with a numeric suffix if needed. Records Git HEAD when available. "
+               "Example: save_handoff.py api-review < brief.md",
     )
     parser.add_argument("topic", help="kebab-case filename stem, up to 64 characters")
     args = parser.parse_args()

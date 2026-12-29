@@ -38,7 +38,7 @@ class HandoffTests(unittest.TestCase):
     def save(self, topic: str, text: str) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [sys.executable, SCRIPTS / "save_handoff.py", topic], cwd=self.root,
-            input=text, capture_output=True, encoding="utf-8", check=False,
+            input=text, capture_output=True, encoding="utf-8", check=False, env=self.env,
         )
 
     @unittest.skipUnless(shutil.which("git"), "requires Git")
@@ -205,6 +205,37 @@ class HandoffTests(unittest.TestCase):
                 self.assertEqual(path.stat().st_mode & 0o077, 0)
         self.assertEqual((folder / "fix.md").read_text(encoding="utf-8"), "# Handoff — first\n")
         self.assertEqual((folder / "fix-2.md").read_text(encoding="utf-8"), "Second")
+
+    @unittest.skipUnless(shutil.which("git"), "requires Git")
+    def test_save_records_head_at_each_save_without_touching_the_index(self) -> None:
+        self.git("init", "-q")
+        folder = self.root / ".ai/handoffs"
+        self.assertEqual(self.save("new", "No commits").returncode, 0)
+        self.assertEqual((folder / "new.md").read_bytes(), b"No commits")
+
+        for topic, title in (("first", "# Handoff — test\n\n"), ("second", "")):
+            self.git("commit", "--allow-empty", "-qm", topic)
+            commit = self.git("rev-parse", "HEAD")
+            target = self.root / "draft"
+            target.write_text(topic, encoding="utf-8")
+            self.git("add", target.name)
+            index = self.root / ".git/index"
+            before = index.read_bytes()
+
+            result = self.save(topic, title + "Next step\n")
+
+            path = folder / f"{topic}.md"
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(result.stdout, f"Resume from {path}\n")
+            expected = f"{title}Git HEAD at save time: `{commit}`\n\nNext step\n"
+            self.assertEqual(path.read_bytes(), expected.encode("utf-8"))
+            self.assertEqual(index.read_bytes(), before)
+
+    def test_save_without_git_preserves_input(self) -> None:
+        self.env["PATH"] = ""
+        result = self.save("offline", "Local note")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual((self.root / ".ai/handoffs/offline.md").read_bytes(), b"Local note")
 
     def test_rejects_bad_topic_or_empty_content_before_writing(self) -> None:
         for topic, body in (("../outside", "note"), ("nested/path", "note"), ("task", " \n")):

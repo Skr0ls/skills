@@ -151,7 +151,7 @@ Give the agent working on your task access to the [context-handoff directory](..
 
 > Prepare a brief handoff for a new chat. Keep the failed approaches, the reason we rejected retries, and which tests still need to run.
 
-The helper saves and verifies a Markdown file under `.ai/handoffs/` in the target project. The agent returns one line you can paste directly into the next chat.
+The helper saves and verifies a Markdown file under `.ai/handoffs/` in the target project. It records the current Git commit when available. Uncommitted files can change under the same commit, so the recipient should recheck the sources for the next step. The agent returns one line you can paste directly into the next chat.
 
 ```text
 Resume from /absolute/path/to/.ai/handoffs/payment-refactoring.md
