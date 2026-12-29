@@ -52,11 +52,43 @@ def exact_keys(data: object, expected: set[str], where: str) -> None:
         raise ValueError(f"{where}: missing {missing}, unexpected {extra}")
 
 
-def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool) -> dict[str, Any]:
+def report_data(groups: dict[str, Counter[str]], criteria: dict[tuple[str, str], Counter[str]],
+                total: int, disputes: int) -> dict[str, Any]:
+    def bounds(counts: Counter[str]) -> list[int]:
+        return [counts["passed"], counts["passed"] + counts["disputed"], counts["total"]]
+
+    columns = ["Confirmed", "Possible", "Checks"]
+    return {
+        "title": "Skill evaluation",
+        "summary": "Confirmed counts stable passes. Possible includes every disputed check. "
+                   "Overlapping ranges leave the comparison open.",
+        "sections": [
+            {"title": "Agreement", "blocks": [
+                {"type": "metrics", "items": [
+                    {"label": "Checks", "value": total},
+                    {"label": "Stable", "value": total - disputes},
+                    {"label": "Disputed", "value": disputes},
+                ]},
+            ]},
+            {"title": "Score bounds", "blocks": [
+                {"type": "table", "columns": ["Group", *columns],
+                 "rows": [[name, *bounds(counts)] for name, counts in sorted(groups.items())]},
+                {"type": "details", "title": "By criterion", "blocks": [
+                    {"type": "table", "columns": ["Criterion", "Group", *columns],
+                     "rows": [[label, name, *bounds(counts)] for (label, name), counts in sorted(criteria.items())]},
+                ]},
+            ]},
+        ],
+    }
+
+
+def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool,
+          *, report: bool = False) -> dict[str, Any]:
     for number, results in enumerate(passes, 1):
         exact_keys(results, set(key), f"pass {number}")
 
     groups: dict[str, Counter[str]] = {}
+    criteria: dict[tuple[str, str], Counter[str]] = {}
     totals: Counter[str] = Counter()
     disputed = []
     false_accepts = []
@@ -76,7 +108,6 @@ def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool) ->
         for number, results in enumerate(passes, 1):
             exact_keys(results[name], set(expected), f"pass {number}, {name}")
 
-        counts = groups.setdefault(group, Counter())
         for label, wanted in expected.items():
             present = []
             for number, results in enumerate(passes, 1):
@@ -88,6 +119,7 @@ def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool) ->
                 present.append(quote is not None)
 
             totals[label] += 1
+            counts = criteria.setdefault((label, group), Counter())
             counts["total"] += 1
             if len(set(present)) > 1:
                 disputed.append({"answer": name, "criterion": label, "present": present})
@@ -98,10 +130,15 @@ def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool) ->
                 errors = false_rejects if wanted else false_accepts
                 errors.append({"answer": name, "criterion": label})
 
+    for (_, group), counts in criteria.items():
+        groups.setdefault(group, Counter()).update(counts)
     total = sum(totals.values())
     if calibrate:
         return {"total": total, "excerpts": excerpts,
                 "false_accepts": false_accepts, "false_rejects": false_rejects}
+
+    if report:
+        return {"document": report_data(groups, criteria, total, len(disputed)), "disputed": disputed}
 
     affected = Counter(row["criterion"] for row in disputed)
     return {
@@ -124,6 +161,8 @@ def main() -> None:
     )
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--calibrate", action="store_true", help="compare one pass with known labels")
+    mode.add_argument("--report", action="store_true",
+                      help="emit aggregate report JSON for the HTML renderer, retaining exit 1 for disputes")
     mode.add_argument("--schema", action="store_true",
                       help="emit JSON Schema from a layout mapping blind answer IDs to criterion ID lists")
     parser.add_argument("source", type=Path, help="private JSON key (group, text, expected) or layout for --schema")
@@ -145,11 +184,11 @@ def main() -> None:
         files = [path.stat() for path in args.passes]
         if len({(f.st_dev, f.st_ino) for f in files}) != len(files):
             raise ValueError("repeated pass file")
-        report = check(source, [load(path) for path in args.passes], args.calibrate)
+        report = check(source, [load(path) for path in args.passes], args.calibrate, report=args.report)
     except (OSError, ValueError) as error:
         parser.error(str(error))
 
-    print(json.dumps(report, sort_keys=True))
+    print(json.dumps(report["document"] if args.report else report, sort_keys=True))
     if report.get("disputed") or report.get("false_accepts") or report.get("false_rejects"):
         sys.exit(1)
 

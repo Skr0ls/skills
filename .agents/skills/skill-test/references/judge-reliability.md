@@ -77,3 +77,19 @@ python3 -IBS scripts/check_judgments.py "$work/key.json" "$work/first.json" "$wo
 Run independent sessions in shuffled and reversed order with identical texts and rules. Compare presence per answer and criterion, allowing different valid excerpts. Any disagreement remains disputed even if a majority agrees.
 
 Recheck each dispute alone with the frozen rule, then inspect the evidence. Record any resolution and reason separately. Escalate unresolved interpretations for human review. Keep disputed cells in the denominator. The lower bound counts stable passes and the upper adds all disputes. These are sensitivity bounds, not statistical confidence intervals. If they overlap, withhold a winner on this metric. Even separated bounds apply only to comparable cases with identical weights.
+
+## Export an HTML report
+
+After calibration and evidence checks, run from the skill-test directory. Use a fresh private directory outside the checkout for the report. Keep the standard checker output for the full audit trail.
+
+```sh
+out=$(mktemp -d) || exit 2
+status=0
+python3 -IBS scripts/check_judgments.py --report "$work/key.json" "$work/first.json" "$work/reversed.json" > "$out/report.json" || status=$?
+case "$status" in
+  0|1) python3 -IBS ../report/scripts/render_report.py "$out/report.html" < "$out/report.json" ;;
+  *) exit "$status" ;;
+esac
+```
+
+Exit 1 retains the disputed checks in the upper bound. Exit 2 produces no usable data. The export includes group and criterion labels, never answer IDs, excerpts or prompts. Check that the labels themselves are safe. Counts refer to individual checks. Compute joint pass rates from matched answers, never from marginal totals. For additional measurements or a localized explanation, extend the JSON using the [report format](../../report/references/format.md) and render to a fresh path. Preserve the bounds, denominators and interpretation limits.

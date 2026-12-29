@@ -3,8 +3,8 @@ name: skill-test
 description: >-
   Run behavioral evals for a repository skill or validate its graders.
   Use for "test readme-audit", "check this grader against bad reviews", or
-  "compare this skill with its previous revision". Skip static reviews of
-  SKILL.md, ordinary skill use and requests to run only the unit tests.
+  "compare this skill with its previous revision". Skip formatting completed results,
+  static reviews of SKILL.md, ordinary skill use and unit tests alone.
 metadata:
   internal: "true"
 ---
@@ -15,7 +15,7 @@ Work as the test coordinator. Keep the checkout and installed skills unchanged. 
 
 ## Freeze the cases
 
-1. Resolve the target in `skills/<name>/`, including its linked resources. Use the working tree by default. Check the target against the user's intended task and its closest competing description.
+1. Resolve the target and its linked resources in `skills/<name>/` or, for a maintainer skill, `.agents/skills/<name>/`. Use the working tree by default. Check the target against the user's intended task and its closest competing description.
 2. Reuse [the README pair](references/readme-audit.md) or the [code review suite](../../../evals/code-review/README.md) when applicable. Otherwise pair a realistic trigger with a nearby skip. Include a valid change that should produce no alarm. Keep a direct invocation separate from natural selection.
 3. Before any run, record the exact prompts, input files, expected selection, observable success criteria, forbidden outcomes, and allowed file changes for each case. Define the expected alternative on a skip, including when no skill fits. Keep the answer key outside the trial.
 
@@ -43,3 +43,7 @@ For subjective comparisons, allow ties. Judge the same answers independently in 
 # Output
 
 Report selection, required actions, outcome and side effects separately per case. Mark each pass, fail or unverified with evidence. Flag unexpected writes even on correct answers. Compare time, commands and tokens when recorded. Include calibration errors, denominators, limitations, the smallest reproduction and evidence paths. Propose sanitized regressions for real failures. Leave fixes and new permanent cases to a separate request.
+
+## Optional HTML report
+
+Only on request, use the internal [report skill](../report/SKILL.md) with the saved results. For a calibrated comparison, run the [checker](scripts/check_judgments.py) again with `--report` and the same key and validated passes. Follow the [export steps](references/judge-reliability.md#export-an-html-report). Keep the original scores and evidence. Skip a new trial when the user only wants to present existing results.
