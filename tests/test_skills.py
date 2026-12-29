@@ -80,7 +80,8 @@ class PluginTests(unittest.TestCase):
         entry = Path(package["exports"]["."])
         self.assertTrue((ROOT / entry).is_file())
         self.assertIn(entry.as_posix(), package["files"])
-        self.assertIn("skills", package["files"])
+        self.assertIn("skills/*/SKILL.md", package["files"])
+        self.assertNotIn("skills", package["files"])
         self.assertNotIn(".agents", package["files"])
 
     def test_codex_menu_labels_and_starter_prompts(self) -> None:

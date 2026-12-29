@@ -8,5 +8,13 @@
   "exports": {
     ".": "./integrations/opencode/index.js"
   },
-  "files": ["integrations/opencode/index.js", "skills"]
+  "files": [
+    "integrations/opencode/index.js",
+    "skills/*/SKILL.md",
+    "skills/*/agents/openai.yaml",
+    "skills/*/assets/*.html",
+    "skills/*/assets/*.md",
+    "skills/*/references/*.md",
+    "skills/*/scripts/*.py"
+  ]
 }
