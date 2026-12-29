@@ -3,6 +3,7 @@
 import argparse
 import json
 import runpy
+import secrets
 import subprocess
 import sys
 from html import escape
@@ -86,7 +87,8 @@ def render_settled(decisions: object, label: object) -> str:
     )
 
 
-def render_item(item: object, seen: set[int], recommended: str, custom: str, *, mermaid: bool) -> str:
+def render_item(item: object, seen: set[int], recommended: str, custom: str, *,
+                prefix: str, mermaid: bool) -> str:
     if not isinstance(item, dict):
         raise ValueError("each item must be an object")
 
@@ -113,10 +115,10 @@ def render_item(item: object, seen: set[int], recommended: str, custom: str, *, 
         for code, choice in zip(codes, choices)
     )
     return (
-        f'<details id="p{number}" open><summary>{number}. {question}</summary>'
+        f'<details id="{prefix}p{number}" open><summary>{number}. {question}</summary>'
         f'{illustration(item, codes, mermaid=mermaid)}{buttons}'
-        f'<button type="button" aria-expanded="false" aria-controls="custom{number}">{custom}</button>'
-        f'<textarea id="custom{number}" name="{number}" aria-label="{number}. {custom}" '
+        f'<button type="button" aria-expanded="false" aria-controls="{prefix}custom{number}">{custom}</button>'
+        f'<textarea id="{prefix}custom{number}" name="{number}" aria-label="{number}. {custom}" '
         f'rows="3" hidden></textarea></details>'
     )
 
@@ -138,11 +140,18 @@ def render(data: object, *, fragment: bool, mermaid: bool = False) -> str:
     copy_failed = plain(labels.get("copy_failed", "Automatic copy failed. Copy the reply above manually."), "copy_failed")
 
     settled = render_settled(data.get("settled", []), labels.get("settled", "Already decided"))
+    # Inline rounds can share a document and reuse the same question numbers.
+    uid = f"plan-{secrets.token_hex(8)}" if fragment else "plan-proposal"
+    prefix = f"{uid}-" if fragment else ""
     seen: set[int] = set()
-    rows = "\n".join(render_item(item, seen, recommended, custom, mermaid=mermaid) for item in items)
+    rows = "\n".join(
+        render_item(item, seen, recommended, custom, prefix=prefix, mermaid=mermaid)
+        for item in items
+    )
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
     content = template.substitute(
-        title=title, settled=settled, rows=rows, total=len(items), copy=copy, copy_failed=copy_failed
+        uid=uid, title=title, settled=settled, rows=rows,
+        total=len(items), copy=copy, copy_failed=copy_failed,
     )
     if fragment:
         return content

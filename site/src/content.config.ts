@@ -32,7 +32,7 @@ function interactivePlan() {
     input: JSON.stringify(planDemo),
     encoding: 'utf8',
   });
-  return '<div class="not-content" data-pagefind-ignore>\n' + fragment + '\n</div>';
+  return '<div id="plan-proposal" class="not-content" data-pagefind-ignore>\n' + fragment + '\n</div>';
 }
 
 function siteLinks(text: string) {

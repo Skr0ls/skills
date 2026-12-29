@@ -39,7 +39,7 @@ class PlanProposalTests(unittest.TestCase):
         self.assertNotIn("<html>", page)
         self.assertNotIn(attack, page)
         self.assertIn("&lt;script&gt;", page)
-        self.assertIn('<details id="p3" open>', page)
+        self.assertRegex(page, r'<details id="plan-[0-9a-f]+-p3" open>')
         self.assertIn("<summary>3. How should &lt;local&gt; edits be handled?</summary>", page)
         self.assertIn("Keep &lt;local&gt; edits.", page)
         self.assertIn("A &amp; B", page)
@@ -59,15 +59,15 @@ class PlanProposalTests(unittest.TestCase):
                 page = render(plan, fragment=fragment)
                 self.assertIn('<details class="settled"><summary>Agreed &lt;today&gt; (2)</summary>', page)
                 self.assertIn("<li>Keep &lt;local&gt; edits.</li><li>Review A &amp; B.</li>", page)
-                self.assertLess(page.index("</details>"), page.index('<details id="p3"'))
+                self.assertLess(page.index("</details>"), page.index('<details id="'))
                 self.assertEqual(page.count('aria-pressed="false"'), 3)
                 self.assertIn('<span class="count">0</span> / 1', page)
 
     def test_settled_is_optional_and_validates_plain_text(self) -> None:
         plan = {"title": "Plan", "items": [self.item]}
-        page = render(plan, fragment=True)
+        page = render(plan, fragment=False)
         self.assertNotIn('class="settled"', page)
-        self.assertEqual(render(dict(plan, settled=[]), fragment=True), page)
+        self.assertEqual(render(dict(plan, settled=[]), fragment=False), page)
         self.assertIn("<summary>Already decided (1)</summary>", render(dict(plan, settled=["Keep edits"]), fragment=True))
 
         for invalid in (None, "Keep edits", {}, [" "], ["Keep edits", 1]):
@@ -154,7 +154,7 @@ class PlanProposalTests(unittest.TestCase):
                           fragment=True, mermaid=True)
             run.assert_not_called()
         self.assertEqual(page.count('class="ps-trace"'), 1)
-        self.assertLess(page.index('id="p3"'), page.index('class="ps-trace"'))
+        self.assertLess(page.index('<details id="'), page.index('class="ps-trace"'))
         self.assertLess(page.index("3A</strong>Keep"), page.index("3B</strong>Abort"))
         self.assertLess(page.index("3B</strong>Abort"), page.index('value="3A"'))
         self.assertIn('data-pause="1"', page)
@@ -202,7 +202,7 @@ class PlanProposalTests(unittest.TestCase):
     def test_custom_answer_is_localized_and_bound_to_each_question(self) -> None:
         labels = {"custom": 'My "own" <answer>'}
         items = [self.item, dict(self.item, id=8)]
-        page = render({"title": "Plan", "items": items, "labels": labels}, fragment=True)
+        page = render({"title": "Plan", "items": items, "labels": labels}, fragment=False)
 
         self.assertEqual(page.count("<textarea "), 2)
         for number in (3, 8):
@@ -237,8 +237,9 @@ class PlanProposalTests(unittest.TestCase):
         return stdout.buffer.getvalue().decode().strip(), stderr.getvalue()
 
     def test_fragment_stdout_and_empty_cleanup_leave_no_files(self) -> None:
-        page, warning = self.run_cli(None, "--fragment")
-        expected = render({"title": "Retry policy", "items": [self.item]}, fragment=True)
+        with patch("secrets.token_hex", return_value="abcd"):
+            page, warning = self.run_cli(None, "--fragment")
+            expected = render({"title": "Retry policy", "items": [self.item]}, fragment=True)
         self.assertEqual(page, expected.strip())
         self.assertEqual(warning, "")
         self.assertIn("Removed 0", self.run_cli(None, "--clean")[0])

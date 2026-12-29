@@ -1,39 +1,39 @@
-<div id="plan-proposal">
+<div id="$uid">
   <style>
-    #plan-proposal {overflow-wrap:anywhere;--line:color-mix(in srgb,currentColor 20%,transparent);--tint:color-mix(in srgb,currentColor 5%,transparent);--accent:light-dark(#11685d,#74dfc9)}
-    #plan-proposal h2 {margin:0 0 .4em;font-size:1.45em;font-weight:650}
-    #plan-proposal .settled {margin:.8em 0 1em;padding:0;border:0;background:var(--tint);border-radius:.6em;font-size:.94em}
-    #plan-proposal .settled summary {padding:.75em 1em}
-    #plan-proposal .settled ul {margin:0;padding:0 1em .75em;padding-inline-start:2.25em}
-    #plan-proposal .settled li+li {margin-top:.25em}
-    #plan-proposal details {border-top:1px solid var(--line);padding-bottom:.5em}
-    #plan-proposal summary {cursor:pointer;padding:.85em 0;font-weight:600}
-    #plan-proposal figure {margin:0 0 1em;text-align:center}
-    #plan-proposal .comparisons {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:.75em}
-    #plan-proposal figure img {display:block;max-width:100%;margin:auto;border-radius:.5em}
-    #plan-proposal figure pre {text-align:start;background:var(--tint);padding:.8em;white-space:pre-wrap}
-    #plan-proposal figcaption {margin-top:.4em;font-size:.9em}
-    #plan-proposal button {font:inherit;color:inherit;display:flex;align-items:baseline;text-align:start;padding:.75em .9em;gap:.8em;background:transparent;border:1px solid var(--line);border-radius:.6em;cursor:pointer}
-    #plan-proposal details>button {width:100%;margin-bottom:.55em}
-    #plan-proposal button[aria-expanded] {border-style:dashed;font-weight:500;align-items:center;padding-block:.55em}
-    #plan-proposal button[aria-expanded]::before {content:"+";width:2ch;text-align:center;font-family:monospace}
-    #plan-proposal button[aria-expanded=true]::before {content:"−"}
-    #plan-proposal textarea {font:inherit;color:inherit;background:var(--tint);box-sizing:border-box;width:100%;padding:.75em;border:1px solid var(--accent);border-radius:.6em;resize:vertical}
-    #plan-proposal b {min-width:2ch;font:600 1em monospace}
-    #plan-proposal strong {font-weight:550}
-    #plan-proposal small {display:inline-block;font-size:.78em;font-weight:600;border-radius:.35em;padding:.1em .5em;background:var(--tint)}
-    #plan-proposal button span span {display:block;margin-top:.2em;opacity:.8}
-    #plan-proposal button:hover {background:var(--tint)}
-    #plan-proposal button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
-    #plan-proposal button[aria-pressed=true] b {color:var(--accent)}
-    #plan-proposal button[aria-pressed=true]::after {content:"✓";margin-inline-start:auto;color:var(--accent);font-weight:bold}
-    #plan-proposal :is(button,textarea):focus-visible {outline:3px double currentColor}
-    #plan-proposal footer {display:flex;flex-wrap:wrap;align-items:center;gap:.8em;padding:.8em 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-    #plan-proposal footer>span {opacity:.75;font-size:.9em}
-    #plan-proposal output {flex:1;text-align:end;font:600 1em monospace;user-select:all}
-    #plan-proposal output.mixed {order:-1;flex-basis:100%;white-space:pre-wrap;text-align:start;font:inherit}
-    #plan-proposal footer button {margin-inline-start:auto;padding:.5em .9em;font-weight:550;background:var(--tint)}
-    #plan-proposal button:disabled {opacity:.5;cursor:default}
+    #$uid {overflow-wrap:anywhere;--line:color-mix(in srgb,currentColor 20%,transparent);--tint:color-mix(in srgb,currentColor 5%,transparent);--accent:light-dark(#11685d,#74dfc9)}
+    #$uid h2 {margin:0 0 .4em;font-size:1.45em;font-weight:650}
+    #$uid .settled {margin:.8em 0 1em;padding:0;border:0;background:var(--tint);border-radius:.6em;font-size:.94em}
+    #$uid .settled summary {padding:.75em 1em}
+    #$uid .settled ul {margin:0;padding:0 1em .75em;padding-inline-start:2.25em}
+    #$uid .settled li+li {margin-top:.25em}
+    #$uid details {border-top:1px solid var(--line);padding-bottom:.5em}
+    #$uid summary {cursor:pointer;padding:.85em 0;font-weight:600}
+    #$uid figure {margin:0 0 1em;text-align:center}
+    #$uid .comparisons {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:.75em}
+    #$uid figure img {display:block;max-width:100%;margin:auto;border-radius:.5em}
+    #$uid figure pre {text-align:start;background:var(--tint);padding:.8em;white-space:pre-wrap}
+    #$uid figcaption {margin-top:.4em;font-size:.9em}
+    #$uid button {font:inherit;color:inherit;display:flex;align-items:baseline;text-align:start;padding:.75em .9em;gap:.8em;background:transparent;border:1px solid var(--line);border-radius:.6em;cursor:pointer}
+    #$uid details>button {width:100%;margin-bottom:.55em}
+    #$uid button[aria-expanded] {border-style:dashed;font-weight:500;align-items:center;padding-block:.55em}
+    #$uid button[aria-expanded]::before {content:"+";width:2ch;text-align:center;font-family:monospace}
+    #$uid button[aria-expanded=true]::before {content:"−"}
+    #$uid textarea {font:inherit;color:inherit;background:var(--tint);box-sizing:border-box;width:100%;padding:.75em;border:1px solid var(--accent);border-radius:.6em;resize:vertical}
+    #$uid b {min-width:2ch;font:600 1em monospace}
+    #$uid strong {font-weight:550}
+    #$uid small {display:inline-block;font-size:.78em;font-weight:600;border-radius:.35em;padding:.1em .5em;background:var(--tint)}
+    #$uid button span span {display:block;margin-top:.2em;opacity:.8}
+    #$uid button:hover {background:var(--tint)}
+    #$uid button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+    #$uid button[aria-pressed=true] b {color:var(--accent)}
+    #$uid button[aria-pressed=true]::after {content:"✓";margin-inline-start:auto;color:var(--accent);font-weight:bold}
+    #$uid :is(button,textarea):focus-visible {outline:3px double currentColor}
+    #$uid footer {display:flex;flex-wrap:wrap;align-items:center;gap:.8em;padding:.8em 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+    #$uid footer>span {opacity:.75;font-size:.9em}
+    #$uid output {flex:1;text-align:end;font:600 1em monospace;user-select:all}
+    #$uid output.mixed {order:-1;flex-basis:100%;white-space:pre-wrap;text-align:start;font:inherit}
+    #$uid footer button {margin-inline-start:auto;padding:.5em .9em;font-weight:550;background:var(--tint)}
+    #$uid button:disabled {opacity:.5;cursor:default}
   </style>
   <h2>$title</h2>
   $settled
@@ -47,7 +47,7 @@
 </div>
 <script>
 (() => {
-  const root = document.getElementById("plan-proposal");
+  const root = document.getElementById("$uid");
   const reply = root.querySelector("output");
   const count = root.querySelector(".count");
   const copy = root.querySelector("footer button");
