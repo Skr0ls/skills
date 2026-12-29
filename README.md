@@ -63,6 +63,14 @@ copilot skill list
 
 Look under **Plugin skills**. A personal or project skill with the same name can hide a plugin skill. Check `copilot skill list --json` for the winning source and path.
 
+**[Cursor](https://cursor.com/docs/plugins)** (local plugin)
+
+Clone once, then reload Cursor. Local plugin imports must be allowed. For one CLI session instead, run `cursor-agent --plugin-dir /absolute/path/to/skills-repo` from your project.
+
+```sh
+git clone https://github.com/Skr0ls/skills.git "$HOME/.cursor/plugins/local/portable-skills"
+```
+
 **[Antigravity CLI](https://antigravity.google/docs/plugins/)** (tested with 1.5.3)
 
 Install from a fresh clone. The client copies the directory, so avoid a working tree with private files.
@@ -83,7 +91,7 @@ npx skills add Skr0ls/skills/skills --global --agent opencode --skill grill-me p
 
 ### Try it
 
-Start a fresh session in your project. Look for `portable-skills:grill-me` in Codex, Claude Code or GitHub Copilot CLI. In Kimi Code, type `/skill:portable-skills:grill-me`. In Antigravity, search for `grill-me` in the slash menu. In OpenCode or after a selective install, ask for `grill-me` by name. You can also give an agent the [skill directory](skills/grill-me/) directly.
+Start a fresh session in your project. Look for `portable-skills:grill-me` in Codex, Claude Code or GitHub Copilot CLI. In Kimi Code, type `/skill:portable-skills:grill-me`. In Cursor or Antigravity, search for `grill-me` in the slash menu. In OpenCode or after a selective install, ask for `grill-me` by name. You can also give an agent the [skill directory](skills/grill-me/) directly.
 
 > Grill me on this plan. If a CSV import times out, the client resends the file. The server recognizes retries by file contents. Users can also import the same file twice on purpose.
 
@@ -125,6 +133,7 @@ With the full plugin, choose a command and append your request. For example, aft
 | OpenCode 2 (interactive) | `/ps-review` |
 | Kimi Code | `/skill:portable-skills:ps-review` |
 | GitHub Copilot CLI | `/portable-skills:ps-review` |
+| Cursor | Type `/` and select `ps-review`. |
 | Antigravity CLI (interactive) | `/ps-review` |
 
 In Codex CLI, type `$portable-skills:ps-` to narrow the menu to this plugin's commands. In a shell, quote the prompt with single quotes so the shell preserves `$`.
@@ -396,6 +405,10 @@ copilot plugin list
 ```
 
 Start a new session. To uninstall, run `copilot plugin uninstall portable-skills@skr0ls`.
+
+### Cursor local plugin
+
+Run `git -C "$HOME/.cursor/plugins/local/portable-skills" pull --ff-only` and reload Cursor. To uninstall, move the clone outside the local plugins directory. For a one-session mount, update the source checkout and restart with the same `--plugin-dir`.
 
 ### Antigravity CLI plugin
 

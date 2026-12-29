@@ -55,7 +55,7 @@ class RoutingTests(unittest.TestCase):
 class PluginTests(unittest.TestCase):
     def test_clients_share_plugin_identity_and_version(self) -> None:
         codex = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
-        for folder in (".claude-plugin", ".kimi-plugin"):
+        for folder in (".claude-plugin", ".kimi-plugin", ".cursor-plugin"):
             with self.subTest(folder=folder):
                 manifest = json.loads((ROOT / folder / "plugin.json").read_text(encoding="utf-8"))
                 self.assertEqual(codex["version"], manifest["version"])
@@ -65,16 +65,20 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(package["version"], codex["version"])
         self.assertEqual(package["name"], f"opencode-{codex['name']}")
 
-        for folder in (".agents/plugins", ".claude-plugin"):
+        for folder in (".agents/plugins", ".claude-plugin", ".cursor-plugin"):
             with self.subTest(folder=folder):
                 path = ROOT / folder / "marketplace.json"
                 marketplace = json.loads(path.read_text(encoding="utf-8"))
                 self.assertEqual(marketplace["name"], "skr0ls")
-                self.assertIn(codex["name"], [p["name"] for p in marketplace["plugins"]])
+                sources = {p["name"]: p["source"] for p in marketplace["plugins"]}
+                self.assertIn(codex["name"], sources)
+                if folder != ".agents/plugins":
+                    self.assertEqual(sources[codex["name"]], "./")
 
     def test_native_plugins_ship_the_portable_catalog(self) -> None:
-        kimi = json.loads((ROOT / ".kimi-plugin/plugin.json").read_text(encoding="utf-8"))
-        self.assertEqual(Path(kimi["skills"]), Path("skills"))
+        for folder in (".kimi-plugin", ".cursor-plugin"):
+            manifest = json.loads((ROOT / folder / "plugin.json").read_text(encoding="utf-8"))
+            self.assertEqual(Path(manifest["skills"]), Path("skills"))
 
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         entry = Path(package["exports"]["."])

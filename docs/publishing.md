@@ -4,7 +4,7 @@ The [GitHub marketplace commands](../README.md#install-the-plugin) work independ
 
 ## Check the release
 
-Update the version together in [the portable manifest](../plugin.json), [Claude Code](../.claude-plugin/plugin.json), [Kimi Code](../.kimi-plugin/plugin.json) and [OpenCode](../package.json). Commit the changes before testing.
+Update the version together in [the portable manifest](../plugin.json), [Claude Code](../.claude-plugin/plugin.json), [Kimi Code](../.kimi-plugin/plugin.json), [Cursor](../.cursor-plugin/plugin.json) and [OpenCode](../package.json). Commit the changes before testing.
 
 Clients can cache ignored files even when `git status` is clean. From the repository root, activate the [Python environment](../README.md#add-a-skill) and extract only the committed files into a fresh directory. Keep the environment outside the extracted tree.
 
@@ -25,11 +25,12 @@ Run the [OpenCode and browser checks](../README.md#check-your-work) in the extra
 - In Kimi Code, check `/plugins info portable-skills` and try `/skill:portable-skills:grill-me` with a sample plan. Verify that only the public catalog appears under this plugin.
 - In both installations, render a sample `plan-proposal` fragment using the installed helper and template. Check the [public commands](../README.md#install-the-plugin) after publishing. OpenCode reads the Git package. Kimi uses the repository archive at the release tag.
 
-## Copilot CLI and Antigravity
+## Copilot CLI, Cursor and Antigravity
 
 Use the extracted repository root and an unrelated working directory in disposable profiles. Compare each inventory with `skills/*/SKILL.md`, including the six workflows. Check that no maintainer skills appear.
 
 - GitHub Copilot CLI uses the root manifest. Run `copilot plugin marketplace add "$stage/source"`, `copilot plugin install portable-skills@skr0ls` and `copilot skill list --json`. Filter by `source == "plugin"`. Repeat with the GitHub marketplace after publishing.
+- Check the [Cursor manifests](../.cursor-plugin/) against the [official schemas](https://github.com/cursor/plugins/tree/main/schemas). Start `cursor-agent --plugin-dir "$stage/source"` and check the skill menu in a signed-in session. Record manifest validation and interactive verification separately.
 - Antigravity uses the root manifest. Run `agy plugin validate "$stage/source" --json`, `agy plugin install "$stage/source"` and `agy plugin list --json`. The repository's `AGENTS.md` is for maintainers. A warning that it is ignored as a plugin rule is expected.
 
 ## Check the optional workflows

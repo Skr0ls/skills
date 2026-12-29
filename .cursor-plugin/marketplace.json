@@ -1,0 +1,7 @@
+{
+  "name": "skr0ls",
+  "owner": { "name": "Skr0ls" },
+  "plugins": [
+    { "name": "portable-skills", "source": "./" }
+  ]
+}
