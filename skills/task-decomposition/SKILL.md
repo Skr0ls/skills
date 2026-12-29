@@ -25,7 +25,7 @@ For a save-only request, check the agreed breakdown against current progress and
 
 ## Find reviewable changes
 
-1. Start with one PR. Split only for independently reviewable outcomes. Keep behavior, safeguards, tests and required docs together.
+1. Start with one PR. Even for a small diff, identify which risks a reviewer must reason about independently. Split when a change has its own acceptance check and would still be useful if the rest never shipped. Look for in-scope fixes that already benefit existing users. Keep behavior, safeguards, tests and required docs together.
 2. Could each merge stand if later PRs never ship? Reorder or combine if a consumer breaks or a safeguard arrives late. Avoid unused scaffolding, layer-only splits and tests that need a future fix.
 3. Group tasks into PRs by review purpose. Separate mechanical edits when independently useful. Suggest a child ticket only for a distinct outcome with its own acceptance check and a reason to track it separately, such as a different owner or delivery date. Reuse existing tickets. Never create one per PR by default.
 4. Order prerequisites before consumers. Identify what a human should review before dependent work starts. Allow parallel work only when contracts are settled and edits, fixtures, and shared state can stay independent. Show a short dependency graph when branches make the order hard to see.
