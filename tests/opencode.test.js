@@ -4,7 +4,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import plugin from '../integrations/opencode/index.js';
 
-const workflows = ['ps-debug', 'ps-design', 'ps-feedback', 'ps-refactor', 'ps-review', 'ps-ship'];
+const root = fileURLToPath(new URL('../skills/', import.meta.url));
+const catalog = readdirSync(root, { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(entry => entry.name)
+  .sort();
+const workflows = catalog.filter(id => id.startsWith('ps-'));
 
 test('registers portable skills once and keeps existing definitions', async () => {
   const skills = new Map();
@@ -21,11 +26,8 @@ test('registers portable skills once and keeps existing definitions', async () =
   };
   await plugin.setup(ctx);
 
-  const root = fileURLToPath(new URL('../skills/', import.meta.url));
-  const ids = readdirSync(root, { withFileTypes: true })
-    .filter(entry => entry.isDirectory() && !workflows.includes(entry.name))
-    .map(entry => entry.name);
-  expect([...skills.keys()].sort()).toEqual(ids.sort());
+  const ids = catalog.filter(id => !workflows.includes(id));
+  expect([...skills.keys()].sort()).toEqual(ids);
 
   for (const [id, skill] of skills) {
     expect(skill.name).toBe(id);
