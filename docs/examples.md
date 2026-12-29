@@ -325,9 +325,13 @@ The audit leaves files untouched. Each finding explains a concrete cost, a simpl
 
 Give your agent the [plan-proposal directory](../skills/plan-proposal/) and the outcome you want. For a critical interview about an existing plan, use [grill-me](#try-grill-me).
 
+Ask about one decision to keep the round focused. If conflicting requirements block the entire plan, the agent can use `grill-me` when available or show the conflict itself. A constraint affecting one branch leaves independent choices available.
+
 > Propose a plan for updating selected skills in two agents. Local edits must survive. Show me the decisions and alternatives before writing code.
 
-Each question shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
+For each viable approach, check what happens if someone edits a local file between preview and update. The new edit must survive. If a choice rules out an approach, its follow-up questions should disappear.
+
+Each decision with multiple options shows a recommended card (A) and alternatives (B–D). Nothing starts selected. Click a card to select it, another to switch, or the same one again to clear it.
 
 When the outcome differs by option, follow the same local edit through branches **1A** and **1B** to see which copies get updated. A local terminal can open a complex comparison in the browser. The agent also lists the choices and trade-offs in chat. A compatible chat can show both branches in one Mermaid diagram or a separate diagram per code. For HTML plans, `--mermaid` embeds SVG images using a trusted local Mermaid CLI (`mmdc`) supporting `--no-font-embed`. If rendering fails, the captions and source remain visible.
 
@@ -343,6 +347,8 @@ Choose **My own answer** to write a different proposal. Switching to a card keep
 1A
 3 — Install updates side by side and keep the previous version available.
 ```
+
+An unchanged question 2 still accepts `2B` from the first page. If the choices for 2 change, the replacement gets a new number, such as 4. A late `2B` then requires clarification and cannot approve `4B`.
 
 The [renderer](../skills/plan-proposal/scripts/render_plan.py) uses Python 3.10+ and the standard library. If the chat can run the interactive cards, the agent uses `--fragment` and shows the plan there without opening a browser. If the chat only shows static previews or text, a local agent uses `--open` when permitted to save the page and launch your default browser in one call. If the browser fails to start, you still get the file path and the choices in chat.
 

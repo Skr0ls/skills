@@ -53,11 +53,11 @@ Choose [grill-me](examples.md#try-grill-me) to find where a proposed design brea
 
 ## Agree on a design
 
-Append your proposal to the [ps-design command for your client](../README.md#run-a-workflow-command). The full plugin includes both supporting skills. Say which decisions you want to approve yourself.
+Start with [plan-proposal](examples.md#try-plan-proposal) to compare options. The [ps-design command](../README.md#run-a-workflow-command) is a shortcut for a design discussion that ends with an acceptance check. Say which decisions you want to approve yourself.
 
-- When one approach fits, the agent explains its limits and moves on unless you reserved that decision. Settled choices stay closed.
-- By default, `plan-proposal` groups independent decisions. If one answer affects only part of the design, you can still decide the other parts now. Dependent questions wait for that answer.
-- When a missing guarantee blocks the entire next step, `grill-me` asks one question and waits. Once you answer, the agent can compare the viable approaches. You can request a checkpoint at any time.
+- If the requirements conflict, the agent can use `grill-me` or show a counterexample itself. When the whole design depends on a trade-off, expect one numbered choice showing what each option gives up. A missing fact calls for a plain question.
+- After each reply, the agent checks which decisions still matter. You can settle independent choices together while one branch waits for clarification.
+- For each significant failure, look for how the options handle it and a concrete way to check the outcome.
 
 For example, suppose an offline display may have to go blank. Whether it may keep showing the current image determines whether you need to choose a cache. You can still decide how a separate controller reports faults in the same round.
 

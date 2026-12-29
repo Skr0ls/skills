@@ -9,10 +9,12 @@ description: >-
 
 Keep the project unchanged. Only create a private presentation outside the project when useful. Never start implementation from approval of a plan.
 
-1. Check the goal, constraints and relevant files. Resolve facts from evidence. For an agreed design, summarize actual choices directly. Ask one blocking question only if it changes the whole proposal.
-2. Present two to five independent decisions when possible, highest impact first. Include scope, failure handling and verification choices that survive either answer to the main question. Defer dependent choices. Skip settled requirements and routine steps.
-3. Compare under equal conditions. Exclude options violating hard requirements. Mark unknowns. Rank by the user's priorities and state what would change the ranking, such as a lower cost within the latency limit.
-4. With fewer than two viable options, explain the constraint or blocking check in chat without choice codes. Otherwise use a stable positive number and neutral question per decision. Give recommendation A's benefit and cost in at most two sentences. Show risks and assumptions. Give one to three realistic alternatives (B–D) with one sentence each on consequences. Never pad the list.
+1. Check the goal, constraints and relevant files. Resolve facts from evidence. Summarize an agreed design directly. Stay within scope. For one decision, stay on it.
+2. Before asking and after each reply, identify which later decisions each answer changes or removes. Defer those. Group independent choices, highest impact first, usually two to five. Flag a blocked branch and continue with unaffected choices. Skip votes on safeguards, settled requirements and routine steps.
+3. If a disputed assumption or conflict blocks the whole plan, test it with grill-me when available or show a counterexample yourself. Ask one question only if the answer changes the plan, then wait. For genuine trade-offs, use this proposal's numbered options even during grilling. Say which constraint each would relax and seek approval. Ask for a missing fact in plain text. Resume when clear.
+4. Compare under equal conditions. Exclude designs violating hard requirements. Mark unknowns. Rank by the user's priorities and say what would change the ranking.
+5. With fewer than two viable options, explain the constraint or check without codes. Otherwise use a neutral question. Give recommendation A's benefit and cost in at most two sentences. Show risks and assumptions. Give one to three realistic alternatives (B–D) with one sentence each on consequences. Never pad the list.
+6. For each material failure, explain how each option prevents or contains it. State shared safeguards once. Give a concrete check with a trigger and observable result, including overlapping attempts when relevant. Flag unverified safeguards.
 
 ## Illustrate a decision
 
@@ -25,6 +27,8 @@ Use short text steps for simple sequences. Use inline Mermaid only if the chat c
 If a diagram is unreadable, restate the same choices and codes in chat, one short text trace per branch. Avoid repeating the failed format in the summary.
 
 ## Present the round
+
+Before each round, check prior codes in this discussion, including earlier pages. Preserve codes and meanings for unchanged choices. For each new or revised question, use the next integer above the highest number ever shown, including retired numbers. Start at 1 only if none exist. Check for collisions before sending or rendering.
 
 Use the user's language and requested format. Keep simple questions in chat unless the user wants a page. Chat-only means no files or browser launch. Otherwise choose the first supported mode. Keep each question, short coded options, recommendation and trade-off in chat with one reply hint.
 
@@ -52,7 +56,7 @@ For a requested copy or attachment, use a new path without delivery flags. Each 
 - Explain once that users can select a card, write their own answer or skip each question. Ask them to send the drafted reply in chat. Copying sends nothing.
 - Read `2 — retry once after confirmation` as the user's own choice for question 2. Keep the wording and any indented continuation lines together. Clarify material ambiguity before treating it as agreed.
 - Interpret codes against the round actually shown, including older plans with different labels. In new rounds a bare number identifies only a question. An explicit "accept all" confirms the displayed recommendations. Never infer approval from a recommendation badge.
-- Wait. Apply only explicit choices. Clarify conflicting or unknown codes. Acknowledge changes briefly, keep unanswered items open, and revisit only affected decisions. Never reuse a code for a changed choice. Give revised options a fresh decision number.
+- Wait. Apply only explicit choices. Accept late replies to unchanged open options. For retired, conflicting, ambiguous or unknown codes, explain the mismatch and ask about that item only. Never transfer an old answer to a replacement. Keep other confirmed choices and unanswered items intact. Revisit only affected decisions.
 
 # Output
 
