@@ -25,25 +25,10 @@ Fill only material gaps in existing files. Propose policy trade-offs in chat and
 - Change only the requested clause or add it beside related guidance. An explicit removal needs no replacement. Preserve unrelated text, formatting, and pending edits. Do not bootstrap extra sections during a patch.
 - Skip an edit only when the effective scope, action, obligation level, and exceptions are equivalent. When narrowing "run tests after every change" to "only for API changes", remove the broader obligation. Check what still applies outside the new scope, including inherited rules.
 
-## Compress
+## Optional procedures
 
-Shorten only on request. Finding redundancy is a read-only review.
-
-1. List the effective rules privately. Track the action, scope, trigger and exceptions. Distinguish requirements, preferences, permissions and prohibitions. Keep inherited rules in their original scope.
-2. Cut filler and repeated explanations. Merge equivalent rules only. Preserve distinct constraints, useful facts, exact commands, paths, links and examples that define boundaries. Stop when further cuts would hurt clarity. Do not impose a line target.
-3. Check both directions before writing. Every original rule must survive and every proposed rule must have a source. Test a matching case and a near miss against both versions. If behavior could differ, retain the original wording. Flag conflicts or a size limit that cannot be met safely.
-
-Leave an already concise file alone. Report the before and after size in the same unit, what was condensed and any unresolved differences. Keep the comparison out of AGENTS.md.
-
-## Organize linked guidance
-
-Keep coherent short files together. Review or compression alone never authorizes a split. Identify task-specific details when organizing instructions.
-
-- Keep critical rules, exceptions and mandatory checks inline. For path-specific rules, name the affected files or directory when scope is unclear. Opening a nested AGENTS.md does not extend its rules to other paths.
-- Say when to read a maintained section and why. If a nearby task could be mistaken for a match, spell out the agreed exclusion. For example, `Before changing public CSV columns, read [Compatibility](docs/exports.md#compatibility) to check column order. Skip this guide for copy-only edits.` Keep optional reading optional. Never invent an exemption.
-- Use Markdown links relative to the file containing them. Make the instruction understandable without automatic imports. Preserve existing client-specific imports unless asked to change them.
-- Move details only when requested. Preserve conditions, commands and working directories. Rebase relative links from the new location. Keep a single source for the procedure. If a guide is missing or contradicts an approved rule, keep the rule inline and report the gap. Create a guide only when requested.
-- Verify each changed link and heading. Trace a matching task, a near miss and any overlapping triggers. For nested projects, check the same target from the root and a subdirectory. Distinguish automatic loading, deliberate reading and compliance. Do not promise token savings.
+- Only when asked to shorten instructions, follow the [compression checks](references/compression.md). Preserve effective rules and exceptions. Finding redundancy is a read-only review.
+- When organizing or checking how instructions route readers to other files, follow the [linked guidance checks](references/linked-guidance.md). Keep critical rules, exceptions and mandatory checks inline. Move details only on explicit request. Review or compression alone never authorizes a split.
 
 ## When sources disagree
 
