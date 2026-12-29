@@ -52,10 +52,16 @@ def exact_keys(data: object, expected: set[str], where: str) -> None:
         raise ValueError(f"{where}: missing {missing}, unexpected {extra}")
 
 
+def bounds(counts: Counter[str]) -> dict[str, int]:
+    lower = counts["passed"]
+    return {"lower": lower, "upper": lower + counts["disputed"], "total": counts["total"]}
+
+
 def report_data(groups: dict[str, Counter[str]], criteria: dict[tuple[str, str], Counter[str]],
                 total: int, disputes: int) -> dict[str, Any]:
-    def bounds(counts: Counter[str]) -> list[int]:
-        return [counts["passed"], counts["passed"] + counts["disputed"], counts["total"]]
+    def values(counts: Counter[str]) -> list[int]:
+        score = bounds(counts)
+        return [score["lower"], score["upper"], score["total"]]
 
     columns = ["Confirmed", "Possible", "Checks"]
     return {
@@ -72,10 +78,10 @@ def report_data(groups: dict[str, Counter[str]], criteria: dict[tuple[str, str],
             ]},
             {"title": "Score bounds", "blocks": [
                 {"type": "table", "columns": ["Group", *columns],
-                 "rows": [[name, *bounds(counts)] for name, counts in sorted(groups.items())]},
+                 "rows": [[name, *values(counts)] for name, counts in sorted(groups.items())]},
                 {"type": "details", "title": "By criterion", "blocks": [
                     {"type": "table", "columns": ["Criterion", "Group", *columns],
-                     "rows": [[label, name, *bounds(counts)] for (label, name), counts in sorted(criteria.items())]},
+                     "rows": [[label, name, *values(counts)] for (label, name), counts in sorted(criteria.items())]},
                 ]},
             ]},
         ],
@@ -145,11 +151,7 @@ def check(key: dict[str, Any], passes: list[dict[str, Any]], calibrate: bool,
         "total": total, "stable": total - len(disputed), "excerpts": excerpts,
         "disputed": disputed,
         "affected": {k: {"disputed": n, "total": totals[k]} for k, n in affected.items()},
-        "groups": {
-            group: {"lower": c["passed"], "upper": c["passed"] + c["disputed"],
-                    "total": c["total"]}
-            for group, c in groups.items()
-        },
+        "groups": {group: bounds(counts) for group, counts in groups.items()},
     }
 
 

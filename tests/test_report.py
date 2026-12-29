@@ -121,9 +121,12 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(list(self.root.iterdir()), [])
 
     def test_export_preserves_uncertainty_without_answer_ids_or_excerpts(self) -> None:
-        key = {"private-id": {"group": "B", "text": "Private text", "expected": {"accept": True, "omit": False}}}
-        first = {"private-id": {"accept": "Private text", "omit": None}}
-        second = {"private-id": {"accept": None, "omit": None}}
+        key = {
+            "private-id": {"group": "B", "text": "Private text", "expected": {"accept": True, "omit": False}},
+            "other": {"group": "A", "text": "Other text", "expected": {"accept": True}},
+        }
+        first = {"private-id": {"accept": "Private text", "omit": None}, "other": {"accept": None}}
+        second = {"private-id": {"accept": None, "omit": None}, "other": {"accept": None}}
         for name, value in [("key", key), ("first", first), ("second", second)]:
             (self.root / name).write_text(json.dumps(value), encoding="utf-8")
 
@@ -131,7 +134,11 @@ class ReportTests(unittest.TestCase):
         standard = json.loads(self.cli(CHECK, *args, code=1))
         export = self.cli(CHECK, "--report", *args, code=1)
         self.assertEqual(standard["groups"]["B"], {"lower": 1, "upper": 2, "total": 2})
-        self.assertIn(["B", 1, 2, 2], json.loads(export)["sections"][1]["blocks"][0]["rows"])
+        groups, criteria = json.loads(export)["sections"][1]["blocks"]
+        self.assertEqual(groups["rows"], [["A", 0, 0, 1], ["B", 1, 2, 2]])
+        self.assertEqual(criteria["blocks"][0]["rows"], [
+            ["accept", "A", 0, 0, 1], ["accept", "B", 0, 1, 1], ["omit", "B", 1, 1, 1],
+        ])
         page = Path(self.cli(RENDER, "report.html", data=export)).read_text(encoding="utf-8")
         self.assertIn("Disputed", page)
         self.assertNotIn("private-id", page)
