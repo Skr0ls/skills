@@ -13,6 +13,7 @@ Apply Red–Green–Refactor throughout the current task. Change only the releva
 
 - Read the acceptance examples, actual entry point, nearby tests, and runner instructions. Run a focused baseline when possible. Separate existing failures from new ones.
 - Pick one observable outcome. Derive a concrete example from the requirement. Clarify only ambiguities that would change the expected result. If the user wants to approve scenarios, show them and wait before editing.
+- Before changing an existing expectation, identify the agreed rule that changes the result for that exact input. Otherwise preserve the assertion. When implementing an exception, carry the closest unaffected examples into regression tests alongside the changed case.
 - Continue through the agreed behaviors without repeated approval unless the user requests a review pause. Carry the TDD requirement and pending review point into any handoff.
 
 ## Repeat for each behavior
