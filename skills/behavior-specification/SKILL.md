@@ -30,10 +30,12 @@ Use Mermaid or the project's diagram format, such as PlantUML. Pair a diagram wi
 
 Trace each outcome to a supplied rule. Try the nearest counterexample, including equality at a threshold, overlapping conditions, or a repeated event where relevant. Check for identical inputs with conflicting outcomes and rules with no example. Avoid exhaustive combinations that add no decision.
 
+When a rule changes, show one affected case with its old and new outcomes. Starting from that case, vary one qualifying condition at a time to show where the old rule still applies. For a changed threshold, include the boundary and its nearest neighbor on the other side. Reuse existing examples.
+
 When evidence runs out, mark only the unknown result **Open**. Preserve known consequences in the same case. Show which outcomes would differ under competing interpretations. Never infer precedence, a default, or an extra side effect from silence.
 
 # Output
 
 Present the smallest set of checkable cases with short source references. Give cases stable labels so the user can correct one without reopening the rest. Distinguish derived examples from proposed policy.
 
-Ask one focused question about the most consequential open case. If all cases are determined, finish without inventing a question. On follow-up, update affected cases and recheck adjacent boundaries. Leave unanswered cases open.
+Ask one focused question about the most consequential open case. If all cases are determined, finish without inventing a question. Leave unanswered cases open.
