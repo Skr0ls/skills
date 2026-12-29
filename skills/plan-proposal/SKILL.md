@@ -40,9 +40,11 @@ If rendering fails, keep the same full codes in text (e.g. `2A` recommended, `2B
 
 ### Render an interactive plan
 
-For interactive HTML, read the [commands and JSON example](references/rendering.md). Feed UTF-8 JSON on stdin to [render_plan.py](scripts/render_plan.py) with its [template](assets/plan.html) using Python 3.10+. Keep secrets and raw project data out. Choose one command per round. Translate labels too. The renderer assigns codes in option order and adds a custom answer field per question.
+Read the [commands and JSON example](references/rendering.md). Pipe UTF-8 JSON to [render_plan.py](scripts/render_plan.py) with its [template](assets/plan.html) using Python 3.10+. Exclude secrets and raw project data. Translate labels. Run once per round.
 
-Check the questions and option order before rendering. Verify the codes in the fragment or the printed absolute path for a saved page.
+Refresh `settled` each round. Use one short sentence (≤120 characters) per approved or rule-determined decision. Keep question titles focused on the open choice.
+
+Check questions and option order first, then verify fragment codes or the printed absolute path.
 
 For a requested copy or attachment, use a new path without delivery flags. Each successful render removes unchanged managed pages older than seven days. Cleanup skips explicit paths, edited or replaced pages, and legacy pages without a verifiable file identity. Only run `python3 scripts/render_plan.py --clean` when explicitly asked to delete all managed pages, including recent ones across projects.
 

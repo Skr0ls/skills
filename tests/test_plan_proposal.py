@@ -47,6 +47,46 @@ class PlanProposalTests(unittest.TestCase):
         self.assertIn("Copy &amp; paste", page)
         self.assertIn('data-copy-failed="Copy &quot;&lt;reply&gt;&quot;"', page)
 
+    def test_settled_decisions_precede_questions_without_adding_choices(self) -> None:
+        plan = {
+            "title": "Plan",
+            "settled": ["Keep <local> edits.", "Review A & B."],
+            "labels": {"settled": "Agreed <today>"},
+            "items": [self.item],
+        }
+        for fragment in (True, False):
+            with self.subTest(fragment=fragment):
+                page = render(plan, fragment=fragment)
+                self.assertIn('<details class="settled"><summary>Agreed &lt;today&gt; (2)</summary>', page)
+                self.assertIn("<li>Keep &lt;local&gt; edits.</li><li>Review A &amp; B.</li>", page)
+                self.assertLess(page.index("</details>"), page.index('<details id="p3"'))
+                self.assertEqual(page.count('aria-pressed="false"'), 3)
+                self.assertIn('<span class="count">0</span> / 1', page)
+
+    def test_settled_is_optional_and_validates_plain_text(self) -> None:
+        plan = {"title": "Plan", "items": [self.item]}
+        page = render(plan, fragment=True)
+        self.assertNotIn('class="settled"', page)
+        self.assertEqual(render(dict(plan, settled=[]), fragment=True), page)
+        self.assertIn("<summary>Already decided (1)</summary>", render(dict(plan, settled=["Keep edits"]), fragment=True))
+
+        for invalid in (None, "Keep edits", {}, [" "], ["Keep edits", 1]):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "settled"):
+                render(dict(plan, settled=invalid), fragment=True)
+
+        with self.assertRaisesRegex(ValueError, "labels.settled"):
+            render(dict(plan, settled=["Keep edits"], labels={"settled": ""}), fragment=True)
+
+    def test_settled_limits_each_decision_before_escaping(self) -> None:
+        plan = {"title": "Plan", "items": [self.item]}
+        limit = "A&" * 60
+        page = render(dict(plan, settled=["Use v2.1 for example.org.", limit]), fragment=True)
+        self.assertIn("A&amp;" * 60, page)
+
+        for invalid in (limit + "X", "Keep edits. Save a copy.", "Keep\nedits", "保留。保存。"):
+            with self.subTest(invalid=invalid), self.assertRaisesRegex(ValueError, "settled decision 2"):
+                render(dict(plan, settled=["Keep edits.", invalid]), fragment=True)
+
     def test_diagram_is_local_to_its_question_and_rendering_is_opt_in(self) -> None:
         source = "erDiagram\n  IMPORT ||--o{ ROW : contains"
         item = dict(self.item, mermaid=source, caption='Retry "A" & wait')

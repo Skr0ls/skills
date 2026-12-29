@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import runpy
 import subprocess
 import sys
@@ -14,10 +15,14 @@ helpers = runpy.run_path(str(Path(__file__).with_name("browser_pages.py")))
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "plan.html"
 
 
-def plain(value: object, field: str) -> str:
+def required_text(value: object, field: str) -> str:
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field} must be nonempty text")
-    return escape(value.strip())
+    return value.strip()
+
+
+def plain(value: object, field: str) -> str:
+    return escape(required_text(value, field))
 
 
 def diagram(item: dict[str, object], *, mermaid: bool, code: str = "") -> str:
@@ -59,6 +64,28 @@ def illustration(item: dict[str, object], codes: list[str], *, mermaid: bool) ->
             raise ValueError(f"diagram {code} must be an object")
         figures.append(diagram(diagrams[code], code=code, mermaid=mermaid))
     return '<div class="comparisons">' + "".join(figures) + "</div>"
+
+
+def render_settled(decisions: object, label: object) -> str:
+    if not isinstance(decisions, list):
+        raise ValueError("settled must be an array")
+    if not decisions:
+        return ""
+
+    heading = plain(label, "labels.settled")
+    entries = []
+    for number, decision in enumerate(decisions, 1):
+        field = f"settled decision {number}"
+        text = required_text(decision, field)
+        another_sentence = re.search(r"[.!?]\s+\S|[。！？]\s*\S", text)
+        if len(text) > 120 or len(text.splitlines()) > 1 or another_sentence:
+            raise ValueError(f"{field} must be one short sentence on one line (max 120 characters)")
+        entries.append(f"<li>{escape(text)}</li>")
+
+    return (
+        f'<details class="settled"><summary>{heading} ({len(entries)})</summary>'
+        f'<ul>{"".join(entries)}</ul></details>'
+    )
 
 
 def render_item(item: object, seen: set[int], recommended: str, custom: str, *, mermaid: bool) -> str:
@@ -112,10 +139,13 @@ def render(data: object, *, fragment: bool, mermaid: bool = False) -> str:
     copy = plain(labels.get("copy", "Copy reply"), "copy")
     copy_failed = plain(labels.get("copy_failed", "Automatic copy failed. Copy the reply above manually."), "copy_failed")
 
+    settled = render_settled(data.get("settled", []), labels.get("settled", "Already decided"))
     seen: set[int] = set()
     rows = "\n".join(render_item(item, seen, recommended, custom, mermaid=mermaid) for item in items)
     template = Template(TEMPLATE.read_text(encoding="utf-8"))
-    content = template.substitute(title=title, rows=rows, total=len(items), copy=copy, copy_failed=copy_failed)
+    content = template.substitute(
+        title=title, settled=settled, rows=rows, total=len(items), copy=copy, copy_failed=copy_failed
+    )
     if fragment:
         return content
 
