@@ -41,6 +41,6 @@ Run the validator and unit tests from the repository root in the [Python environ
 - For skill changes, run `python scripts/validate_skills.py`.
 - For each added or modified skill, check one request that should trigger the skill and a similar request that should skip it. Verify the actual output and any file changes.
 - When changing automatic selection, check the relevant [routing cases](evals/routing/README.md) with the full catalog visible. Add a direct case for each new automatically selectable skill.
-- For behavioral trials and version comparisons, use the project-local [skill-test](.agents/skills/skill-test/SKILL.md). Keep maintainer skills in `.agents/skills/` outside the portable catalog.
+- Before proposing a behavioral trial, [identify the decision it could change](ROADMAP.md#when-to-run-an-experiment). Use the project-local [skill-test](.agents/skills/skill-test/SKILL.md) for trials and version comparisons. Keep maintainer skills in `.agents/skills/` outside the portable catalog.
 - For tooling changes, run `python -m unittest discover` and exercise the affected CLI in a temporary directory.
 - For each changed skill, report the change, the single task it serves, resources added, verification, and remaining limitations.

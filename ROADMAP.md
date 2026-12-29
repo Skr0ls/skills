@@ -17,6 +17,14 @@ Prioritize skills that improve how agents reason about engineering decisions. Be
 
 For each candidate, collect a real request, a similar request it should skip, and a way to check the result. Compare against the closest existing skill before adding another entry to the catalog.
 
+## When to run an experiment
+
+Before proposing a trial, name the decision it could change. State what you will do if the hypothesis holds and what you will do if it fails. Pick the smallest case that can separate those outcomes and define what would count as a regression. If both outcomes lead to the same action, skip the trial.
+
+Check prior results and recent field reports first. Reproduce a concrete failure with an automated test when possible. Use model trials for questions that still depend on agent behavior. Start with a small comparison and expand only when the extra evidence could change the decision.
+
+Record the decision, evidence, limitations and a reason to reopen it in the project tracker. Stop once the decision is clear. Revisit it when real use exposes a new failure, the task changes or a relevant client or model change invalidates the evidence.
+
 ## Project context and documentation
 
 Find out when agents need extra context and how they discover it. Compare inline rules, plain links, task-specific reading instructions and unreferenced documents. Check decisions, unnecessary reading and cost, including on tasks that need no extra guidance.
