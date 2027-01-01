@@ -18,10 +18,12 @@ Run from the skill directory with Python 3.10+. Pipe UTF-8 JSON to the [playback
 - If the user closed the tab and wants it back, run `python3 -B scripts/show_interview.py --reopen "<printed path>"` without stdin. Never guess whether a tab is open. If the file expired or was edited, leave it alone. Use text or start a fresh page on request.
 - For headless delivery, pipe the input to `python3 -B scripts/show_interview.py --headless`. Return the printed absolute path without link schemes or transfer instructions. Each snapshot is independent. Never use `--update` or `--reopen` for it.
 
+For static diagrams, prefer an existing trusted `mmdc`. If missing, install and verify it locally only when setup is authorized. If unavailable, fall back without interrupting the discussion.
+
 For a static diagram, add `--mermaid` to `--open`, `--update` or `--headless` only with a trusted, permitted local `mmdc`. Use plain Mermaid you composed without links, directives, styles or markup. Supply this shape instead of steps.
 
 ```json
 {"title":"Which path owns the result?","mermaid":"flowchart TD\n  Reply --> Current{Current request?}\n  Current -->|Yes| Display\n  Current -->|No| Discard","caption":"Only a reply for the current request changes the screen."}
 ```
 
-Without a working local renderer, use the built-in player for event sequences or describe the branches in text. Never install a renderer. Successful interview renders expire unchanged managed interview pages older than seven days.
+Without a working local renderer, use the built-in player for event sequences or describe the branches in text. Successful interview renders expire unchanged managed interview pages older than seven days.

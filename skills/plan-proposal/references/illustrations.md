@@ -14,7 +14,9 @@ Use the [local SVG helper](../scripts/browser_pages.py) through the plan rendere
 {"caption":"1A retries immediately. 1B waits for confirmation.","mermaid":"sequenceDiagram\n  Client->>API: Import\n  API--xClient: Reply lost\n  alt 1A\n    Client->>API: Retry same ID\n    API-->>Client: Original result\n  else 1B\n    Note over Client: Wait for confirmation\n  end"}
 ```
 
-Add `--mermaid` to the chosen command when a trusted local `mmdc` is available and permitted. This embeds a self-contained SVG image. Otherwise the page shows the caption and escaped source. Keep that fallback on a diagram warning. Never install a renderer for a plan.
+For static diagrams, prefer an existing trusted `mmdc`. If missing, install and verify it locally only when setup is authorized. If unavailable, fall back without interrupting the discussion.
+
+Add `--mermaid` to the chosen command when a trusted local `mmdc` is available and permitted. This embeds a self-contained SVG image. Otherwise the page shows the caption and escaped source. Keep that fallback on a diagram warning.
 
 ## Interactive playback
 
