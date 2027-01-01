@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -122,6 +123,33 @@ class InventoryTests(unittest.TestCase):
         self.assertEqual(data["unstaged"], {"sample": "M"})
         self.assertEqual(self.git("show", ":sample"), "staged")
         self.assertEqual(path.read_bytes(), b"base\n")
+
+    def test_staging_guide_keeps_bracketed_paths_literal(self) -> None:
+        self.baseline()
+        selected, neighbor = "pages/[id].ts", "pages/i.ts"
+        (self.root / "pages").mkdir()
+        for name in (selected, neighbor):
+            (self.root / name).write_bytes(b"base\n")
+        self.git("add", "pages")
+        self.git("commit", "-qm", "Add pages")
+
+        (self.root / neighbor).write_bytes(b"staged\n")
+        self.git("add", neighbor)
+        (self.root / neighbor).write_bytes(b"later\n")
+        (self.root / selected).write_bytes(b"target\n")
+
+        guide = SCRIPT.parents[1] / "references/staging.md"
+        commands = re.findall(r"`(git [^`]+ -- <paths?>)`", guide.read_text(encoding="utf-8"))
+        self.assertTrue(commands)
+        for command in commands:
+            self.assertTrue(command.startswith("git --literal-pathspecs "), command)
+
+        self.git("--literal-pathspecs", "add", "--", selected)
+        self.assertEqual(self.git("show", ":" + neighbor), "staged")
+        self.git("--literal-pathspecs", "commit", "--only", "-qm", "Update page", "--", selected)
+        self.assertEqual(self.git("diff", "--name-only", "HEAD^", "HEAD"), selected)
+        self.assertEqual(self.git("show", ":" + neighbor), "staged")
+        self.assertEqual((self.root / neighbor).read_bytes(), b"later\n")
 
     def test_rename_keeps_both_paths_and_recreated_source(self) -> None:
         old = self.baseline()
