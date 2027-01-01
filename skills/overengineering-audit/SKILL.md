@@ -9,8 +9,8 @@ description: >-
 
 ## Set the scope
 
-- Work read-only. Report recommendations in chat. Do not edit files or install dependencies.
-- Honor the requested diff, revision range, path, or repository. Default to staged, unstaged, and relevant untracked changes. If there are no changes or no usable baseline, ask what to inspect.
+- Work read-only. Report recommendations in chat. Keep the checkout and its environment unchanged. Use a disposable copy for any authorized setup or probes.
+- Honor the requested diff, revision range, path, or repository. Audit an explicit path or repository even on a clean tree. Without a stated target, default to staged, unstaged, and relevant untracked changes. Ask what to inspect only if no target emerges or a requested comparison lacks a usable baseline.
 - For a change, trace surrounding code for context and report only complexity introduced or amplified by the change. For a repository, map the main flows first and disclose any gaps in coverage.
 - Establish the required behavior, constraints, and expected scale from the request, contracts, tests, and relevant decisions. Distinguish documented requirements from guesses about future use.
 

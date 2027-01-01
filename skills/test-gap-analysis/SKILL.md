@@ -20,7 +20,7 @@ Keep the audit read-only. Inspect the requested change, component, or failure sc
 
 - Follow the actual test inputs through setup, fixtures, mocks, and the code under test to the assertions. Ask whether the fault is reached, whether its effect is visible, and which check would fail for the right reason.
 - Look for protection elsewhere, including parameterized cases, shared assertions, snapshots, and integration tests. A mock may bypass the behavior or verify a required interaction. Inspect what it checks before deciding. A test name, executed line, or empty search alone proves little.
-- Run focused existing tests only when safe and isolated. Leave the checkout, Git state, and external services untouched. Do not edit code, install tools, or inject faults. Distinguish observed failures from hypothetical regressions. A passing baseline alone says nothing about whether a hypothetical fault would be caught.
+- Run focused existing tests in isolation. Leave the checkout, Git state, and external services untouched. Use a disposable copy for authorized tooling or mutation checks. For a mutation check, verify a passing baseline, change one behavior and check which assertion fails. Setup errors do not demonstrate protection. Distinguish observed failures from hypothetical regressions. A passing baseline alone says nothing about whether a hypothetical fault would be caught.
 
 ## Classify the evidence
 
