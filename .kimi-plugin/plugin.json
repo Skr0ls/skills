@@ -1,6 +1,6 @@
 {
   "name": "portable-skills",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Plan changes, review code, test behavior, and document decisions across technology stacks.",
   "skills": "./skills/",
   "license": "MIT"
